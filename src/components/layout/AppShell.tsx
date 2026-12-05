@@ -1,0 +1,363 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  LayoutDashboard,
+  ShoppingCart,
+  FileText,
+  Wallet,
+  Users,
+  Laptop,
+  Cpu,
+  Wrench,
+  ShieldCheck,
+  Award,
+  BarChart3,
+  Tv,
+  Printer,
+  Settings,
+  Menu,
+  X,
+  ChevronRight,
+  ExternalLink,
+  LogOut,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/Badge";
+import { LogikLogo } from "@/components/brand/LogikLogo";
+import { NotificationBell } from "@/components/layout/NotificationBell";
+import { AuthProvider, useAuth } from "@/components/auth/AuthProvider";
+import { WorkshopProvider } from "@/components/taller/WorkshopProvider";
+import { StoreProvider, useStore } from "@/components/store/StoreProvider";
+import {
+  PermissionsProvider,
+  usePermissions,
+  type LogikModuleKey,
+} from "@/lib/permissions";
+import { isSupabaseConfigured } from "@/lib/supabase";
+
+interface NavItem {
+  href: string;
+  label: string;
+  moduleKey: LogikModuleKey;
+  icon: React.ComponentType<{ className?: string }>;
+  badge?: string;
+}
+
+interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: "Operación Diaria",
+    items: [
+      { href: "/", label: "Dashboard", moduleKey: "dashboard", icon: LayoutDashboard },
+      { href: "/pos", label: "Punto de Venta (POS)", moduleKey: "pos", icon: ShoppingCart, badge: "POS" },
+      { href: "/cotizaciones", label: "Cotizaciones", moduleKey: "pos", icon: FileText },
+      { href: "/ventas", label: "Caja y Cierres", moduleKey: "caja", icon: Wallet },
+      { href: "/clientes", label: "Clientes", moduleKey: "clientes", icon: Users },
+    ],
+  },
+  {
+    title: "Inventario y Taller",
+    items: [
+      { href: "/inventario", label: "Inventario Refurbished", moduleKey: "inventario", icon: Laptop },
+      { href: "/repuestos", label: "Accesorios y Repuestos", moduleKey: "repuestos", icon: Cpu },
+      { href: "/taller", label: "Servicio Técnico", moduleKey: "taller", icon: Wrench, badge: "LAB" },
+      { href: "/garantias", label: "Garantías", moduleKey: "garantias", icon: ShieldCheck },
+    ],
+  },
+  {
+    title: "Gestión y Equipo",
+    items: [
+      { href: "/comisiones", label: "Asesores y Comisiones", moduleKey: "comisiones", icon: Award },
+      { href: "/reportes", label: "Reportes", moduleKey: "reportes", icon: BarChart3 },
+    ],
+  },
+  {
+    title: "Pantallas e Impresión",
+    items: [
+      { href: "/tv-estadio", label: "TV Estadio Broadcast", moduleKey: "tv_estadio", icon: Tv, badge: "LIVE" },
+      { href: "/print-center", label: "Centro de Impresión", moduleKey: "print_center", icon: Printer, badge: "PDF" },
+      { href: "/configuracion", label: "Configuración", moduleKey: "configuracion", icon: Settings },
+    ],
+  },
+];
+
+function InnerAppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading: authLoading, signOut } = useAuth();
+  const { exchangeRate } = useStore();
+  const { currentUser, canView } = usePermissions();
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  const isPublicExperience =
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/seguimiento") ||
+    pathname.startsWith("/catalogo") ||
+    pathname.startsWith("/tv-estadio");
+
+  React.useEffect(() => {
+    if (!isPublicExperience && !authLoading && !user) {
+      router.replace("/login");
+    }
+  }, [isPublicExperience, authLoading, user, router]);
+
+  if (isPublicExperience) {
+    return <>{children}</>;
+  }
+
+  if (authLoading || !user) {
+    return (
+      <div className="min-h-screen bg-[#F6F8FB] flex items-center justify-center">
+        <div className="text-center space-y-3">
+          <LogikLogo theme="light" size="md" showAccentRule />
+          <p className="font-mono text-xs text-[#475569]">
+            Verificando sesión segura...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col bg-[#0A0A0A] text-slate-200 border-r border-[#1E293B]">
+      {/* Brand Header */}
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1E293B] px-5">
+        <Link href="/" className="flex items-center min-w-0">
+          <LogikLogo theme="dark" size="sm" />
+        </Link>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(false)}
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-[#14161A] hover:text-white lg:hidden"
+          aria-label="Cerrar menú"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* 4 Unified Navigation Groups filtered by Granular Permissions */}
+      <nav
+        className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
+        aria-label="Navegación principal LogiK"
+      >
+        {NAV_GROUPS.map((group) => {
+          const visibleItems = group.items.filter((it) =>
+            canView(it.moduleKey)
+          );
+          if (visibleItems.length === 0) return null;
+
+          return (
+            <div key={group.title} className="space-y-1">
+              <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                {group.title}
+              </p>
+              {visibleItems.map((item) => {
+                const Icon = item.icon;
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                      "group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-all duration-150",
+                      isActive
+                        ? "bg-[#0052FF] text-white"
+                        : "text-slate-300 hover:bg-[#14161A] hover:text-white"
+                    )}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={cn(
+                          "h-4 w-4 shrink-0",
+                          isActive
+                            ? "text-white"
+                            : "text-slate-400 group-hover:text-slate-200"
+                        )}
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {item.badge ? (
+                      <span
+                        className={cn(
+                          "rounded-md px-1.5 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider shrink-0",
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-[#14161A] text-slate-300 border border-[#1E293B]"
+                        )}
+                      >
+                        {item.badge}
+                      </span>
+                    ) : isActive ? (
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-blue-200" />
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </div>
+          );
+        })}
+      </nav>
+
+      {/* Footer: Caja + Tasa BCV + Supabase + Catálogo Público */}
+      <div className="shrink-0 border-t border-[#1E293B] p-3.5 space-y-2.5">
+        <div className="rounded-xl bg-[#14161A] border border-[#1E293B] p-3 space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Caja #01
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Abierta
+            </span>
+          </div>
+          <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-[#1E293B]">
+            <span className="text-[11px] text-slate-400">Tasa BCV</span>
+            <span className="font-mono text-xs font-semibold tabular-nums text-white">
+              Bs. {exchangeRate.toFixed(2)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#1E293B]">
+            <span className="text-[11px] text-slate-400">Base de Datos</span>
+            <span
+              className={cn(
+                "font-mono text-[10px] font-semibold",
+                isSupabaseConfigured ? "text-emerald-400" : "text-slate-400"
+              )}
+            >
+              {isSupabaseConfigured ? "Supabase Live" : "Local Demo"}
+            </span>
+          </div>
+        </div>
+
+        <Link
+          href="/catalogo"
+          target="_blank"
+          className="flex items-center justify-between rounded-xl border border-[#1E293B] px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-[#14161A] hover:text-white transition-colors"
+        >
+          <span>Catálogo Público Web</span>
+          <ExternalLink className="h-3.5 w-3.5 text-[#0052FF]" />
+        </Link>
+
+        <button
+          type="button"
+          onClick={async () => {
+            await signOut();
+            router.replace("/login");
+          }}
+          className="flex w-full items-center justify-between rounded-xl border border-[#1E293B] px-3 py-2 text-xs font-semibold text-slate-400 hover:bg-[#14161A] hover:text-rose-400 transition-colors"
+        >
+          <span>Cerrar Sesión</span>
+          <LogOut className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex min-h-screen w-full bg-[#F6F8FB] overflow-x-hidden print:block print:min-h-0 print:bg-white print:overflow-visible">
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col print:hidden">
+        {sidebarContent}
+      </aside>
+
+      {/* Tablet / Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden print:hidden">
+          <div
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[1px]"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col shadow-2xl">
+            {sidebarContent}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-64 print:pl-0 print:block">
+        {/* Top Utility Bar — Campana de Notificaciones al extremo derecho */}
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white/90 px-4 backdrop-blur-md sm:px-6 print:hidden">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0A0A0A] hover:bg-[#F6F8FB] lg:hidden"
+              aria-label="Abrir menú de navegación"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="hidden sm:flex items-center gap-2 text-xs text-[#475569]">
+              <span className="font-semibold text-[#0A0A0A]">
+                LogiK Central
+              </span>
+              <span className="text-slate-300">/</span>
+              <span>
+                {currentUser.name} ({currentUser.role})
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="hidden md:flex items-center gap-2 rounded-xl bg-[#F1F5F9] px-3 py-1.5 text-xs">
+              <span className="font-medium text-[#475569]">Tasa BCV:</span>
+              <span className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
+                1 USD = {exchangeRate.toFixed(2)} VES
+              </span>
+            </div>
+            <Badge variant="success">Caja Activa</Badge>
+            <Link
+              href="/configuracion"
+              title={`Perfil activo: ${currentUser.name} (${currentUser.role})`}
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF2FF] font-mono text-xs font-bold text-[#0052FF] border border-[#BFDBFE]"
+            >
+              {currentUser.name
+                .split(" ")
+                .map((p) => p[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()}
+            </Link>
+            {/* Campana de alertas ubicada al extremo derecho para visibilidad completa */}
+            <NotificationBell />
+          </div>
+        </header>
+
+        {/* Workspace Canvas */}
+        <main className="min-w-0 flex-1 p-4 sm:p-6 print:p-0">
+          <div className="mx-auto w-full max-w-[1440px] print:max-w-none">
+            {children}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <AuthProvider>
+      <PermissionsProvider>
+        <StoreProvider>
+          <WorkshopProvider>
+            <InnerAppShell>{children}</InnerAppShell>
+          </WorkshopProvider>
+        </StoreProvider>
+      </PermissionsProvider>
+    </AuthProvider>
+  );
+}

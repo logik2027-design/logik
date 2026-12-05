@@ -1,0 +1,325 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import {
+  Search,
+  MessageCircle,
+  Wrench,
+  ShoppingBag,
+  Laptop,
+  ExternalLink,
+} from "lucide-react";
+import { Badge, Button, Card, Input } from "@/components/ui";
+import { ServiceOrderStatusBadge } from "@/components/logik";
+import { useStore } from "@/components/store/StoreProvider";
+import { useWorkshop } from "@/components/taller/WorkshopProvider";
+import { cn, formatCurrency } from "@/lib/utils";
+
+interface UnifiedCustomer {
+  key: string;
+  name: string;
+  idNumber: string;
+  phone: string;
+  email: string;
+  totalSpentUsd: number;
+  purchases: { invoice: string; date: string; totalUsd: number; method: string }[];
+  devices: { model: string; serial: string; orderId: string }[];
+  workshopOrders: {
+    id: string;
+    folio: string;
+    model: string;
+    status: ReturnType<typeof useWorkshop>["orders"][number]["status"];
+  }[];
+}
+
+export default function ClientesPage() {
+  const { sales } = useStore();
+  const { orders } = useWorkshop();
+  const [query, setQuery] = React.useState("");
+  const [selectedKey, setSelectedKey] = React.useState<string | null>(null);
+
+  const customers = React.useMemo<UnifiedCustomer[]>(() => {
+    const map = new Map<string, UnifiedCustomer>();
+
+    const getOrCreate = (name: string) => {
+      const key = name.trim().toLowerCase();
+      let entry = map.get(key);
+      if (!entry) {
+        entry = {
+          key,
+          name: name.trim(),
+          idNumber: "Por registrar",
+          phone: "+58 412-555-0100",
+          email: "cliente@logik.tech",
+          totalSpentUsd: 0,
+          purchases: [],
+          devices: [],
+          workshopOrders: [],
+        };
+        map.set(key, entry);
+      }
+      return entry;
+    };
+
+    orders.forEach((ord) => {
+      const c = getOrCreate(ord.customer.fullName);
+      c.idNumber = ord.customer.idNumber;
+      c.phone = ord.customer.phone;
+      c.email = ord.customer.email;
+      c.devices.push({
+        model: `${ord.device.brand} ${ord.device.model}`,
+        serial: ord.device.serial,
+        orderId: ord.id,
+      });
+      c.workshopOrders.push({
+        id: ord.id,
+        folio: ord.folio,
+        model: `${ord.device.brand} ${ord.device.model}`,
+        status: ord.status,
+      });
+    });
+
+    sales.forEach((sale) => {
+      const c = getOrCreate(sale.customer);
+      if (sale.status !== "Anulado") {
+        c.totalSpentUsd += sale.totalUsd;
+      }
+      c.purchases.push({
+        invoice: sale.invoice,
+        date: sale.date,
+        totalUsd: sale.totalUsd,
+        method: sale.paymentMethod,
+      });
+    });
+
+    return Array.from(map.values()).sort(
+      (a, b) =>
+        b.totalSpentUsd +
+        b.workshopOrders.length * 100 -
+        (a.totalSpentUsd + a.workshopOrders.length * 100)
+    );
+  }, [sales, orders]);
+
+  const filtered = React.useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return customers;
+    return customers.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.idNumber.toLowerCase().includes(q) ||
+        c.phone.toLowerCase().includes(q) ||
+        c.devices.some((d) => d.serial.toLowerCase().includes(q))
+    );
+  }, [customers, query]);
+
+  const activeCustomer =
+    filtered.find((c) => c.key === selectedKey) ?? filtered[0] ?? null;
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1>Clientes · LogiK</h1>
+          <p className="mt-1 text-sm text-[#475569]">
+            Directorio consolidado de compras, equipos registrados por S/N y
+            órdenes de servicio técnico.
+          </p>
+        </div>
+        <Badge variant="brand" dot={false}>
+          {customers.length} clientes registrados
+        </Badge>
+      </div>
+
+      {/* Search */}
+      <Card padding="md">
+        <div className="max-w-md">
+          <Input
+            inputSize="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar por nombre, C.I./RIF, teléfono o serial S/N..."
+            leftIcon={<Search className="h-4 w-4" />}
+          />
+        </div>
+      </Card>
+
+      {/* Split Master-Detail */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        {/* Left List (5 cols) */}
+        <div className="space-y-2.5 lg:col-span-5">
+          {filtered.map((customer) => {
+            const isSelected = activeCustomer?.key === customer.key;
+            return (
+              <button
+                key={customer.key}
+                type="button"
+                onClick={() => setSelectedKey(customer.key)}
+                className={cn(
+                  "w-full text-left rounded-2xl border p-4 transition-all",
+                  isSelected
+                    ? "border-[#0052FF] bg-white shadow-[0_2px_12px_rgba(0,82,255,0.08)]"
+                    : "border-[#E2E8F0] bg-white hover:border-[#0052FF]/40"
+                )}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold text-[#0A0A0A] truncate">
+                      {customer.name}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#475569] mt-0.5">
+                      {customer.idNumber} · {customer.phone}
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[#0A0A0A] shrink-0">
+                    {formatCurrency(customer.totalSpentUsd)}
+                  </span>
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#475569]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#F1F5F9] px-2 py-0.5 font-mono">
+                    <ShoppingBag className="h-3 w-3 text-[#0052FF]" />
+                    {customer.purchases.length} compras
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#F1F5F9] px-2 py-0.5 font-mono">
+                    <Wrench className="h-3 w-3 text-[#0A0A0A]" />
+                    {customer.workshopOrders.length} taller
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right Detail Panel (7 cols) */}
+        <div className="lg:col-span-7">
+          {activeCustomer ? (
+            <Card padding="lg" className="space-y-6">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[#F1F5F9] pb-4">
+                <div>
+                  <h2 className="text-xl">{activeCustomer.name}</h2>
+                  <p className="font-mono text-xs text-[#475569] mt-1">
+                    {activeCustomer.idNumber} · {activeCustomer.email}
+                  </p>
+                </div>
+                <a
+                  href={`https://wa.me/${activeCustomer.phone.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Button variant="primary" size="sm" shape="pill">
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    WhatsApp ({activeCustomer.phone})
+                  </Button>
+                </a>
+              </div>
+
+              {/* Equipos S/N */}
+              <div className="space-y-2.5">
+                <span className="field-label block">
+                  Equipos Registrados por Serial (S/N)
+                </span>
+                {activeCustomer.devices.length === 0 ? (
+                  <p className="text-xs text-[#94A3B8]">
+                    Sin equipos vinculados en taller todavía.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {activeCustomer.devices.map((dev) => (
+                      <div
+                        key={dev.serial}
+                        className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-[#0A0A0A] truncate">
+                            {dev.model}
+                          </p>
+                          <p className="font-mono text-[11px] text-[#0052FF]">
+                            S/N {dev.serial}
+                          </p>
+                        </div>
+                        <Laptop className="h-4 w-4 text-[#475569] shrink-0" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Órdenes de Taller */}
+              <div className="space-y-2.5">
+                <span className="field-label block">
+                  Historial de Servicio Técnico
+                </span>
+                {activeCustomer.workshopOrders.length === 0 ? (
+                  <p className="text-xs text-[#94A3B8]">
+                    No registra órdenes de taller.
+                  </p>
+                ) : (
+                  <div className="space-y-2">
+                    {activeCustomer.workshopOrders.map((ord) => (
+                      <Link
+                        key={ord.id}
+                        href={`/taller/${ord.id}`}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] p-3 hover:border-[#0052FF]/40 transition-colors"
+                      >
+                        <div>
+                          <span className="font-mono text-xs font-semibold text-[#0052FF]">
+                            {ord.folio}
+                          </span>
+                          <p className="text-xs font-semibold text-[#0A0A0A]">
+                            {ord.model}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <ServiceOrderStatusBadge status={ord.status} />
+                          <ExternalLink className="h-3.5 w-3.5 text-[#94A3B8]" />
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Compras */}
+              <div className="space-y-2.5 border-t border-[#F1F5F9] pt-4">
+                <div className="flex items-center justify-between">
+                  <span className="field-label">Historial de Compras</span>
+                  <span className="font-mono text-sm font-semibold tabular-nums text-[#0A0A0A]">
+                    Total: {formatCurrency(activeCustomer.totalSpentUsd)}
+                  </span>
+                </div>
+                {activeCustomer.purchases.length === 0 ? (
+                  <p className="text-xs text-[#94A3B8]">
+                    Sin compras facturadas aún.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[#F1F5F9] rounded-xl border border-[#E2E8F0] overflow-hidden">
+                    {activeCustomer.purchases.map((p) => (
+                      <div
+                        key={p.invoice}
+                        className="flex items-center justify-between px-3.5 py-2.5 text-xs bg-white"
+                      >
+                        <div>
+                          <span className="font-mono font-semibold text-[#0A0A0A]">
+                            {p.invoice}
+                          </span>
+                          <span className="text-[#94A3B8] ml-2">
+                            {p.date} · {p.method}
+                          </span>
+                        </div>
+                        <span className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
+                          {formatCurrency(p.totalUsd)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </Card>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}

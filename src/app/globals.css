@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base y Superficies — Minimalismo Industrial Suizo (LogiK) */
+  --logik-white: #FFFFFF;
+  --logik-ice: #F6F8FB;
+  --logik-subtle: #F1F5F9;
+  --logik-black: #0A0A0A;
+  --logik-surface-dark: #14161A;
+
+  /* Textos y Bordes */
+  --text-primary: #0A0A0A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --border-light: #E2E8F0;
+  --border-dark: #1E293B;
+
+  /* Acento de Marca (Azul Eléctrico LogiK) */
+  --logik-blue: #0052FF;
+  --logik-blue-hover: #003ECC;
+  --logik-blue-soft: #EBF2FF;
+
+  /* Alias semánticos de layout */
+  --bg-app: var(--logik-ice);
+  --bg-surface: var(--logik-white);
+  --bg-subtle: var(--logik-subtle);
+  --bg-sidebar: var(--logik-black);
+  --brand-primary: var(--logik-blue);
+  --brand-hover: var(--logik-blue-hover);
+  --brand-soft: var(--logik-blue-soft);
+  --border-default: var(--border-light);
+  --border-focus: var(--logik-blue);
+
+  /* Estados Semánticos (Taller e Inventario) */
+  --status-success-text: #047857;
+  --status-success-bg: #ECFDF5;
+  --status-success-border: #A7F3D0;
+
+  --status-warning-text: #B45309;
+  --status-warning-bg: #FFFBEB;
+  --status-warning-border: #FDE68A;
+
+  --status-process-text: #0052FF;
+  --status-process-bg: #EBF2FF;
+  --status-process-border: #BFDBFE;
+
+  --status-danger-text: #BE123C;
+  --status-danger-bg: #FFF1F2;
+  --status-danger-border: #FECDD3;
+
+  --status-archived-text: #334155;
+  --status-archived-bg: #F1F5F9;
+  --status-archived-border: #CBD5E1;
+}
+
+@layer base {
+  html {
+    background-color: var(--logik-ice);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--logik-ice);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1 {
+    @apply font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A];
+  }
+
+  h2 {
+    @apply font-display text-base font-bold tracking-tight text-[#0A0A0A];
+  }
+
+  h3 {
+    @apply font-display text-sm font-semibold tracking-tight text-[#0A0A0A];
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-amount {
+    @apply font-mono text-3xl font-semibold tracking-tight tabular-nums text-[#0A0A0A];
+  }
+
+  .field-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-[#475569];
+  }
+
+  .sku-code {
+    @apply font-mono text-xs tabular-nums text-[#475569];
+  }
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ==========================================================================
+   SISTEMA DE IMPRESIÓN LOGIK (A4 & MEDIA CARTA)
+   ========================================================================== */
+.print-avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media print {
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0A0A0A !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   LOGIK ESTADIO BROADCAST — ANIMACIONES 60FPS PARA PANTALLA TV
+   ========================================================================== */
+@keyframes logik-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes logik-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes logik-feed-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logik-float-badge {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+
+.animate-logik-shimmer {
+  animation: logik-shimmer 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-logik-marquee {
+  display: flex;
+  width: max-content;
+  animation: logik-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-logik-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-logik-feed-in {
+  animation: logik-feed-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-logik-float-badge {
+  animation: logik-float-badge 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
