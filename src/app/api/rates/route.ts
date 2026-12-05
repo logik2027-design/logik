@@ -1,5 +1,7 @@
+import https from "node:https";
 import { NextResponse } from "next/server";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 interface BcvBusinessDayInfo {
@@ -57,58 +59,176 @@ function getBcvBusinessDayInfo(now = new Date()): BcvBusinessDayInfo {
   };
 }
 
-async function fetchBcvRate(): Promise<{
+function fetchHtmlInsecure(url: string, timeoutMs = 8000): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const req = https.get(
+      url,
+      {
+        rejectUnauthorized: false,
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          Accept: "text/html,application/xhtml+xml",
+        },
+        timeout: timeoutMs,
+      },
+      (res) => {
+        if (
+          res.statusCode &&
+          res.statusCode >= 300 &&
+          res.statusCode < 400 &&
+          res.headers.location
+        ) {
+          fetchHtmlInsecure(res.headers.location, timeoutMs)
+            .then(resolve)
+            .catch(reject);
+          return;
+        }
+        let body = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => {
+          body += chunk;
+        });
+        res.on("end", () => resolve(body));
+      }
+    );
+    req.on("timeout", () => {
+      req.destroy(new Error("Timeout fetching BCV"));
+    });
+    req.on("error", reject);
+  });
+}
+
+function parseBcvNumber(raw: string): number {
+  const cleaned = raw.trim().replace(/\./g, "").replace(",", ".");
+  return Number(cleaned);
+}
+
+async function fetchOfficialBcvWeb(): Promise<{
   rate: number;
-  source: string;
-  apiUpdatedAt?: string;
+  valueDate: string | null;
+  valueDateLabel: string | null;
 } | null> {
-  // Fuente primaria: DolarAPI Venezuela (BCV oficial, incluye tasa publicada para siguiente día hábil los fines de semana)
+  try {
+    const html = await fetchHtmlInsecure("https://www.bcv.org.ve/", 8000);
+    const idx = html.indexOf('id="dolar"');
+    if (idx === -1) return null;
+
+    const snippet = html.slice(idx, idx + 1200);
+    const rateMatch = snippet.match(/<strong[^>]*>\s*([0-9.,]+)\s*<\/strong>/i);
+    if (!rateMatch?.[1]) return null;
+
+    const rate = parseBcvNumber(rateMatch[1]);
+    if (!Number.isFinite(rate) || rate <= 0) return null;
+
+    const isoMatch = snippet.match(/content="(\d{4}-\d{2}-\d{2})/i);
+    const labelMatch = snippet.match(
+      /date-display-single[^>]*>\s*([^<]+?)\s*</i
+    );
+
+    return {
+      rate: Number(rate.toFixed(4)),
+      valueDate: isoMatch?.[1] ?? null,
+      valueDateLabel: labelMatch?.[1]?.replace(/\s+/g, " ") ?? null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchDolarApiOficial(): Promise<{
+  rate: number;
+  valueDate: string | null;
+} | null> {
   try {
     const res = await fetch("https://ve.dolarapi.com/v1/dolares/oficial", {
       cache: "no-store",
       signal: AbortSignal.timeout(6000),
     });
-    if (res.ok) {
-      const data = (await res.json()) as {
-        promedio?: number;
-        precio?: number;
-        fechaActualizacion?: string;
-      };
-      const val = Number(data.promedio ?? data.precio);
-      if (Number.isFinite(val) && val > 0) {
-        return {
-          rate: Number(val.toFixed(4)),
-          source: "BCV Oficial (DolarAPI)",
-          apiUpdatedAt: data.fechaActualizacion,
-        };
-      }
-    }
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      promedio?: number;
+      precio?: number;
+      fechaActualizacion?: string;
+    };
+    const val = Number(data.promedio ?? data.precio);
+    if (!Number.isFinite(val) || val <= 0) return null;
+    return {
+      rate: Number(val.toFixed(4)),
+      valueDate: data.fechaActualizacion
+        ? data.fechaActualizacion.slice(0, 10)
+        : null,
+    };
   } catch {
-    // intentar fallback
+    return null;
+  }
+}
+
+async function resolveBcvRate(dayInfo: BcvBusinessDayInfo): Promise<{
+  rate: number;
+  source: string;
+  effectiveDate: string;
+} | null> {
+  const [bcvWeb, dolarApi] = await Promise.all([
+    fetchOfficialBcvWeb(),
+    fetchDolarApiOficial(),
+  ]);
+
+  // 1) Fin de semana (Sábado / Domingo): aplicar la tasa oficial del siguiente día hábil (Lunes)
+  //    publicada directamente en bcv.org.ve con Fecha Valor del lunes.
+  if (dayInfo.isWeekend) {
+    if (bcvWeb) {
+      return {
+        rate: bcvWeb.rate,
+        source: `BCV Oficial (${bcvWeb.valueDateLabel ?? "Siguiente día hábil"})`,
+        effectiveDate: bcvWeb.valueDate ?? dayInfo.effectiveDate,
+      };
+    }
+    if (dolarApi) {
+      return {
+        rate: dolarApi.rate,
+        source: "BCV Oficial (DolarAPI fallback)",
+        effectiveDate: dolarApi.valueDate ?? dayInfo.effectiveDate,
+      };
+    }
+    return null;
   }
 
-  // Fallback: open.er-api.com (tasa oficial USD/VES)
-  try {
-    const res = await fetch("https://open.er-api.com/v6/latest/USD", {
-      cache: "no-store",
-      signal: AbortSignal.timeout(6000),
-    });
-    if (res.ok) {
-      const data = (await res.json()) as {
-        rates?: Record<string, number>;
-        time_last_update_utc?: string;
-      };
-      const val = Number(data.rates?.VES);
-      if (Number.isFinite(val) && val > 0) {
-        return {
-          rate: Number(val.toFixed(4)),
-          source: "BCV Referencial (ER-API)",
-          apiUpdatedAt: data.time_last_update_utc,
-        };
-      }
-    }
-  } catch {
-    // ignore
+  // 2) Lunes a Viernes: aplicar la tasa correspondiente al día en curso (caracasDate).
+  //    Si bcv.org.ve coincide con hoy, usarla directamente.
+  if (bcvWeb && bcvWeb.valueDate === dayInfo.caracasDate) {
+    return {
+      rate: bcvWeb.rate,
+      source: `BCV Oficial (${bcvWeb.valueDateLabel ?? dayInfo.caracasDate})`,
+      effectiveDate: bcvWeb.valueDate,
+    };
+  }
+
+  //    Si en la tarde de L-V el portal BCV ya publicó la tasa de mañana,
+  //    priorizar DolarAPI si conserva la tasa vigente de hoy.
+  if (dolarApi && dolarApi.valueDate === dayInfo.caracasDate) {
+    return {
+      rate: dolarApi.rate,
+      source: `BCV Oficial del Día (${dayInfo.caracasDate})`,
+      effectiveDate: dolarApi.valueDate,
+    };
+  }
+
+  //    Fallback ordenado: portal oficial BCV, luego DolarAPI.
+  if (bcvWeb) {
+    return {
+      rate: bcvWeb.rate,
+      source: `BCV Oficial (${bcvWeb.valueDateLabel ?? "Vigente"})`,
+      effectiveDate: bcvWeb.valueDate ?? dayInfo.effectiveDate,
+    };
+  }
+
+  if (dolarApi) {
+    return {
+      rate: dolarApi.rate,
+      source: "BCV Oficial (DolarAPI)",
+      effectiveDate: dolarApi.valueDate ?? dayInfo.effectiveDate,
+    };
   }
 
   return null;
@@ -189,7 +309,7 @@ async function fetchUsdtRate(): Promise<{
 export async function GET() {
   const dayInfo = getBcvBusinessDayInfo();
   const [bcvRes, usdtRes] = await Promise.all([
-    fetchBcvRate(),
+    resolveBcvRate(dayInfo),
     fetchUsdtRate(),
   ]);
 
@@ -207,7 +327,7 @@ export async function GET() {
       bcvSource: bcvRes?.source ?? "Sin conexión",
       usdtSource: usdtRes?.source ?? "Sin conexión",
       caracasDate: dayInfo.caracasDate,
-      bcvEffectiveDate: dayInfo.effectiveDate,
+      bcvEffectiveDate: bcvRes?.effectiveDate ?? dayInfo.effectiveDate,
       isWeekend: dayInfo.isWeekend,
       bcvRuleLabel: dayInfo.ruleLabel,
       spreadPct,
