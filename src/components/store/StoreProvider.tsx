@@ -207,7 +207,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const computeSpreadPct = (bcv: number, usdt: number, extraMargin: number) => {
     if (bcv <= 0 || usdt <= 0) return null;
     const raw = ((usdt - bcv) / bcv) * 100 + extraMargin;
-    return Number(Math.max(0, raw).toFixed(2));
+    // Regla LogiK: piso mínimo 30%, tolerancia +2 pts antes de saltar en escalones de 5 en 5 (30 → 35 → 40 → 45...)
+    if (raw <= 32) return 30;
+    const stepsAbove30 = Math.ceil((raw - 32) / 5);
+    return 30 + stepsAbove30 * 5;
   };
 
   const persistRateSettings = React.useCallback(

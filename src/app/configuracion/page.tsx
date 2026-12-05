@@ -117,15 +117,21 @@ export default function ConfiguracionPage() {
   const parsedExtraMargin = Number(extraMarginValue);
   const parsedCasheaPct = Number(casheaPctValue);
 
-  const effectiveSurcharge =
-    autoSpread && liveSpreadPct !== null
+  const rawAutoSurcharge =
+    liveSpreadPct !== null
       ? Number(
-          Math.max(
-            0,
+          (
             liveSpreadPct +
-              (!Number.isNaN(parsedExtraMargin) ? parsedExtraMargin : 0)
+            (!Number.isNaN(parsedExtraMargin) ? parsedExtraMargin : 0)
           ).toFixed(2)
         )
+      : null;
+
+  const effectiveSurcharge =
+    autoSpread && rawAutoSurcharge !== null
+      ? rawAutoSurcharge <= 32
+        ? 30
+        : 30 + Math.ceil((rawAutoSurcharge - 32) / 5) * 5
       : !Number.isNaN(parsedSurcharge) && parsedSurcharge >= 0
         ? parsedSurcharge
         : regularSurchargePct;
@@ -455,7 +461,9 @@ export default function ConfiguracionPage() {
                   +{effectiveSurcharge}%
                 </p>
                 <p className="mt-1 text-[10.5px] text-[#475569]">
-                  Aplicado en POS y Cotizaciones
+                  {autoSpread && rawAutoSurcharge !== null
+                    ? `Base ${rawAutoSurcharge}% → Escalón 5 en 5 (piso 30%)`
+                    : "Aplicado en POS y Cotizaciones"}
                 </p>
               </div>
             </div>
