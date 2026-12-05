@@ -7,20 +7,24 @@ import {
   ClipboardCheck,
   ShieldCheck,
   Copy,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui";
 import {
+  DeliveryNotePrint,
   ServiceIntakePrint,
   RefurbishedCertPrint,
   WarrantyCertificatePrint,
+  type DeliveryNotePrintData,
   type PaperSize,
   type ServiceIntakeData,
   type RefurbishedCertData,
   type WarrantyCertificateData,
 } from "@/components/print";
+import { useStore } from "@/components/store/StoreProvider";
 import { cn } from "@/lib/utils";
 
-type DocumentTab = "intake" | "refurbished" | "warranty";
+type DocumentTab = "delivery_note" | "intake" | "refurbished" | "warranty";
 
 const SAMPLE_INTAKE_DATA: ServiceIntakeData = {
   folio: "#LGK-ST-0148",
@@ -158,15 +162,53 @@ const TABS: {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
+  { id: "delivery_note", label: "Nota de Entrega (Garantía)", icon: FileText },
   { id: "intake", label: "Orden de Servicio", icon: Wrench },
   { id: "refurbished", label: "Checklist Refurbished", icon: ClipboardCheck },
   { id: "warranty", label: "Certificado de Garantía", icon: ShieldCheck },
 ];
 
 export default function PrintCenterPage() {
-  const [activeTab, setActiveTab] = React.useState<DocumentTab>("intake");
+  const { exchangeRate } = useStore();
+  const [activeTab, setActiveTab] =
+    React.useState<DocumentTab>("delivery_note");
   const [paperSize, setPaperSize] = React.useState<PaperSize>("A4");
   const [dualCopy, setDualCopy] = React.useState<boolean>(false);
+
+  const sampleDeliveryNoteData: DeliveryNotePrintData = {
+    docType: "NOTA DE ENTREGA",
+    folio: "FAC-004895",
+    issuedAt: new Date().toLocaleString("es-VE"),
+    customerName: "Andrés Eduardo Villalobos",
+    customerDoc: "V-24.819.302",
+    customerPhone: "+58 412-555-0194",
+    advisorName: "Camila Rojas",
+    modality: "DIVISAS",
+    exchangeRate,
+    deliveryMode: "TIENDA",
+    paymentSummary: "Pago Mixto (Efectivo USD + Pago Móvil)",
+    paymentSplits: [
+      { method: "Efectivo USD", amountUsd: 250 },
+      { method: "Pago Móvil", amountUsd: 130, reference: "REF-849201" },
+    ],
+    items: [
+      {
+        sku: "SKU-LNV-T14G2-I5 · S/N PF3X92KL-8410",
+        description: "Lenovo ThinkPad T14 Gen 2 · Core i5 · 16GB RAM · 512GB NVMe (Grado A+)",
+        qty: 1,
+        unitPrice: 380,
+      },
+      {
+        sku: "ACC-BOLSO-14",
+        description: "Funda Protectora Neopreno 14\"",
+        qty: 1,
+        unitPrice: 0,
+        isGift: true,
+      },
+    ],
+    totalUsd: 380,
+    note: "Equipo entregado con cargador original USB-C 65W verificado en mostrador.",
+  };
 
   const handlePrint = () => {
     window.print();
@@ -270,6 +312,13 @@ export default function PrintCenterPage() {
       {/* Área de Simulación Visual de Hoja (Fondo #F1F5F9 en pantalla, puro #FFFFFF al imprimir) */}
       <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0 print:overflow-visible">
         <div className="mx-auto w-fit print:w-auto">
+          {activeTab === "delivery_note" && (
+            <DeliveryNotePrint
+              paperSize={paperSize}
+              data={sampleDeliveryNoteData}
+            />
+          )}
+
           {activeTab === "intake" && (
             <ServiceIntakePrint
               paperSize={paperSize}

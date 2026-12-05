@@ -9,6 +9,7 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Plus,
+  X,
 } from "lucide-react";
 import {
   Badge,
@@ -22,10 +23,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui";
+import {
+  DeliveryNotePrint,
+  type PaperSize,
+} from "@/components/print";
 import { downloadCsv, useStore } from "@/components/store/StoreProvider";
 import {
   getSaleStatusVariant,
   type PaymentMethod,
+  type SaleRecord,
 } from "@/lib/mock-data";
 import { cn, formatCurrency } from "@/lib/utils";
 
@@ -51,6 +57,10 @@ export default function VentasPage() {
     registerDailyClosing,
   } = useStore();
   const [tab, setTab] = React.useState<CashTab>("facturas");
+  const [printingSale, setPrintingSale] = React.useState<SaleRecord | null>(
+    null
+  );
+  const [paperSize, setPaperSize] = React.useState<PaperSize>("A4");
   const [rateDraft, setRateDraft] = React.useState(String(exchangeRate));
   const [closingFeedback, setClosingFeedback] = React.useState<{
     ok: boolean;
@@ -176,6 +186,97 @@ export default function VentasPage() {
         : res.error ?? "Error al cerrar caja.",
     });
   };
+
+  if (printingSale) {
+    return (
+      <div className="space-y-4 print:space-y-0">
+        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3.5 shadow-sm">
+          <div className="flex items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setPrintingSale(null)}
+            >
+              <X className="h-4 w-4" />
+              Volver a Ventas
+            </Button>
+            <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F6F8FB] p-0.5 text-xs font-mono">
+              <button
+                type="button"
+                onClick={() => setPaperSize("A4")}
+                className={cn(
+                  "rounded-md px-2.5 py-1 font-semibold",
+                  paperSize === "A4"
+                    ? "bg-[#0A0A0A] text-white"
+                    : "text-[#475569]"
+                )}
+              >
+                A4
+              </button>
+              <button
+                type="button"
+                onClick={() => setPaperSize("HALF_LETTER")}
+                className={cn(
+                  "rounded-md px-2.5 py-1 font-semibold",
+                  paperSize === "HALF_LETTER"
+                    ? "bg-[#0A0A0A] text-white"
+                    : "text-[#475569]"
+                )}
+              >
+                Media Carta
+              </button>
+            </div>
+          </div>
+          <Button
+            variant="primary"
+            size="sm"
+            shape="pill"
+            onClick={() => window.print()}
+          >
+            <Printer className="h-4 w-4" />
+            Imprimir Nota / Guardar PDF
+          </Button>
+        </div>
+
+        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0">
+          <div className="mx-auto w-fit print:w-auto">
+            <DeliveryNotePrint
+              paperSize={paperSize}
+              data={{
+                docType: "NOTA DE ENTREGA",
+                folio: printingSale.invoice,
+                issuedAt: printingSale.date,
+                customerName: printingSale.customer,
+                advisorName: "Mostrador LogiK",
+                modality: printingSale.priceModality ?? "DIVISAS",
+                exchangeRate,
+                deliveryMode: printingSale.deliveryMode ?? "TIENDA",
+                deliveryDetails: printingSale.deliveryDetails,
+                paymentSummary: printingSale.paymentMethod,
+                paymentSplits: printingSale.paymentSplits,
+                pendingBalanceUsd: printingSale.pendingBalanceUsd,
+                casheaOrderCode: printingSale.casheaOrderCode,
+                items: [
+                  {
+                    description: `Equipos / Servicios LogiK (${printingSale.itemsCount} ítem${printingSale.itemsCount === 1 ? "" : "s"})`,
+                    qty: printingSale.itemsCount,
+                    unitPrice: Number(
+                      (
+                        printingSale.totalUsd /
+                        Math.max(1, printingSale.itemsCount)
+                      ).toFixed(2)
+                    ),
+                  },
+                ],
+                totalUsd: printingSale.totalUsd,
+                note: printingSale.note,
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -317,6 +418,7 @@ export default function VentasPage() {
                 <TableHead numeric>Ítems</TableHead>
                 <TableHead numeric>Total USD</TableHead>
                 <TableHead numeric>Equiv. VES</TableHead>
+                <TableHead align="right">Nota</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -354,6 +456,16 @@ export default function VentasPage() {
                   <TableCell numeric>{formatCurrency(sale.totalUsd)}</TableCell>
                   <TableCell numeric className="text-[#475569]">
                     {formatCurrency(sale.totalUsd * exchangeRate, "VES")}
+                  </TableCell>
+                  <TableCell align="right">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setPrintingSale(sale)}
+                    >
+                      <Printer className="h-3.5 w-3.5" />
+                      Nota
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))}

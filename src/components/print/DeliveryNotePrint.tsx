@@ -296,6 +296,53 @@ export function DeliveryNotePrint({
           </section>
         )}
 
+        {/* Condiciones de Garantía (en Nota de Entrega) */}
+        {!isQuote && (
+          <section
+            className={cn(
+              "print-avoid-break rounded-lg border border-[#CBD5E1] bg-[#F8FAFC]",
+              compact ? "px-2.5 py-2 space-y-1" : "px-3.5 py-2.5 space-y-1.5"
+            )}
+          >
+            <p className="font-display font-bold uppercase tracking-wider text-[#0052FF] text-[8.5px]">
+              Condiciones y Términos de Garantía · LogiK
+            </p>
+            <ol
+              className={cn(
+                "list-decimal pl-3.5 text-[#334155] leading-snug space-y-0.5",
+                compact ? "text-[7.5px]" : "text-[8.5px]"
+              )}
+            >
+              <li>
+                <strong>Cobertura:</strong> Los equipos reacondicionados
+                certificados LogiK cuentan con garantía de{" "}
+                <strong>90 días</strong> por defectos de hardware (placa base,
+                procesador, memoria RAM y almacenamiento). Cargadores, baterías
+                y accesorios poseen <strong>30 días</strong> de garantía.
+              </li>
+              <li>
+                <strong>Requisitos indispensables:</strong> Presentar esta Nota
+                de Entrega original, el equipo con su{" "}
+                <strong>sello de seguridad intacto</strong> y el número de serie
+                (S/N) coincidente con el registro de venta.
+              </li>
+              <li>
+                <strong>Exclusiones:</strong> No cubre daños físicos (golpes,
+                caídas, pantalla fracturada o bisagras forzadas), derrame de
+                líquidos/humedad, fallas eléctricas sin regulador/protector,
+                intervención por terceros no autorizados ni fallas de software,
+                virus o bloqueos de cuentas/BIOS.
+              </li>
+              <li>
+                <strong>Diagnóstico y conformidad:</strong> Toda garantía pasa
+                por evaluación en nuestro Laboratorio Técnico (24–72h hábiles).
+                Al firmar <em>&ldquo;Recibí Conforme&rdquo;</em>, el cliente
+                declara haber revisado el equipo y aceptado estas condiciones.
+              </li>
+            </ol>
+          </section>
+        )}
+
         {/* Firmas (solo en Nota de Entrega) */}
         {!isQuote && (
           <section
