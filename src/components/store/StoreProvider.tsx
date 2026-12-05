@@ -168,7 +168,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [autoRegularFromSpread, setAutoRegularFromSpreadState] =
     React.useState<boolean>(true);
   const [regularExtraMarginPct, setRegularExtraMarginPctState] =
-    React.useState<number>(0);
+    React.useState<number>(14);
   const [casheaSurchargePct, setCasheaSurchargePctState] =
     React.useState<number>(0);
   const [bcvEffectiveDate, setBcvEffectiveDate] = React.useState<string>("");
