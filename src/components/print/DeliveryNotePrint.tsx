@@ -316,7 +316,7 @@ export function DeliveryNotePrint({
               <li>
                 <strong>Cobertura:</strong> Los equipos reacondicionados
                 certificados LogiK cuentan con garantía de{" "}
-                <strong>90 días</strong> por defectos de hardware (placa base,
+                <strong>180 días</strong> por defectos de hardware (placa base,
                 procesador, memoria RAM y almacenamiento). Cargadores, baterías
                 y accesorios poseen <strong>30 días</strong> de garantía.
               </li>
