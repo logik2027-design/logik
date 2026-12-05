@@ -94,6 +94,9 @@ interface StoreContextValue {
   exchangeRate: number;
   usdtRate: number;
   regularSurchargePct: number;
+  autoRegularFromSpread: boolean;
+  regularExtraMarginPct: number;
+  casheaSurchargePct: number;
   bcvEffectiveDate: string;
   bcvRuleLabel: string;
   bcvSource: string;
@@ -105,6 +108,9 @@ interface StoreContextValue {
     exchangeRate?: number;
     usdtRate?: number;
     regularSurchargePct?: number;
+    autoRegularFromSpread?: boolean;
+    regularExtraMarginPct?: number;
+    casheaSurchargePct?: number;
   }) => void;
   refreshRates: () => Promise<void>;
   isRemoteConnected: boolean;
@@ -159,6 +165,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [usdtRate, setUsdtRateState] = React.useState<number>(0);
   const [regularSurchargePct, setRegularSurchargePctState] =
     React.useState<number>(8);
+  const [autoRegularFromSpread, setAutoRegularFromSpreadState] =
+    React.useState<boolean>(true);
+  const [regularExtraMarginPct, setRegularExtraMarginPctState] =
+    React.useState<number>(0);
+  const [casheaSurchargePct, setCasheaSurchargePctState] =
+    React.useState<number>(0);
   const [bcvEffectiveDate, setBcvEffectiveDate] = React.useState<string>("");
   const [bcvRuleLabel, setBcvRuleLabel] = React.useState<string>(
     "Día hábil (L–V · tasa del día)"
@@ -171,11 +183,41 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [isSyncingRates, setIsSyncingRates] = React.useState<boolean>(false);
   const [hydrated, setHydrated] = React.useState(false);
 
+  const autoSpreadRef = React.useRef(autoRegularFromSpread);
+  const extraMarginRef = React.useRef(regularExtraMarginPct);
+  const exchangeRateRef = React.useRef(exchangeRate);
+  const usdtRateRef = React.useRef(usdtRate);
+
+  React.useEffect(() => {
+    autoSpreadRef.current = autoRegularFromSpread;
+  }, [autoRegularFromSpread]);
+
+  React.useEffect(() => {
+    extraMarginRef.current = regularExtraMarginPct;
+  }, [regularExtraMarginPct]);
+
+  React.useEffect(() => {
+    exchangeRateRef.current = exchangeRate;
+  }, [exchangeRate]);
+
+  React.useEffect(() => {
+    usdtRateRef.current = usdtRate;
+  }, [usdtRate]);
+
+  const computeSpreadPct = (bcv: number, usdt: number, extraMargin: number) => {
+    if (bcv <= 0 || usdt <= 0) return null;
+    const raw = ((usdt - bcv) / bcv) * 100 + extraMargin;
+    return Number(Math.max(0, raw).toFixed(2));
+  };
+
   const persistRateSettings = React.useCallback(
     (payload: {
       exchange_rate?: number;
       usdt_rate?: number;
       regular_surcharge_pct?: number;
+      auto_regular_from_spread?: boolean;
+      regular_extra_margin_pct?: number;
+      cashea_surcharge_pct?: number;
       bcv_effective_date?: string;
       bcv_rule_label?: string;
       rates_updated_at?: string;
@@ -201,31 +243,82 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       exchangeRate?: number;
       usdtRate?: number;
       regularSurchargePct?: number;
+      autoRegularFromSpread?: boolean;
+      regularExtraMarginPct?: number;
+      casheaSurchargePct?: number;
     }) => {
       const dbPatch: {
         exchange_rate?: number;
         usdt_rate?: number;
         regular_surcharge_pct?: number;
+        auto_regular_from_spread?: boolean;
+        regular_extra_margin_pct?: number;
+        cashea_surcharge_pct?: number;
         rates_updated_at?: string;
       } = { rates_updated_at: new Date().toISOString() };
 
-      if (
+      const nextBcv =
         typeof patch.exchangeRate === "number" &&
         Number.isFinite(patch.exchangeRate) &&
         patch.exchangeRate > 0
-      ) {
-        setExchangeRateState(patch.exchangeRate);
-        dbPatch.exchange_rate = patch.exchangeRate;
-      }
-      if (
+          ? patch.exchangeRate
+          : exchangeRateRef.current;
+
+      const nextUsdt =
         typeof patch.usdtRate === "number" &&
         Number.isFinite(patch.usdtRate) &&
         patch.usdtRate >= 0
-      ) {
-        setUsdtRateState(patch.usdtRate);
-        dbPatch.usdt_rate = patch.usdtRate;
+          ? patch.usdtRate
+          : usdtRateRef.current;
+
+      const nextAuto =
+        typeof patch.autoRegularFromSpread === "boolean"
+          ? patch.autoRegularFromSpread
+          : autoSpreadRef.current;
+
+      const nextExtra =
+        typeof patch.regularExtraMarginPct === "number" &&
+        Number.isFinite(patch.regularExtraMarginPct)
+          ? patch.regularExtraMarginPct
+          : extraMarginRef.current;
+
+      if (typeof patch.exchangeRate === "number" && patch.exchangeRate > 0) {
+        setExchangeRateState(nextBcv);
+        dbPatch.exchange_rate = nextBcv;
+      }
+      if (typeof patch.usdtRate === "number" && patch.usdtRate >= 0) {
+        setUsdtRateState(nextUsdt);
+        dbPatch.usdt_rate = nextUsdt;
+      }
+      if (typeof patch.autoRegularFromSpread === "boolean") {
+        setAutoRegularFromSpreadState(nextAuto);
+        autoSpreadRef.current = nextAuto;
+        dbPatch.auto_regular_from_spread = nextAuto;
       }
       if (
+        typeof patch.regularExtraMarginPct === "number" &&
+        Number.isFinite(patch.regularExtraMarginPct)
+      ) {
+        setRegularExtraMarginPctState(nextExtra);
+        extraMarginRef.current = nextExtra;
+        dbPatch.regular_extra_margin_pct = nextExtra;
+      }
+      if (
+        typeof patch.casheaSurchargePct === "number" &&
+        Number.isFinite(patch.casheaSurchargePct) &&
+        patch.casheaSurchargePct >= 0
+      ) {
+        setCasheaSurchargePctState(patch.casheaSurchargePct);
+        dbPatch.cashea_surcharge_pct = patch.casheaSurchargePct;
+      }
+
+      if (nextAuto) {
+        const computed = computeSpreadPct(nextBcv, nextUsdt, nextExtra);
+        if (computed !== null) {
+          setRegularSurchargePctState(computed);
+          dbPatch.regular_surcharge_pct = computed;
+        }
+      } else if (
         typeof patch.regularSurchargePct === "number" &&
         Number.isFinite(patch.regularSurchargePct) &&
         patch.regularSurchargePct >= 0
@@ -258,10 +351,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const dbPatch: {
         exchange_rate?: number;
         usdt_rate?: number;
+        regular_surcharge_pct?: number;
         bcv_effective_date?: string;
         bcv_rule_label?: string;
         rates_updated_at?: string;
       } = {};
+
+      const finalBcv =
+        typeof data.bcv === "number" && data.bcv > 0
+          ? data.bcv
+          : exchangeRateRef.current;
+      const finalUsdt =
+        typeof data.usdt === "number" && data.usdt > 0
+          ? data.usdt
+          : usdtRateRef.current;
 
       if (typeof data.bcv === "number" && data.bcv > 0) {
         setExchangeRateState(data.bcv);
@@ -271,6 +374,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setUsdtRateState(data.usdt);
         dbPatch.usdt_rate = data.usdt;
       }
+
+      if (autoSpreadRef.current) {
+        const computed = computeSpreadPct(
+          finalBcv,
+          finalUsdt,
+          extraMarginRef.current
+        );
+        if (computed !== null) {
+          setRegularSurchargePctState(computed);
+          dbPatch.regular_surcharge_pct = computed;
+        }
+      }
+
       if (data.bcvSource) setBcvSource(data.bcvSource);
       if (data.usdtSource) setUsdtSource(data.usdtSource);
       if (data.bcvEffectiveDate) {
@@ -415,6 +531,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             ) {
               setRegularSurchargePctState(
                 Number(settingsRes.data.regular_surcharge_pct)
+              );
+            }
+            if (typeof settingsRes.data.auto_regular_from_spread === "boolean") {
+              setAutoRegularFromSpreadState(
+                settingsRes.data.auto_regular_from_spread
+              );
+              autoSpreadRef.current = settingsRes.data.auto_regular_from_spread;
+            }
+            if (
+              settingsRes.data.regular_extra_margin_pct !== null &&
+              settingsRes.data.regular_extra_margin_pct !== undefined
+            ) {
+              const extra = Number(settingsRes.data.regular_extra_margin_pct);
+              setRegularExtraMarginPctState(extra);
+              extraMarginRef.current = extra;
+            }
+            if (
+              settingsRes.data.cashea_surcharge_pct !== null &&
+              settingsRes.data.cashea_surcharge_pct !== undefined
+            ) {
+              setCasheaSurchargePctState(
+                Number(settingsRes.data.cashea_surcharge_pct)
               );
             }
             if (settingsRes.data.bcv_effective_date) {
@@ -825,6 +963,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       exchangeRate,
       usdtRate,
       regularSurchargePct,
+      autoRegularFromSpread,
+      regularExtraMarginPct,
+      casheaSurchargePct,
       bcvEffectiveDate,
       bcvRuleLabel,
       bcvSource,
@@ -852,6 +993,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       exchangeRate,
       usdtRate,
       regularSurchargePct,
+      autoRegularFromSpread,
+      regularExtraMarginPct,
+      casheaSurchargePct,
       bcvEffectiveDate,
       bcvRuleLabel,
       bcvSource,

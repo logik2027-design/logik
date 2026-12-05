@@ -80,6 +80,7 @@ export default function PosPage() {
     exchangeRate,
     usdtRate,
     regularSurchargePct,
+    casheaSurchargePct,
     bcvEffectiveDate,
     bcvRuleLabel,
     recordSale,
@@ -186,9 +187,13 @@ export default function PosPage() {
     });
   }, [products, query, selectedCategory]);
 
-  // Factor de precio según modalidad (REGULAR aplica el % de recargo configurado sobre Divisas)
+  // Factor de precio según modalidad (REGULAR y CASHEA usan sus % configurados)
   const priceFactor =
-    priceModality === "REGULAR" ? 1 + regularSurchargePct / 100 : 1;
+    priceModality === "REGULAR"
+      ? 1 + regularSurchargePct / 100
+      : priceModality === "CASHEA"
+        ? 1 + casheaSurchargePct / 100
+        : 1;
 
   const getItemEffectivePrice = (item: CartItem) =>
     item.isGift ? 0 : Number((item.basePriceUsd * priceFactor).toFixed(2));
@@ -558,7 +563,12 @@ export default function PosPage() {
                   [
                     ["DIVISAS", "Divisas (Promo)"],
                     ["REGULAR", `Regular (+${regularSurchargePct}%)`],
-                    ["CASHEA", "Cashea (40% + 3c)"],
+                    [
+                      "CASHEA",
+                      casheaSurchargePct > 0
+                        ? `Cashea (+${casheaSurchargePct}%)`
+                        : "Cashea (40% + 3c)",
+                    ],
                   ] as [PriceModality, string][]
                 ).map(([mod, label]) => (
                   <button

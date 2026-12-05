@@ -27,6 +27,9 @@ export default function ConfiguracionPage() {
     exchangeRate,
     usdtRate,
     regularSurchargePct,
+    autoRegularFromSpread,
+    regularExtraMarginPct,
+    casheaSurchargePct,
     bcvEffectiveDate,
     bcvRuleLabel,
     bcvSource,
@@ -57,6 +60,15 @@ export default function ConfiguracionPage() {
   const [surchargeValue, setSurchargeValue] = React.useState(
     String(regularSurchargePct)
   );
+  const [autoSpread, setAutoSpread] = React.useState<boolean>(
+    autoRegularFromSpread
+  );
+  const [extraMarginValue, setExtraMarginValue] = React.useState(
+    String(regularExtraMarginPct)
+  );
+  const [casheaPctValue, setCasheaPctValue] = React.useState(
+    String(casheaSurchargePct)
+  );
 
   React.useEffect(() => {
     setRateValue(String(exchangeRate));
@@ -69,6 +81,18 @@ export default function ConfiguracionPage() {
   React.useEffect(() => {
     setSurchargeValue(String(regularSurchargePct));
   }, [regularSurchargePct]);
+
+  React.useEffect(() => {
+    setAutoSpread(autoRegularFromSpread);
+  }, [autoRegularFromSpread]);
+
+  React.useEffect(() => {
+    setExtraMarginValue(String(regularExtraMarginPct));
+  }, [regularExtraMarginPct]);
+
+  React.useEffect(() => {
+    setCasheaPctValue(String(casheaSurchargePct));
+  }, [casheaSurchargePct]);
 
   const [storeName, setStoreName] = React.useState(
     "LogiK — Tecnología con Criterio"
@@ -90,28 +114,58 @@ export default function ConfiguracionPage() {
 
   const sampleDivisas = 350;
   const parsedSurcharge = Number(surchargeValue);
+  const parsedExtraMargin = Number(extraMarginValue);
+  const parsedCasheaPct = Number(casheaPctValue);
+
   const effectiveSurcharge =
-    !Number.isNaN(parsedSurcharge) && parsedSurcharge >= 0
-      ? parsedSurcharge
-      : regularSurchargePct;
+    autoSpread && liveSpreadPct !== null
+      ? Number(
+          Math.max(
+            0,
+            liveSpreadPct +
+              (!Number.isNaN(parsedExtraMargin) ? parsedExtraMargin : 0)
+          ).toFixed(2)
+        )
+      : !Number.isNaN(parsedSurcharge) && parsedSurcharge >= 0
+        ? parsedSurcharge
+        : regularSurchargePct;
+
+  const effectiveCasheaPct =
+    !Number.isNaN(parsedCasheaPct) && parsedCasheaPct >= 0
+      ? parsedCasheaPct
+      : casheaSurchargePct;
+
   const sampleRegularUsd = Number(
     (sampleDivisas * (1 + effectiveSurcharge / 100)).toFixed(2)
   );
   const sampleRegularBs = Number((sampleRegularUsd * exchangeRate).toFixed(2));
+  const sampleCasheaUsd = Number(
+    (sampleDivisas * (1 + effectiveCasheaPct / 100)).toFixed(2)
+  );
+  const sampleCasheaDown = Number((sampleCasheaUsd * 0.4).toFixed(2));
+  const sampleCasheaInstallment = Number(
+    ((sampleCasheaUsd * 0.6) / 3).toFixed(2)
+  );
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const parsedBcv = Number(rateValue);
     const parsedUsdt = Number(usdtValue);
     const parsedPct = Number(surchargeValue);
+    const parsedExtra = Number(extraMarginValue);
+    const parsedCashea = Number(casheaPctValue);
 
     updateRateSettings({
       exchangeRate:
         !Number.isNaN(parsedBcv) && parsedBcv > 0 ? parsedBcv : undefined,
       usdtRate:
         !Number.isNaN(parsedUsdt) && parsedUsdt >= 0 ? parsedUsdt : undefined,
+      autoRegularFromSpread: autoSpread,
+      regularExtraMarginPct: !Number.isNaN(parsedExtra) ? parsedExtra : 0,
       regularSurchargePct:
         !Number.isNaN(parsedPct) && parsedPct >= 0 ? parsedPct : undefined,
+      casheaSurchargePct:
+        !Number.isNaN(parsedCashea) && parsedCashea >= 0 ? parsedCashea : 0,
     });
     setSavedToast(true);
     window.setTimeout(() => setSavedToast(false), 2000);
@@ -407,7 +461,30 @@ export default function ConfiguracionPage() {
             </div>
 
             <form onSubmit={handleSave} className="space-y-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {/* Toggle cálculo automático Regular desde brecha USDT/BCV */}
+              <div className="flex flex-col gap-2 rounded-xl border border-[#0052FF]/20 bg-[#EBF2FF]/40 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-bold text-[#0A0A0A]">
+                    Recargo Regular automático desde brecha USDT / BCV
+                  </p>
+                  <p className="text-[11px] text-[#475569]">
+                    Cuando está activo, el Precio Regular se recalcula
+                    automáticamente con la diferencia real entre USDT y BCV más
+                    el margen adicional que indiques.
+                  </p>
+                </div>
+                <label className="inline-flex cursor-pointer items-center gap-2 shrink-0 text-xs font-semibold text-[#0052FF]">
+                  <input
+                    type="checkbox"
+                    checked={autoSpread}
+                    onChange={(e) => setAutoSpread(e.target.checked)}
+                    className="h-4 w-4 rounded border-[#CBD5E1] accent-[#0052FF]"
+                  />
+                  {autoSpread ? "Automático" : "Manual"}
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Input
                   label="Tasa BCV (VES / USD)"
                   type="number"
@@ -424,49 +501,99 @@ export default function ConfiguracionPage() {
                   value={usdtValue}
                   onChange={(e) => setUsdtValue(e.target.value)}
                 />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {autoSpread ? (
+                  <Input
+                    label="Margen adicional sobre brecha USDT/BCV (%)"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="100"
+                    value={extraMarginValue}
+                    onChange={(e) => setExtraMarginValue(e.target.value)}
+                  />
+                ) : (
+                  <div className="space-y-1">
+                    <Input
+                      label="Recargo Precio Regular Manual (%)"
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      max="200"
+                      value={surchargeValue}
+                      onChange={(e) => setSurchargeValue(e.target.value)}
+                    />
+                    {liveSpreadPct !== null && liveSpreadPct > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSurchargeValue(String(liveSpreadPct))}
+                        className="text-[11px] font-semibold text-[#0052FF] hover:underline"
+                      >
+                        Copiar brecha real USDT/BCV ({liveSpreadPct}%)
+                      </button>
+                    )}
+                  </div>
+                )}
+
                 <div className="space-y-1">
                   <Input
-                    label="Recargo Precio Regular (%)"
+                    label="Recargo Cashea (%)"
                     type="number"
                     step="0.1"
                     min="0"
                     max="200"
-                    value={surchargeValue}
-                    onChange={(e) => setSurchargeValue(e.target.value)}
+                    value={casheaPctValue}
+                    onChange={(e) => setCasheaPctValue(e.target.value)}
                   />
-                  {liveSpreadPct !== null && liveSpreadPct > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setSurchargeValue(String(liveSpreadPct))}
-                      className="text-[11px] font-semibold text-[#0052FF] hover:underline"
-                    >
-                      Usar brecha real USDT/BCV ({liveSpreadPct}%)
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCasheaPctValue(String(effectiveSurcharge))
+                    }
+                    className="text-[11px] font-semibold text-[#0052FF] hover:underline"
+                  >
+                    Igualar a Precio Regular (+{effectiveSurcharge}%)
+                  </button>
                 </div>
               </div>
 
-              {/* Simulador de Precio Regular */}
-              <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-xs">
-                <p className="font-semibold text-[#0A0A0A] mb-1">
+              {/* Simulador de 3 Modalidades */}
+              <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-xs space-y-2">
+                <p className="font-semibold text-[#0A0A0A]">
                   Simulador de cálculo (ejemplo equipo ${sampleDivisas}.00 Divisas)
                 </p>
-                <div className="flex flex-wrap items-center gap-4 font-mono tabular-nums text-[#475569]">
-                  <span>
-                    Divisas: <strong className="text-[#0A0A0A]">${sampleDivisas.toFixed(2)}</strong>
-                  </span>
-                  <span>
-                    Regular (+{effectiveSurcharge}%):{" "}
-                    <strong className="text-[#0052FF]">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 font-mono tabular-nums text-[#475569]">
+                  <div className="rounded-lg bg-[#F6F8FB] p-2.5">
+                    <p className="text-[10px] uppercase text-[#64748B]">Divisas</p>
+                    <p className="text-sm font-bold text-[#0A0A0A]">
+                      ${sampleDivisas.toFixed(2)}
+                    </p>
+                    <p className="text-[10px]">Precio base promo</p>
+                  </div>
+                  <div className="rounded-lg bg-[#EBF2FF]/60 p-2.5">
+                    <p className="text-[10px] uppercase text-[#0052FF]">
+                      Regular (+{effectiveSurcharge}%)
+                    </p>
+                    <p className="text-sm font-bold text-[#0052FF]">
                       ${sampleRegularUsd.toFixed(2)}
-                    </strong>
-                  </span>
-                  <span>
-                    En Bolívares (BCV):{" "}
-                    <strong className="text-[#0A0A0A]">
+                    </p>
+                    <p className="text-[10px] text-[#0A0A0A]">
                       Bs. {sampleRegularBs.toLocaleString("es-VE", { minimumFractionDigits: 2 })}
-                    </strong>
-                  </span>
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-[#F6F8FB] p-2.5">
+                    <p className="text-[10px] uppercase text-[#64748B]">
+                      Cashea (+{effectiveCasheaPct}%)
+                    </p>
+                    <p className="text-sm font-bold text-[#0A0A0A]">
+                      ${sampleCasheaUsd.toFixed(2)}
+                    </p>
+                    <p className="text-[10px]">
+                      Ini ${sampleCasheaDown.toFixed(2)} + 3× ${sampleCasheaInstallment.toFixed(2)}
+                    </p>
+                  </div>
                 </div>
               </div>
 
