@@ -53,8 +53,14 @@ function getQuoteStatusVariant(status: QuoteStatus) {
 }
 
 export default function CotizacionesPage() {
-  const { products, quotes, exchangeRate, createQuote, updateQuoteStatus } =
-    useStore();
+  const {
+    products,
+    quotes,
+    exchangeRate,
+    regularSurchargePct,
+    createQuote,
+    updateQuoteStatus,
+  } = useStore();
 
   const [customerName, setCustomerName] = React.useState("");
   const [customerDoc, setCustomerDoc] = React.useState("");
@@ -71,7 +77,8 @@ export default function CotizacionesPage() {
   );
   const [paperSize, setPaperSize] = React.useState<PaperSize>("A4");
 
-  const priceFactor = modality === "REGULAR" ? 1.08 : 1;
+  const priceFactor =
+    modality === "REGULAR" ? 1 + regularSurchargePct / 100 : 1;
 
   const handleAddProductLine = () => {
     const prod = products.find((p) => p.id === selectedProductId);
@@ -274,7 +281,7 @@ export default function CotizacionesPage() {
                     : "text-[#475569] hover:text-[#0A0A0A]"
                 )}
               >
-                {m}
+                {m === "REGULAR" ? `REGULAR (+${regularSurchargePct}%)` : m}
               </button>
             ))}
           </div>

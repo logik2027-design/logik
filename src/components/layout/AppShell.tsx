@@ -92,7 +92,14 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, loading: authLoading, signOut } = useAuth();
-  const { exchangeRate } = useStore();
+  const {
+    exchangeRate,
+    usdtRate,
+    regularSurchargePct,
+    bcvEffectiveDate,
+    isSyncingRates,
+    refreshRates,
+  } = useStore();
   const { currentUser, canView } = usePermissions();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
@@ -226,10 +233,37 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
             </span>
           </div>
           <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-[#1E293B]">
-            <span className="text-[11px] text-slate-400">Tasa BCV</span>
+            <span className="text-[11px] text-slate-400">
+              BCV{" "}
+              {bcvEffectiveDate ? (
+                <span className="font-mono text-[9.5px] text-slate-500">
+                  ({bcvEffectiveDate.slice(5)})
+                </span>
+              ) : null}
+            </span>
             <span className="font-mono text-xs font-semibold tabular-nums text-white">
               Bs. {exchangeRate.toFixed(2)}
             </span>
+          </div>
+          <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-[#1E293B]">
+            <span className="text-[11px] text-slate-400">
+              USDT{" "}
+              <span className="font-mono text-[9.5px] text-blue-400">
+                · Reg +{regularSurchargePct}%
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => void refreshRates()}
+              title="Sincronizar tasas BCV y USDT ahora"
+              className="font-mono text-xs font-semibold tabular-nums text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              {isSyncingRates
+                ? "Sinc..."
+                : usdtRate > 0
+                  ? `Bs. ${usdtRate.toFixed(2)}`
+                  : "Auto"}
+            </button>
           </div>
           <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#1E293B]">
             <span className="text-[11px] text-slate-400">Base de Datos</span>

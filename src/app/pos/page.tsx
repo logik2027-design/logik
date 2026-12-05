@@ -74,7 +74,17 @@ const PAYMENT_METHODS: PaymentMethod[] = [
 ];
 
 export default function PosPage() {
-  const { products, quotes, exchangeRate, recordSale, createQuote } = useStore();
+  const {
+    products,
+    quotes,
+    exchangeRate,
+    usdtRate,
+    regularSurchargePct,
+    bcvEffectiveDate,
+    bcvRuleLabel,
+    recordSale,
+    createQuote,
+  } = useStore();
 
   const [query, setQuery] = React.useState("");
   const [selectedCategory, setSelectedCategory] =
@@ -176,8 +186,9 @@ export default function PosPage() {
     });
   }, [products, query, selectedCategory]);
 
-  // Factor de precio según modalidad (REGULAR aplica +8% sobre promo divisas)
-  const priceFactor = priceModality === "REGULAR" ? 1.08 : 1;
+  // Factor de precio según modalidad (REGULAR aplica el % de recargo configurado sobre Divisas)
+  const priceFactor =
+    priceModality === "REGULAR" ? 1 + regularSurchargePct / 100 : 1;
 
   const getItemEffectivePrice = (item: CartItem) =>
     item.isGift ? 0 : Number((item.basePriceUsd * priceFactor).toFixed(2));
@@ -546,7 +557,7 @@ export default function PosPage() {
                 {(
                   [
                     ["DIVISAS", "Divisas (Promo)"],
-                    ["REGULAR", "Regular (Bs. +8%)"],
+                    ["REGULAR", `Regular (+${regularSurchargePct}%)`],
                     ["CASHEA", "Cashea (40% + 3c)"],
                   ] as [PriceModality, string][]
                 ).map(([mod, label]) => (
@@ -565,6 +576,26 @@ export default function PosPage() {
                   </button>
                 ))}
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-[11px]">
+              <div className="flex flex-wrap items-center gap-3 font-mono tabular-nums">
+                <span className="text-[#0A0A0A] font-semibold">
+                  BCV: Bs. {exchangeRate.toFixed(2)}
+                </span>
+                {usdtRate > 0 && (
+                  <span className="text-[#0052FF] font-semibold">
+                    USDT: Bs. {usdtRate.toFixed(2)}
+                  </span>
+                )}
+                <span className="text-[#475569]">
+                  Recargo Regular: +{regularSurchargePct}%
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-[#64748B]">
+                {bcvRuleLabel}
+                {bcvEffectiveDate ? ` · ${bcvEffectiveDate}` : ""}
+              </span>
             </div>
 
             <Input

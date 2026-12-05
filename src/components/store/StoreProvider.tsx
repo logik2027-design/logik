@@ -92,7 +92,21 @@ interface StoreContextValue {
   cashMovements: CashMovement[];
   cashClosings: CashClosingRecord[];
   exchangeRate: number;
+  usdtRate: number;
+  regularSurchargePct: number;
+  bcvEffectiveDate: string;
+  bcvRuleLabel: string;
+  bcvSource: string;
+  usdtSource: string;
+  ratesUpdatedAt: string | null;
+  isSyncingRates: boolean;
   setExchangeRate: (rate: number) => void;
+  updateRateSettings: (patch: {
+    exchangeRate?: number;
+    usdtRate?: number;
+    regularSurchargePct?: number;
+  }) => void;
+  refreshRates: () => Promise<void>;
   isRemoteConnected: boolean;
   recordSale: (input: RecordSaleInput) => SaleRecord;
   createQuote: (input: CreateQuoteInput) => QuoteRecord;
@@ -142,16 +156,153 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [exchangeRate, setExchangeRateState] = React.useState<number>(
     EXCHANGE_RATE_VES
   );
+  const [usdtRate, setUsdtRateState] = React.useState<number>(0);
+  const [regularSurchargePct, setRegularSurchargePctState] =
+    React.useState<number>(8);
+  const [bcvEffectiveDate, setBcvEffectiveDate] = React.useState<string>("");
+  const [bcvRuleLabel, setBcvRuleLabel] = React.useState<string>(
+    "Día hábil (L–V · tasa del día)"
+  );
+  const [bcvSource, setBcvSource] = React.useState<string>("BCV Automático");
+  const [usdtSource, setUsdtSource] = React.useState<string>("USDT Automático");
+  const [ratesUpdatedAt, setRatesUpdatedAt] = React.useState<string | null>(
+    null
+  );
+  const [isSyncingRates, setIsSyncingRates] = React.useState<boolean>(false);
   const [hydrated, setHydrated] = React.useState(false);
 
-  const setExchangeRate = React.useCallback((rate: number) => {
-    setExchangeRateState(rate);
-    if (supabase) {
+  const persistRateSettings = React.useCallback(
+    (payload: {
+      exchange_rate?: number;
+      usdt_rate?: number;
+      regular_surcharge_pct?: number;
+      bcv_effective_date?: string;
+      bcv_rule_label?: string;
+      rates_updated_at?: string;
+    }) => {
+      if (!supabase) return;
       void supabase
         .from("app_settings")
-        .upsert({ id: "default", exchange_rate: rate });
+        .upsert({ id: "default", ...payload });
+    },
+    []
+  );
+
+  const setExchangeRate = React.useCallback(
+    (rate: number) => {
+      setExchangeRateState(rate);
+      persistRateSettings({ exchange_rate: rate });
+    },
+    [persistRateSettings]
+  );
+
+  const updateRateSettings = React.useCallback(
+    (patch: {
+      exchangeRate?: number;
+      usdtRate?: number;
+      regularSurchargePct?: number;
+    }) => {
+      const dbPatch: {
+        exchange_rate?: number;
+        usdt_rate?: number;
+        regular_surcharge_pct?: number;
+        rates_updated_at?: string;
+      } = { rates_updated_at: new Date().toISOString() };
+
+      if (
+        typeof patch.exchangeRate === "number" &&
+        Number.isFinite(patch.exchangeRate) &&
+        patch.exchangeRate > 0
+      ) {
+        setExchangeRateState(patch.exchangeRate);
+        dbPatch.exchange_rate = patch.exchangeRate;
+      }
+      if (
+        typeof patch.usdtRate === "number" &&
+        Number.isFinite(patch.usdtRate) &&
+        patch.usdtRate >= 0
+      ) {
+        setUsdtRateState(patch.usdtRate);
+        dbPatch.usdt_rate = patch.usdtRate;
+      }
+      if (
+        typeof patch.regularSurchargePct === "number" &&
+        Number.isFinite(patch.regularSurchargePct) &&
+        patch.regularSurchargePct >= 0
+      ) {
+        setRegularSurchargePctState(patch.regularSurchargePct);
+        dbPatch.regular_surcharge_pct = patch.regularSurchargePct;
+      }
+
+      setRatesUpdatedAt(dbPatch.rates_updated_at ?? null);
+      persistRateSettings(dbPatch);
+    },
+    [persistRateSettings]
+  );
+
+  const refreshRates = React.useCallback(async () => {
+    setIsSyncingRates(true);
+    try {
+      const res = await fetch("/api/rates", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        bcv: number | null;
+        usdt: number | null;
+        bcvSource?: string;
+        usdtSource?: string;
+        bcvEffectiveDate?: string;
+        bcvRuleLabel?: string;
+        fetchedAt?: string;
+      };
+
+      const dbPatch: {
+        exchange_rate?: number;
+        usdt_rate?: number;
+        bcv_effective_date?: string;
+        bcv_rule_label?: string;
+        rates_updated_at?: string;
+      } = {};
+
+      if (typeof data.bcv === "number" && data.bcv > 0) {
+        setExchangeRateState(data.bcv);
+        dbPatch.exchange_rate = data.bcv;
+      }
+      if (typeof data.usdt === "number" && data.usdt > 0) {
+        setUsdtRateState(data.usdt);
+        dbPatch.usdt_rate = data.usdt;
+      }
+      if (data.bcvSource) setBcvSource(data.bcvSource);
+      if (data.usdtSource) setUsdtSource(data.usdtSource);
+      if (data.bcvEffectiveDate) {
+        setBcvEffectiveDate(data.bcvEffectiveDate);
+        dbPatch.bcv_effective_date = data.bcvEffectiveDate;
+      }
+      if (data.bcvRuleLabel) {
+        setBcvRuleLabel(data.bcvRuleLabel);
+        dbPatch.bcv_rule_label = data.bcvRuleLabel;
+      }
+      const nowIso = data.fetchedAt ?? new Date().toISOString();
+      setRatesUpdatedAt(nowIso);
+      dbPatch.rates_updated_at = nowIso;
+
+      if (Object.keys(dbPatch).length > 0) {
+        persistRateSettings(dbPatch);
+      }
+    } catch {
+      // mantener tasas actuales en caso de fallo de red
+    } finally {
+      setIsSyncingRates(false);
     }
-  }, []);
+  }, [persistRateSettings]);
+
+  // Sincronización automática de tasas BCV (L–V / siguiente día hábil) + USDT al iniciar y cada 15 min
+  React.useEffect(() => {
+    void refreshRates();
+    const interval = window.setInterval(() => {
+      void refreshRates();
+    }, 15 * 60 * 1000);
+    return () => window.clearInterval(interval);
+  }, [refreshRates]);
 
   React.useEffect(() => {
     let active = true;
@@ -251,8 +402,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             );
           }
 
-          if (active && settingsRes.data?.exchange_rate) {
-            setExchangeRateState(Number(settingsRes.data.exchange_rate));
+          if (active && settingsRes.data) {
+            if (settingsRes.data.exchange_rate) {
+              setExchangeRateState(Number(settingsRes.data.exchange_rate));
+            }
+            if (settingsRes.data.usdt_rate) {
+              setUsdtRateState(Number(settingsRes.data.usdt_rate));
+            }
+            if (
+              settingsRes.data.regular_surcharge_pct !== null &&
+              settingsRes.data.regular_surcharge_pct !== undefined
+            ) {
+              setRegularSurchargePctState(
+                Number(settingsRes.data.regular_surcharge_pct)
+              );
+            }
+            if (settingsRes.data.bcv_effective_date) {
+              setBcvEffectiveDate(String(settingsRes.data.bcv_effective_date));
+            }
+            if (settingsRes.data.bcv_rule_label) {
+              setBcvRuleLabel(String(settingsRes.data.bcv_rule_label));
+            }
+            if (settingsRes.data.rates_updated_at) {
+              setRatesUpdatedAt(String(settingsRes.data.rates_updated_at));
+            }
           }
 
           if (active && closingsRes.data) {
@@ -650,7 +823,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       cashMovements,
       cashClosings,
       exchangeRate,
+      usdtRate,
+      regularSurchargePct,
+      bcvEffectiveDate,
+      bcvRuleLabel,
+      bcvSource,
+      usdtSource,
+      ratesUpdatedAt,
+      isSyncingRates,
       setExchangeRate,
+      updateRateSettings,
+      refreshRates,
       isRemoteConnected: Boolean(supabase),
       recordSale,
       createQuote,
@@ -667,7 +850,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       cashMovements,
       cashClosings,
       exchangeRate,
+      usdtRate,
+      regularSurchargePct,
+      bcvEffectiveDate,
+      bcvRuleLabel,
+      bcvSource,
+      usdtSource,
+      ratesUpdatedAt,
+      isSyncingRates,
       setExchangeRate,
+      updateRateSettings,
+      refreshRates,
       recordSale,
       createQuote,
       updateQuoteStatus,

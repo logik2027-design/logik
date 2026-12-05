@@ -2,7 +2,15 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Check, Database, Palette, Printer, Shield, Users } from "lucide-react";
+import {
+  Check,
+  Database,
+  Palette,
+  Printer,
+  RefreshCw,
+  Shield,
+  Users,
+} from "lucide-react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import { useStore } from "@/components/store/StoreProvider";
 import {
@@ -15,7 +23,19 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
 export default function ConfiguracionPage() {
-  const { exchangeRate, setExchangeRate } = useStore();
+  const {
+    exchangeRate,
+    usdtRate,
+    regularSurchargePct,
+    bcvEffectiveDate,
+    bcvRuleLabel,
+    bcvSource,
+    usdtSource,
+    ratesUpdatedAt,
+    isSyncingRates,
+    updateRateSettings,
+    refreshRates,
+  } = useStore();
   const {
     users,
     currentUser,
@@ -24,13 +44,32 @@ export default function ConfiguracionPage() {
   } = usePermissions();
 
   const [activeTab, setActiveTab] = React.useState<"general" | "permisos">(
-    "permisos"
+    "general"
   );
   const [selectedUserId, setSelectedUserId] = React.useState<string>(
     users[1]?.id ?? users[0]?.id ?? "usr-admin"
   );
 
   const [rateValue, setRateValue] = React.useState(String(exchangeRate));
+  const [usdtValue, setUsdtValue] = React.useState(
+    usdtRate > 0 ? String(usdtRate) : ""
+  );
+  const [surchargeValue, setSurchargeValue] = React.useState(
+    String(regularSurchargePct)
+  );
+
+  React.useEffect(() => {
+    setRateValue(String(exchangeRate));
+  }, [exchangeRate]);
+
+  React.useEffect(() => {
+    if (usdtRate > 0) setUsdtValue(String(usdtRate));
+  }, [usdtRate]);
+
+  React.useEffect(() => {
+    setSurchargeValue(String(regularSurchargePct));
+  }, [regularSurchargePct]);
+
   const [storeName, setStoreName] = React.useState(
     "LogiK — Tecnología con Criterio"
   );
@@ -44,12 +83,36 @@ export default function ConfiguracionPage() {
   const selectedUser =
     users.find((u) => u.id === selectedUserId) ?? users[0];
 
+  const liveSpreadPct =
+    exchangeRate > 0 && usdtRate > 0
+      ? Number((((usdtRate - exchangeRate) / exchangeRate) * 100).toFixed(2))
+      : null;
+
+  const sampleDivisas = 350;
+  const parsedSurcharge = Number(surchargeValue);
+  const effectiveSurcharge =
+    !Number.isNaN(parsedSurcharge) && parsedSurcharge >= 0
+      ? parsedSurcharge
+      : regularSurchargePct;
+  const sampleRegularUsd = Number(
+    (sampleDivisas * (1 + effectiveSurcharge / 100)).toFixed(2)
+  );
+  const sampleRegularBs = Number((sampleRegularUsd * exchangeRate).toFixed(2));
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = Number(rateValue);
-    if (!Number.isNaN(parsed) && parsed > 0) {
-      setExchangeRate(parsed);
-    }
+    const parsedBcv = Number(rateValue);
+    const parsedUsdt = Number(usdtValue);
+    const parsedPct = Number(surchargeValue);
+
+    updateRateSettings({
+      exchangeRate:
+        !Number.isNaN(parsedBcv) && parsedBcv > 0 ? parsedBcv : undefined,
+      usdtRate:
+        !Number.isNaN(parsedUsdt) && parsedUsdt >= 0 ? parsedUsdt : undefined,
+      regularSurchargePct:
+        !Number.isNaN(parsedPct) && parsedPct >= 0 ? parsedPct : undefined,
+    });
     setSavedToast(true);
     window.setTimeout(() => setSavedToast(false), 2000);
   };
@@ -108,7 +171,7 @@ export default function ConfiguracionPage() {
             )}
           >
             <Database className="h-3.5 w-3.5" />
-            Parámetros &amp; Tasa BCV
+            Tasas Automáticas (BCV / USDT) &amp; Recargo Regular
           </button>
         </div>
 
@@ -261,24 +324,92 @@ export default function ConfiguracionPage() {
         </div>
       )}
 
-      {/* TAB 2: GENERAL & TASA BCV */}
+      {/* TAB 2: GENERAL & TASAS AUTOMÁTICAS (BCV + USDT + RECARGO REGULAR) */}
       {activeTab === "general" && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
           <Card padding="lg" className="lg:col-span-7 space-y-5">
-            <div className="flex items-center justify-between">
-              <h2>Parámetros Generales y Tasa BCV</h2>
-              {savedToast && (
-                <Badge variant="success">
-                  <Check className="h-3 w-3 inline mr-0.5" />
-                  Guardado en Supabase
-                </Badge>
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2>Tasas Automáticas y Recargo Precio Regular</h2>
+                <p className="text-xs text-[#475569] mt-0.5">
+                  BCV aplica la tasa del día de lunes a viernes y la del
+                  siguiente día hábil en sábado y domingo. USDT se sincroniza
+                  automáticamente.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  shape="pill"
+                  onClick={() => void refreshRates()}
+                  disabled={isSyncingRates}
+                >
+                  <RefreshCw
+                    className={cn(
+                      "h-3.5 w-3.5",
+                      isSyncingRates && "animate-spin"
+                    )}
+                  />
+                  {isSyncingRates ? "Sincronizando..." : "Sincronizar Ahora"}
+                </Button>
+                {savedToast && (
+                  <Badge variant="success">
+                    <Check className="h-3 w-3 inline mr-0.5" />
+                    Guardado
+                  </Badge>
+                )}
+              </div>
+            </div>
+
+            {/* Tarjetas de estado en vivo */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+                  BCV Vigente
+                </p>
+                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#0A0A0A]">
+                  Bs. {exchangeRate.toFixed(2)}
+                </p>
+                <p className="mt-1 text-[10.5px] text-[#475569]">
+                  {bcvRuleLabel}
+                  {bcvEffectiveDate ? ` (${bcvEffectiveDate})` : ""}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+                  USDT Automático
+                </p>
+                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#0052FF]">
+                  {usdtRate > 0 ? `Bs. ${usdtRate.toFixed(2)}` : "Sincronizando"}
+                </p>
+                <p className="mt-1 text-[10.5px] text-[#475569]">
+                  {usdtSource}
+                  {liveSpreadPct !== null
+                    ? ` · Brecha ${liveSpreadPct > 0 ? "+" : ""}${liveSpreadPct}%`
+                    : ""}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-[#0052FF]/20 bg-[#EBF2FF]/60 p-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#0052FF]">
+                  Recargo Regular
+                </p>
+                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#0A0A0A]">
+                  +{effectiveSurcharge}%
+                </p>
+                <p className="mt-1 text-[10.5px] text-[#475569]">
+                  Aplicado en POS y Cotizaciones
+                </p>
+              </div>
             </div>
 
             <form onSubmit={handleSave} className="space-y-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <Input
-                  label="Tasa BCV del Día (VES / USD)"
+                  label="Tasa BCV (VES / USD)"
                   type="number"
                   step="0.01"
                   min="1"
@@ -286,17 +417,71 @@ export default function ConfiguracionPage() {
                   onChange={(e) => setRateValue(e.target.value)}
                 />
                 <Input
+                  label="Tasa USDT (VES / USDT)"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={usdtValue}
+                  onChange={(e) => setUsdtValue(e.target.value)}
+                />
+                <div className="space-y-1">
+                  <Input
+                    label="Recargo Precio Regular (%)"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="200"
+                    value={surchargeValue}
+                    onChange={(e) => setSurchargeValue(e.target.value)}
+                  />
+                  {liveSpreadPct !== null && liveSpreadPct > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setSurchargeValue(String(liveSpreadPct))}
+                      className="text-[11px] font-semibold text-[#0052FF] hover:underline"
+                    >
+                      Usar brecha real USDT/BCV ({liveSpreadPct}%)
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Simulador de Precio Regular */}
+              <div className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-xs">
+                <p className="font-semibold text-[#0A0A0A] mb-1">
+                  Simulador de cálculo (ejemplo equipo ${sampleDivisas}.00 Divisas)
+                </p>
+                <div className="flex flex-wrap items-center gap-4 font-mono tabular-nums text-[#475569]">
+                  <span>
+                    Divisas: <strong className="text-[#0A0A0A]">${sampleDivisas.toFixed(2)}</strong>
+                  </span>
+                  <span>
+                    Regular (+{effectiveSurcharge}%):{" "}
+                    <strong className="text-[#0052FF]">
+                      ${sampleRegularUsd.toFixed(2)}
+                    </strong>
+                  </span>
+                  <span>
+                    En Bolívares (BCV):{" "}
+                    <strong className="text-[#0A0A0A]">
+                      Bs. {sampleRegularBs.toLocaleString("es-VE", { minimumFractionDigits: 2 })}
+                    </strong>
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Input
+                  label="Nombre Comercial (Encabezados y Formatos)"
+                  value={storeName}
+                  onChange={(e) => setStoreName(e.target.value)}
+                />
+                <Input
                   label="RIF / Identificación Fiscal"
                   value={storeRif}
                   onChange={(e) => setStoreRif(e.target.value)}
                 />
               </div>
-
-              <Input
-                label="Nombre Comercial (Encabezados y Formatos)"
-                value={storeName}
-                onChange={(e) => setStoreName(e.target.value)}
-              />
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Input
@@ -311,10 +496,16 @@ export default function ConfiguracionPage() {
                 />
               </div>
 
-              <div className="pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <Button type="submit" variant="primary" shape="pill">
-                  Guardar Parámetros
+                  Guardar Parámetros y Recargo
                 </Button>
+                {ratesUpdatedAt && (
+                  <span className="font-mono text-[10.5px] text-[#94A3B8]">
+                    Última sync ({bcvSource}):{" "}
+                    {new Date(ratesUpdatedAt).toLocaleTimeString("es-VE")}
+                  </span>
+                )}
               </div>
             </form>
           </Card>
