@@ -29,7 +29,7 @@ export default function ConfiguracionPage() {
     regularSurchargePct,
     autoRegularFromSpread,
     regularExtraMarginPct,
-    casheaSurchargePct,
+    casheaFeePct,
     bcvEffectiveDate,
     bcvRuleLabel,
     bcvSource,
@@ -66,8 +66,8 @@ export default function ConfiguracionPage() {
   const [extraMarginValue, setExtraMarginValue] = React.useState(
     String(regularExtraMarginPct)
   );
-  const [casheaPctValue, setCasheaPctValue] = React.useState(
-    String(casheaSurchargePct)
+  const [casheaFeeValue, setCasheaFeeValue] = React.useState(
+    String(casheaFeePct)
   );
 
   React.useEffect(() => {
@@ -91,8 +91,8 @@ export default function ConfiguracionPage() {
   }, [regularExtraMarginPct]);
 
   React.useEffect(() => {
-    setCasheaPctValue(String(casheaSurchargePct));
-  }, [casheaSurchargePct]);
+    setCasheaFeeValue(String(casheaFeePct));
+  }, [casheaFeePct]);
 
   const [storeName, setStoreName] = React.useState(
     "LogiK — Tecnología con Criterio"
@@ -115,7 +115,7 @@ export default function ConfiguracionPage() {
   const sampleDivisas = 350;
   const parsedSurcharge = Number(surchargeValue);
   const parsedExtraMargin = Number(extraMarginValue);
-  const parsedCasheaPct = Number(casheaPctValue);
+  const parsedCasheaFee = Number(casheaFeeValue);
 
   const rawAutoSurcharge =
     liveSpreadPct !== null
@@ -136,21 +136,23 @@ export default function ConfiguracionPage() {
         ? parsedSurcharge
         : regularSurchargePct;
 
-  const effectiveCasheaPct =
-    !Number.isNaN(parsedCasheaPct) && parsedCasheaPct >= 0
-      ? parsedCasheaPct
-      : casheaSurchargePct;
+  const effectiveCasheaFee =
+    !Number.isNaN(parsedCasheaFee) && parsedCasheaFee >= 0
+      ? parsedCasheaFee
+      : casheaFeePct;
 
   const sampleRegularUsd = Number(
     (sampleDivisas * (1 + effectiveSurcharge / 100)).toFixed(2)
   );
   const sampleRegularBs = Number((sampleRegularUsd * exchangeRate).toFixed(2));
-  const sampleCasheaUsd = Number(
-    (sampleDivisas * (1 + effectiveCasheaPct / 100)).toFixed(2)
-  );
+  // Cashea siempre usa Precio Regular
+  const sampleCasheaUsd = sampleRegularUsd;
   const sampleCasheaDown = Number((sampleCasheaUsd * 0.4).toFixed(2));
-  const sampleCasheaInstallment = Number(
-    ((sampleCasheaUsd * 0.6) / 3).toFixed(2)
+  const sampleCasheaFinanced = Number(
+    (sampleCasheaUsd - sampleCasheaDown).toFixed(2)
+  );
+  const sampleCasheaNet = Number(
+    (sampleCasheaFinanced * (1 - effectiveCasheaFee / 100)).toFixed(2)
   );
 
   const handleSave = (e: React.FormEvent) => {
@@ -159,7 +161,7 @@ export default function ConfiguracionPage() {
     const parsedUsdt = Number(usdtValue);
     const parsedPct = Number(surchargeValue);
     const parsedExtra = Number(extraMarginValue);
-    const parsedCashea = Number(casheaPctValue);
+    const parsedFee = Number(casheaFeeValue);
 
     updateRateSettings({
       exchangeRate:
@@ -170,8 +172,8 @@ export default function ConfiguracionPage() {
       regularExtraMarginPct: !Number.isNaN(parsedExtra) ? parsedExtra : 0,
       regularSurchargePct:
         !Number.isNaN(parsedPct) && parsedPct >= 0 ? parsedPct : undefined,
-      casheaSurchargePct:
-        !Number.isNaN(parsedCashea) && parsedCashea >= 0 ? parsedCashea : 0,
+      casheaFeePct:
+        !Number.isNaN(parsedFee) && parsedFee >= 0 ? parsedFee : 10,
     });
     setSavedToast(true);
     window.setTimeout(() => setSavedToast(false), 2000);
@@ -547,23 +549,18 @@ export default function ConfiguracionPage() {
 
                 <div className="space-y-1">
                   <Input
-                    label="Recargo Cashea (%)"
+                    label="Deducible Plataforma Cashea (%)"
                     type="number"
                     step="0.1"
                     min="0"
-                    max="200"
-                    value={casheaPctValue}
-                    onChange={(e) => setCasheaPctValue(e.target.value)}
+                    max="50"
+                    value={casheaFeeValue}
+                    onChange={(e) => setCasheaFeeValue(e.target.value)}
                   />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setCasheaPctValue(String(effectiveSurcharge))
-                    }
-                    className="text-[11px] font-semibold text-[#0052FF] hover:underline"
-                  >
-                    Igualar a Precio Regular (+{effectiveSurcharge}%)
-                  </button>
+                  <p className="text-[10.5px] text-[#64748B]">
+                    Cashea vende a Precio Regular; este % se descuenta del monto
+                    financiado en Reportes → CxC &amp; Cashea.
+                  </p>
                 </div>
               </div>
 
@@ -578,7 +575,7 @@ export default function ConfiguracionPage() {
                     <p className="text-sm font-bold text-[#0A0A0A]">
                       ${sampleDivisas.toFixed(2)}
                     </p>
-                    <p className="text-[10px]">Precio base promo</p>
+                    <p className="text-[10px]">Efectivo USD / Zelle</p>
                   </div>
                   <div className="rounded-lg bg-[#EBF2FF]/60 p-2.5">
                     <p className="text-[10px] uppercase text-[#0052FF]">
@@ -593,13 +590,13 @@ export default function ConfiguracionPage() {
                   </div>
                   <div className="rounded-lg bg-[#F6F8FB] p-2.5">
                     <p className="text-[10px] uppercase text-[#64748B]">
-                      Cashea (+{effectiveCasheaPct}%)
+                      Cashea (Regular)
                     </p>
                     <p className="text-sm font-bold text-[#0A0A0A]">
                       ${sampleCasheaUsd.toFixed(2)}
                     </p>
                     <p className="text-[10px]">
-                      Ini ${sampleCasheaDown.toFixed(2)} + 3× ${sampleCasheaInstallment.toFixed(2)}
+                      Ini ${sampleCasheaDown.toFixed(2)} · Neto Cashea ${sampleCasheaNet.toFixed(2)} (-{effectiveCasheaFee}%)
                     </p>
                   </div>
                 </div>

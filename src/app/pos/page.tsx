@@ -64,14 +64,38 @@ const CATEGORIES = [
 ] as const;
 
 const PAYMENT_METHODS: PaymentMethod[] = [
+  "Efectivo USD",
+  "Zelle",
   "Punto de Venta",
+  "Pago Móvil",
+  "Transferencia",
+  "Cashea",
+  "Parte de Pago",
+];
+
+const INITIAL_PAYMENT_METHODS: PaymentMethod[] = [
   "Efectivo USD",
   "Zelle",
   "Pago Móvil",
-  "Cashea",
+  "Punto de Venta",
   "Transferencia",
-  "Parte de Pago",
 ];
+
+function isDivisaMethod(method: PaymentMethod): boolean {
+  return (
+    method === "Efectivo USD" ||
+    method === "Zelle" ||
+    method === "Parte de Pago"
+  );
+}
+
+function isBsMethod(method: PaymentMethod): boolean {
+  return (
+    method === "Punto de Venta" ||
+    method === "Pago Móvil" ||
+    method === "Transferencia"
+  );
+}
 
 export default function PosPage() {
   const {
@@ -80,7 +104,7 @@ export default function PosPage() {
     exchangeRate,
     usdtRate,
     regularSurchargePct,
-    casheaSurchargePct,
+    casheaFeePct,
     bcvEffectiveDate,
     bcvRuleLabel,
     recordSale,
@@ -126,10 +150,16 @@ export default function PosPage() {
     "single"
   );
   const [paymentMethod, setPaymentMethod] =
-    React.useState<PaymentMethod>("Punto de Venta");
+    React.useState<PaymentMethod>("Efectivo USD");
+  const [casheaDownMethod, setCasheaDownMethod] =
+    React.useState<PaymentMethod>("Pago Móvil");
+  const [casheaDownPaymentUsd, setCasheaDownPaymentUsd] =
+    React.useState<number>(0);
+  const [casheaDownManual, setCasheaDownManual] =
+    React.useState<boolean>(false);
   const [mixedSplits, setMixedSplits] = React.useState<PaymentSplit[]>([
     { method: "Efectivo USD", amountUsd: 0 },
-    { method: "Zelle", amountUsd: 0 },
+    { method: "Pago Móvil", amountUsd: 0 },
   ]);
 
   // Post-venta y vistas imprimibles
@@ -187,16 +217,124 @@ export default function PosPage() {
     });
   }, [products, query, selectedCategory]);
 
-  // Factor de precio según modalidad (REGULAR y CASHEA usan sus % configurados)
+  // Factor Regular (siempre usado para Bs y para TODO Cashea)
+  const regularFactor = 1 + regularSurchargePct / 100;
+
+  const usesCashea =
+    priceModality === "CASHEA" ||
+    (paymentMode === "single" && paymentMethod === "Cashea") ||
+    (paymentMode === "mixed" && mixedSplits.some((s) => s.method === "Cashea"));
+
+  // En Cashea o Regular todo se muestra en Precio Regular; en Divisas a Precio Promo
   const priceFactor =
-    priceModality === "REGULAR"
-      ? 1 + regularSurchargePct / 100
-      : priceModality === "CASHEA"
-        ? 1 + casheaSurchargePct / 100
-        : 1;
+    usesCashea || priceModality === "REGULAR" ? regularFactor : 1;
 
   const getItemEffectivePrice = (item: CartItem) =>
     item.isGift ? 0 : Number((item.basePriceUsd * priceFactor).toFixed(2));
+
+  const basePromoTotalUsd = Number(
+    cart
+      .reduce(
+        (sum, item) =>
+          sum + (item.isGift ? 0 : item.basePriceUsd * item.quantity),
+        0
+      )
+      .toFixed(2)
+  );
+  const baseRegularTotalUsd = Number(
+    (basePromoTotalUsd * regularFactor).toFixed(2)
+  );
+
+  // Al cambiar método de pago único, ajustar automáticamente la modalidad de precio
+  const handleSelectSingleMethod = (m: PaymentMethod) => {
+    setPaymentMethod(m);
+    if (m === "Cashea") {
+      setPriceModality("CASHEA");
+    } else if (isBsMethod(m)) {
+      setPriceModality("REGULAR");
+    } else {
+      setPriceModality("DIVISAS");
+    }
+  };
+
+  // Al seleccionar modalidad arriba, sincronizar método por defecto si corresponde
+  const handleSelectModality = (mod: PriceModality) => {
+    setPriceModality(mod);
+    if (mod === "CASHEA") {
+      setPaymentMode("single");
+      setPaymentMethod("Cashea");
+      setCasheaDownManual(false);
+    } else if (mod === "REGULAR" && paymentMode === "single") {
+      if (!isBsMethod(paymentMethod)) setPaymentMethod("Pago Móvil");
+    } else if (mod === "DIVISAS" && paymentMode === "single") {
+      if (!isDivisaMethod(paymentMethod)) setPaymentMethod("Efectivo USD");
+    }
+  };
+
+  // Inicial automática 40% sobre Precio Regular cuando se usa Cashea
+  React.useEffect(() => {
+    if (usesCashea && !casheaDownManual) {
+      setCasheaDownPaymentUsd(Number((baseRegularTotalUsd * 0.4).toFixed(2)));
+    }
+  }, [usesCashea, baseRegularTotalUsd, casheaDownManual]);
+
+  // Recalcular automáticamente el 2do método en Pago Mixto (proporcional Divisa/Promo vs Bs/Regular)
+  const recalcSecondSplit = React.useCallback(
+    (splits: PaymentSplit[], leavePending: boolean): PaymentSplit[] => {
+      if (leavePending || splits.length < 2 || basePromoTotalUsd <= 0) {
+        return splits;
+      }
+      const hasCasheaSplit = splits.some((s) => s.method === "Cashea");
+      const lastIdx = splits.length - 1;
+      const targetMethod = splits[lastIdx].method;
+
+      if (hasCasheaSplit || priceModality === "CASHEA") {
+        // En Cashea TODO se calcula sobre Precio Regular
+        const priorSum = splits
+          .slice(0, lastIdx)
+          .reduce((sum, s) => sum + (Number(s.amountUsd) || 0), 0);
+        const remRegular = Math.max(
+          0,
+          Number((baseRegularTotalUsd - priorSum).toFixed(2))
+        );
+        return splits.map((s, i) =>
+          i === lastIdx ? { ...s, amountUsd: remRegular } : s
+        );
+      }
+
+      // Proporcional Divisa (Promo) vs Bolívares (Regular)
+      const coveredPromo = splits.slice(0, lastIdx).reduce((sum, s) => {
+        const amt = Number(s.amountUsd) || 0;
+        if (isBsMethod(s.method)) {
+          return sum + amt / regularFactor;
+        }
+        return sum + amt;
+      }, 0);
+
+      const remainingPromo = Math.max(0, basePromoTotalUsd - coveredPromo);
+      const autoSecondAmount = isBsMethod(targetMethod)
+        ? Number((remainingPromo * regularFactor).toFixed(2))
+        : Number(remainingPromo.toFixed(2));
+
+      return splits.map((s, i) =>
+        i === lastIdx ? { ...s, amountUsd: autoSecondAmount } : s
+      );
+    },
+    [basePromoTotalUsd, baseRegularTotalUsd, priceModality, regularFactor]
+  );
+
+  // Recalcular 2do método cuando cambia el carrito o la tasa en modo mixto
+  React.useEffect(() => {
+    if (paymentMode === "mixed" && !allowPendingBalance) {
+      setMixedSplits((prev) => recalcSecondSplit(prev, false));
+    }
+  }, [
+    paymentMode,
+    allowPendingBalance,
+    basePromoTotalUsd,
+    regularFactor,
+    recalcSecondSplit,
+  ]);
 
   const addToCart = (product: Product) => {
     if (product.stock === 0) return;
@@ -279,27 +417,89 @@ export default function PosPage() {
     setCart((prev) => prev.filter((item) => item.uid !== uid));
   };
 
-  const totalUsd = Number(
-    cart
-      .reduce((sum, item) => sum + getItemEffectivePrice(item) * item.quantity, 0)
+  // Cálculo real del total y saldos según modo (Único / Cashea / Mixto proporcional)
+  const mixedPaidUsd = Number(
+    mixedSplits
+      .reduce((sum, s) => sum + (Number(s.amountUsd) || 0), 0)
       .toFixed(2)
   );
-  const totalVes = totalUsd * exchangeRate;
 
-  const mixedPaidUsd = mixedSplits.reduce(
-    (sum, s) => sum + (Number(s.amountUsd) || 0),
-    0
+  const mixedCoveredPromoUsd = mixedSplits.reduce((sum, s) => {
+    const amt = Number(s.amountUsd) || 0;
+    if (usesCashea) return sum + amt / regularFactor;
+    return sum + (isBsMethod(s.method) ? amt / regularFactor : amt);
+  }, 0);
+
+  const mixedUnpaidPromoUsd = Math.max(
+    0,
+    Number((basePromoTotalUsd - mixedCoveredPromoUsd).toFixed(2))
   );
-  const mixedRemainingUsd = Number((totalUsd - mixedPaidUsd).toFixed(2));
+
+  // Remanente pendiente (en Cashea sobre Regular; en Mixto sobre Regular si último método es Bs o sobre Promo si es Divisa)
+  const lastSplitMethod = mixedSplits[mixedSplits.length - 1]?.method;
+  const mixedRemainingUsd = usesCashea
+    ? Math.max(0, Number((baseRegularTotalUsd - mixedPaidUsd).toFixed(2)))
+    : lastSplitMethod && isBsMethod(lastSplitMethod)
+      ? Number((mixedUnpaidPromoUsd * regularFactor).toFixed(2))
+      : mixedUnpaidPromoUsd;
+
   const pendingBalanceUsd =
     paymentMode === "mixed" && allowPendingBalance && mixedRemainingUsd > 0.01
       ? mixedRemainingUsd
       : 0;
 
-  const updateSplit = (idx: number, patch: Partial<PaymentSplit>) => {
-    setMixedSplits((prev) =>
-      prev.map((s, i) => (i === idx ? { ...s, ...patch } : s))
+  // Total efectivo de la operación
+  const totalUsd =
+    usesCashea
+      ? baseRegularTotalUsd
+      : paymentMode === "mixed"
+        ? Number((mixedPaidUsd + pendingBalanceUsd).toFixed(2))
+        : isBsMethod(paymentMethod)
+          ? baseRegularTotalUsd
+          : basePromoTotalUsd;
+
+  const totalVes = totalUsd * exchangeRate;
+
+  // Cálculo de Financiamiento Cashea + Deducible de plataforma
+  const casheaFinancedUsd = React.useMemo(() => {
+    if (!usesCashea || baseRegularTotalUsd <= 0) return 0;
+    if (paymentMode === "mixed") {
+      const casheaPart = mixedSplits
+        .filter((s) => s.method === "Cashea")
+        .reduce((sum, s) => sum + (Number(s.amountUsd) || 0), 0);
+      return Number(casheaPart.toFixed(2));
+    }
+    return Math.max(
+      0,
+      Number((baseRegularTotalUsd - casheaDownPaymentUsd).toFixed(2))
     );
+  }, [
+    usesCashea,
+    baseRegularTotalUsd,
+    paymentMode,
+    mixedSplits,
+    casheaDownPaymentUsd,
+  ]);
+
+  const casheaDeductibleUsd = Number(
+    (casheaFinancedUsd * (casheaFeePct / 100)).toFixed(2)
+  );
+  const casheaNetReceivableUsd = Math.max(
+    0,
+    Number((casheaFinancedUsd - casheaDeductibleUsd).toFixed(2))
+  );
+
+  const updateSplit = (idx: number, patch: Partial<PaymentSplit>) => {
+    setMixedSplits((prev) => {
+      const updated = prev.map((s, i) => (i === idx ? { ...s, ...patch } : s));
+      // Si el usuario editó un método distinto al último o cambió el método del último, recalcular automáticamente el 2do método
+      const isEditingAmountOfLast =
+        idx === updated.length - 1 && patch.amountUsd !== undefined;
+      if (isEditingAmountOfLast) {
+        return updated;
+      }
+      return recalcSecondSplit(updated, allowPendingBalance);
+    });
   };
 
   const addSplitRow = () => {
@@ -313,35 +513,57 @@ export default function PosPage() {
     setMixedSplits((prev) => prev.filter((_, i) => i !== idx));
   };
 
-  const usesCashea =
-    priceModality === "CASHEA" ||
-    (paymentMode === "single" && paymentMethod === "Cashea") ||
-    (paymentMode === "mixed" && mixedSplits.some((s) => s.method === "Cashea"));
-
   const canCheckout =
     cart.length > 0 &&
     (paymentMode === "single" ||
-      mixedRemainingUsd <= 0.01 ||
+      mixedRemainingUsd <= 0.05 ||
       allowPendingBalance);
 
   const handleCheckout = () => {
     if (!canCheckout) return;
 
-    const validSplits =
-      paymentMode === "mixed"
-        ? mixedSplits.filter((s) => Number(s.amountUsd) > 0)
-        : undefined;
+    let validSplits: PaymentSplit[] | undefined;
+    let finalPaymentMethod: PaymentMethod | "Pago Mixto" =
+      paymentMode === "mixed" ? "Pago Mixto" : paymentMethod;
+
+    if (paymentMode === "single" && usesCashea) {
+      finalPaymentMethod = "Cashea";
+      validSplits = [
+        ...(casheaDownPaymentUsd > 0
+          ? [{ method: casheaDownMethod, amountUsd: casheaDownPaymentUsd }]
+          : []),
+        ...(casheaFinancedUsd > 0
+          ? [{ method: "Cashea" as PaymentMethod, amountUsd: casheaFinancedUsd }]
+          : []),
+      ];
+    } else if (paymentMode === "mixed") {
+      validSplits = mixedSplits.filter((s) => Number(s.amountUsd) > 0);
+    }
+
+    const effectiveModality: PriceModality = usesCashea
+      ? "CASHEA"
+      : paymentMode === "single"
+        ? isBsMethod(paymentMethod)
+          ? "REGULAR"
+          : "DIVISAS"
+        : mixedSplits.some((s) => isBsMethod(s.method))
+          ? "REGULAR"
+          : "DIVISAS";
 
     const saved = recordSale({
       customer: customerName,
-      paymentMethod: paymentMode === "mixed" ? "Pago Mixto" : paymentMethod,
+      paymentMethod: finalPaymentMethod,
       paymentSplits: validSplits,
       saleChannel,
-      priceModality,
+      priceModality: effectiveModality,
       deliveryMode,
       deliveryDetails: deliveryMode !== "TIENDA" ? deliveryDetails : undefined,
       pendingBalanceUsd,
       casheaOrderCode: usesCashea ? casheaOrderCode.trim() || undefined : undefined,
+      casheaFinancedUsd: usesCashea ? casheaFinancedUsd : 0,
+      casheaFeePct: usesCashea ? casheaFeePct : 0,
+      casheaDeductibleUsd: usesCashea ? casheaDeductibleUsd : 0,
+      casheaNetReceivableUsd: usesCashea ? casheaNetReceivableUsd : 0,
       quoteNumber: sourceQuoteNumber ?? undefined,
       note: note.trim() || undefined,
       items: cart.map((c) => ({
@@ -359,12 +581,14 @@ export default function PosPage() {
       customerDoc: customerDoc.trim() || undefined,
       customerPhone: customerPhone.trim() || undefined,
       advisorName: "Mostrador LogiK",
-      modality: priceModality,
+      modality: effectiveModality,
       exchangeRate,
       deliveryMode,
       deliveryDetails: deliveryMode !== "TIENDA" ? deliveryDetails : undefined,
       paymentSummary:
-        paymentMode === "mixed" ? "Pago Mixto" : paymentMethod,
+        finalPaymentMethod === "Cashea"
+          ? `Cashea (Inicial ${casheaDownMethod} + Financiamiento)`
+          : finalPaymentMethod,
       paymentSplits: validSplits,
       pendingBalanceUsd,
       casheaOrderCode: usesCashea ? casheaOrderCode.trim() || undefined : undefined,
@@ -384,6 +608,7 @@ export default function PosPage() {
     setCart([]);
     setSourceQuoteNumber(null);
     setCasheaOrderCode("");
+    setCasheaDownManual(false);
     setAllowPendingBalance(false);
     setNoChargerAuthorized(false);
     setNoChargerReason("");
@@ -563,18 +788,13 @@ export default function PosPage() {
                   [
                     ["DIVISAS", "Divisas (Promo)"],
                     ["REGULAR", `Regular (+${regularSurchargePct}%)`],
-                    [
-                      "CASHEA",
-                      casheaSurchargePct > 0
-                        ? `Cashea (+${casheaSurchargePct}%)`
-                        : "Cashea (40% + 3c)",
-                    ],
+                    ["CASHEA", `Cashea (Regular +${regularSurchargePct}%)`],
                   ] as [PriceModality, string][]
                 ).map(([mod, label]) => (
                   <button
                     key={mod}
                     type="button"
-                    onClick={() => setPriceModality(mod)}
+                    onClick={() => handleSelectModality(mod)}
                     className={cn(
                       "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                       priceModality === mod
@@ -1047,25 +1267,111 @@ export default function PosPage() {
               </div>
 
               {paymentMode === "single" ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {PAYMENT_METHODS.map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setPaymentMethod(m)}
-                      className={cn(
-                        "rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
-                        paymentMethod === m
-                          ? "border-[#0052FF] bg-[#EBF2FF] text-[#0052FF]"
-                          : "border-[#E2E8F0] bg-white text-[#475569]"
-                      )}
-                    >
-                      {m}
-                    </button>
-                  ))}
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {PAYMENT_METHODS.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => handleSelectSingleMethod(m)}
+                        className={cn(
+                          "rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+                          paymentMethod === m
+                            ? "border-[#0052FF] bg-[#EBF2FF] text-[#0052FF]"
+                            : "border-[#E2E8F0] bg-white text-[#475569]"
+                        )}
+                      >
+                        {m}
+                        <span className="ml-1 font-mono text-[9.5px] opacity-70">
+                          {m === "Cashea" || isBsMethod(m) ? "Reg" : "Promo"}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+
+                  {paymentMethod === "Cashea" && (
+                    <div className="rounded-xl border border-[#0052FF]/25 bg-[#EBF2FF]/45 p-3 space-y-2.5 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-[#0052FF]">
+                          Financiamiento Cashea (Base Precio Regular)
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold text-[#0A0A0A]">
+                          Total: {formatCurrency(baseRegularTotalUsd)}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-semibold uppercase text-[#475569] mb-1">
+                            Método Inicial
+                          </label>
+                          <select
+                            value={casheaDownMethod}
+                            onChange={(e) =>
+                              setCasheaDownMethod(
+                                e.target.value as PaymentMethod
+                              )
+                            }
+                            className="h-8 w-full rounded-lg border border-[#CBD5E1] bg-white px-2 text-xs font-medium"
+                          >
+                            {INITIAL_PAYMENT_METHODS.map((im) => (
+                              <option key={im} value={im}>
+                                {im}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-semibold uppercase text-[#475569] mb-1">
+                            Inicial ($)
+                          </label>
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            max={baseRegularTotalUsd}
+                            value={casheaDownPaymentUsd || ""}
+                            onChange={(e) => {
+                              setCasheaDownManual(true);
+                              setCasheaDownPaymentUsd(
+                                Number(e.target.value) || 0
+                              );
+                            }}
+                            className="h-8 w-full rounded-lg border border-[#CBD5E1] bg-white px-2 text-right font-mono text-xs font-semibold"
+                          />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 pt-1 border-t border-[#0052FF]/15 font-mono text-[10.5px] tabular-nums">
+                        <div>
+                          <span className="block text-[#64748B]">Financiado</span>
+                          <strong className="text-[#0A0A0A]">
+                            {formatCurrency(casheaFinancedUsd)}
+                          </strong>
+                        </div>
+                        <div>
+                          <span className="block text-[#64748B]">
+                            Deducible (-{casheaFeePct}%)
+                          </span>
+                          <strong className="text-[#BE123C]">
+                            -{formatCurrency(casheaDeductibleUsd)}
+                          </strong>
+                        </div>
+                        <div>
+                          <span className="block text-[#64748B]">Neto Cashea</span>
+                          <strong className="text-[#047857]">
+                            {formatCurrency(casheaNetReceivableUsd)}
+                          </strong>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-2">
+                  <p className="text-[11px] text-[#475569]">
+                    Divisa aplica <strong>Promo</strong> · Bs aplica{" "}
+                    <strong>Regular (+{regularSurchargePct}%)</strong>. El 2do
+                    método se calcula automáticamente.
+                  </p>
                   {mixedSplits.map((split, idx) => (
                     <div key={idx} className="space-y-1.5">
                       <div className="flex items-center gap-1.5">
@@ -1080,7 +1386,11 @@ export default function PosPage() {
                         >
                           {PAYMENT_METHODS.map((m) => (
                             <option key={m} value={m}>
-                              {m}
+                              {m} (
+                              {m === "Cashea" || isBsMethod(m)
+                                ? "Regular"
+                                : "Promo"}
+                              )
                             </option>
                           ))}
                         </select>
@@ -1107,6 +1417,16 @@ export default function PosPage() {
                           </button>
                         )}
                       </div>
+                      {isBsMethod(split.method) && split.amountUsd > 0 && (
+                        <p className="text-right font-mono text-[10px] text-[#0052FF] tabular-nums">
+                          Equiv. Bs.{" "}
+                          {(split.amountUsd * exchangeRate).toLocaleString(
+                            "es-VE",
+                            { minimumFractionDigits: 2 }
+                          )}{" "}
+                          (tasa BCV)
+                        </p>
+                      )}
 
                       {split.method === "Parte de Pago" && (
                         <div className="grid grid-cols-2 gap-1.5 pl-2 border-l-2 border-[#0052FF]">

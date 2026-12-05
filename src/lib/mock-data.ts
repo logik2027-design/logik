@@ -61,6 +61,10 @@ export interface SaleRecord {
   deliveryDetails?: DeliveryDetails;
   pendingBalanceUsd?: number;
   casheaOrderCode?: string;
+  casheaFinancedUsd?: number;
+  casheaFeePct?: number;
+  casheaDeductibleUsd?: number;
+  casheaNetReceivableUsd?: number;
   quoteNumber?: string;
   note?: string;
   status: SaleStatus;

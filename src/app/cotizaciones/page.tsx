@@ -58,7 +58,6 @@ export default function CotizacionesPage() {
     quotes,
     exchangeRate,
     regularSurchargePct,
-    casheaSurchargePct,
     createQuote,
     updateQuoteStatus,
   } = useStore();
@@ -79,11 +78,9 @@ export default function CotizacionesPage() {
   const [paperSize, setPaperSize] = React.useState<PaperSize>("A4");
 
   const priceFactor =
-    modality === "REGULAR"
+    modality === "REGULAR" || modality === "CASHEA"
       ? 1 + regularSurchargePct / 100
-      : modality === "CASHEA"
-        ? 1 + casheaSurchargePct / 100
-        : 1;
+      : 1;
 
   const handleAddProductLine = () => {
     const prod = products.find((p) => p.id === selectedProductId);
@@ -288,8 +285,8 @@ export default function CotizacionesPage() {
               >
                 {m === "REGULAR"
                   ? `REGULAR (+${regularSurchargePct}%)`
-                  : m === "CASHEA" && casheaSurchargePct > 0
-                    ? `CASHEA (+${casheaSurchargePct}%)`
+                  : m === "CASHEA"
+                    ? `CASHEA (Regular +${regularSurchargePct}%)`
                     : m}
               </button>
             ))}

@@ -57,6 +57,10 @@ export interface RecordSaleInput {
   deliveryDetails?: DeliveryDetails;
   pendingBalanceUsd?: number;
   casheaOrderCode?: string;
+  casheaFinancedUsd?: number;
+  casheaFeePct?: number;
+  casheaDeductibleUsd?: number;
+  casheaNetReceivableUsd?: number;
   quoteNumber?: string;
   note?: string;
   items: { productId?: string; quantity: number }[];
@@ -97,6 +101,7 @@ interface StoreContextValue {
   autoRegularFromSpread: boolean;
   regularExtraMarginPct: number;
   casheaSurchargePct: number;
+  casheaFeePct: number;
   bcvEffectiveDate: string;
   bcvRuleLabel: string;
   bcvSource: string;
@@ -111,6 +116,7 @@ interface StoreContextValue {
     autoRegularFromSpread?: boolean;
     regularExtraMarginPct?: number;
     casheaSurchargePct?: number;
+    casheaFeePct?: number;
   }) => void;
   refreshRates: () => Promise<void>;
   isRemoteConnected: boolean;
@@ -171,6 +177,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     React.useState<number>(14);
   const [casheaSurchargePct, setCasheaSurchargePctState] =
     React.useState<number>(0);
+  const [casheaFeePct, setCasheaFeePctState] = React.useState<number>(10);
   const [bcvEffectiveDate, setBcvEffectiveDate] = React.useState<string>("");
   const [bcvRuleLabel, setBcvRuleLabel] = React.useState<string>(
     "Día hábil (L–V · tasa del día)"
@@ -221,6 +228,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       auto_regular_from_spread?: boolean;
       regular_extra_margin_pct?: number;
       cashea_surcharge_pct?: number;
+      cashea_fee_pct?: number;
       bcv_effective_date?: string;
       bcv_rule_label?: string;
       rates_updated_at?: string;
@@ -249,6 +257,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       autoRegularFromSpread?: boolean;
       regularExtraMarginPct?: number;
       casheaSurchargePct?: number;
+      casheaFeePct?: number;
     }) => {
       const dbPatch: {
         exchange_rate?: number;
@@ -257,6 +266,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         auto_regular_from_spread?: boolean;
         regular_extra_margin_pct?: number;
         cashea_surcharge_pct?: number;
+        cashea_fee_pct?: number;
         rates_updated_at?: string;
       } = { rates_updated_at: new Date().toISOString() };
 
@@ -313,6 +323,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       ) {
         setCasheaSurchargePctState(patch.casheaSurchargePct);
         dbPatch.cashea_surcharge_pct = patch.casheaSurchargePct;
+      }
+      if (
+        typeof patch.casheaFeePct === "number" &&
+        Number.isFinite(patch.casheaFeePct) &&
+        patch.casheaFeePct >= 0
+      ) {
+        setCasheaFeePctState(patch.casheaFeePct);
+        dbPatch.cashea_fee_pct = patch.casheaFeePct;
       }
 
       if (nextAuto) {
@@ -501,6 +519,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 paymentSplits: Array.isArray(row.payment_splits)
                   ? (row.payment_splits as PaymentSplit[])
                   : undefined,
+                saleChannel: (row.sale_channel as SaleChannel) ?? undefined,
+                priceModality:
+                  (row.price_modality as PriceModality) ?? undefined,
+                pendingBalanceUsd: Number(row.pending_balance_usd ?? 0),
+                casheaOrderCode: row.cashea_order_code ?? undefined,
+                casheaFinancedUsd: Number(row.cashea_financed_usd ?? 0),
+                casheaFeePct: Number(row.cashea_fee_pct ?? 0),
+                casheaDeductibleUsd: Number(row.cashea_deductible_usd ?? 0),
+                casheaNetReceivableUsd: Number(
+                  row.cashea_net_receivable_usd ?? 0
+                ),
                 status: row.status as SaleStatus,
                 totalUsd: Number(row.total_usd),
               }))
@@ -557,6 +586,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
               setCasheaSurchargePctState(
                 Number(settingsRes.data.cashea_surcharge_pct)
               );
+            }
+            if (
+              settingsRes.data.cashea_fee_pct !== null &&
+              settingsRes.data.cashea_fee_pct !== undefined
+            ) {
+              setCasheaFeePctState(Number(settingsRes.data.cashea_fee_pct));
             }
             if (settingsRes.data.bcv_effective_date) {
               setBcvEffectiveDate(String(settingsRes.data.bcv_effective_date));
@@ -682,6 +717,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         deliveryDetails: input.deliveryDetails,
         pendingBalanceUsd: input.pendingBalanceUsd ?? 0,
         casheaOrderCode: input.casheaOrderCode,
+        casheaFinancedUsd: input.casheaFinancedUsd ?? 0,
+        casheaFeePct: input.casheaFeePct ?? 0,
+        casheaDeductibleUsd: input.casheaDeductibleUsd ?? 0,
+        casheaNetReceivableUsd: input.casheaNetReceivableUsd ?? 0,
         quoteNumber: input.quoteNumber,
         note: input.note,
         status,
@@ -734,6 +773,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           delivery_details: newSale.deliveryDetails ?? null,
           pending_balance_usd: newSale.pendingBalanceUsd ?? 0,
           cashea_order_code: newSale.casheaOrderCode ?? null,
+          cashea_financed_usd: newSale.casheaFinancedUsd ?? 0,
+          cashea_fee_pct: newSale.casheaFeePct ?? 0,
+          cashea_deductible_usd: newSale.casheaDeductibleUsd ?? 0,
+          cashea_net_receivable_usd: newSale.casheaNetReceivableUsd ?? 0,
           quote_number: newSale.quoteNumber ?? null,
           note: newSale.note ?? null,
           status: newSale.status,
@@ -969,6 +1012,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       autoRegularFromSpread,
       regularExtraMarginPct,
       casheaSurchargePct,
+      casheaFeePct,
       bcvEffectiveDate,
       bcvRuleLabel,
       bcvSource,
@@ -999,6 +1043,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       autoRegularFromSpread,
       regularExtraMarginPct,
       casheaSurchargePct,
+      casheaFeePct,
       bcvEffectiveDate,
       bcvRuleLabel,
       bcvSource,

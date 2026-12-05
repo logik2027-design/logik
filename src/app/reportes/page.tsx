@@ -20,10 +20,17 @@ import { INITIAL_ESTADIO_ADVISORS } from "@/config/logikEstadioConfig";
 import { getOrderQuoteTotal } from "@/lib/workshop-data";
 import { cn, formatCurrency } from "@/lib/utils";
 
-type ReportTab = "resumen" | "contable" | "fiscal" | "laboral" | "auditoria";
+type ReportTab =
+  | "resumen"
+  | "cxc_cashea"
+  | "contable"
+  | "fiscal"
+  | "laboral"
+  | "auditoria";
 
 export default function ReportesPage() {
-  const { products, sales, cashMovements, exchangeRate } = useStore();
+  const { products, sales, cashMovements, exchangeRate, casheaFeePct } =
+    useStore();
   const { orders } = useWorkshop();
   const [tab, setTab] = React.useState<ReportTab>("resumen");
   const [blindCounts, setBlindCounts] = React.useState<Record<string, string>>(
@@ -106,6 +113,73 @@ export default function ReportesPage() {
     .filter((s) => s.paymentMethod === "Efectivo USD")
     .reduce((sum, s) => sum + s.totalUsd * 0.03, 0);
 
+  // Cuentas por Cobrar (CxC)
+  const cxcSales = effectiveSales.filter(
+    (s) => (s.pendingBalanceUsd ?? 0) > 0.01
+  );
+  const totalCxcUsd = cxcSales.reduce(
+    (sum, s) => sum + (s.pendingBalanceUsd ?? 0),
+    0
+  );
+
+  // Financiamiento Cashea (con deducibles de plataforma)
+  const casheaRows = effectiveSales
+    .filter(
+      (s) =>
+        s.paymentMethod === "Cashea" ||
+        s.status === "Cashea" ||
+        s.priceModality === "CASHEA" ||
+        (s.casheaFinancedUsd ?? 0) > 0 ||
+        s.paymentSplits?.some((sp) => sp.method === "Cashea")
+    )
+    .map((s) => {
+      const splitCashea =
+        s.paymentSplits
+          ?.filter((sp) => sp.method === "Cashea")
+          .reduce((acc, sp) => acc + sp.amountUsd, 0) ?? 0;
+      const financedUsd =
+        (s.casheaFinancedUsd ?? 0) > 0
+          ? Number(s.casheaFinancedUsd)
+          : splitCashea > 0
+            ? splitCashea
+            : Number((s.totalUsd * 0.6).toFixed(2));
+      const downPaymentUsd = Math.max(
+        0,
+        Number((s.totalUsd - financedUsd).toFixed(2))
+      );
+      const feePct =
+        (s.casheaFeePct ?? 0) > 0 ? Number(s.casheaFeePct) : casheaFeePct;
+      const deductibleUsd =
+        (s.casheaDeductibleUsd ?? 0) > 0
+          ? Number(s.casheaDeductibleUsd)
+          : Number((financedUsd * (feePct / 100)).toFixed(2));
+      const netReceivableUsd =
+        (s.casheaNetReceivableUsd ?? 0) > 0
+          ? Number(s.casheaNetReceivableUsd)
+          : Math.max(0, Number((financedUsd - deductibleUsd).toFixed(2)));
+      return {
+        sale: s,
+        downPaymentUsd,
+        financedUsd,
+        feePct,
+        deductibleUsd,
+        netReceivableUsd,
+      };
+    });
+
+  const totalCasheaFinancedUsd = casheaRows.reduce(
+    (sum, r) => sum + r.financedUsd,
+    0
+  );
+  const totalCasheaDeductibleUsd = casheaRows.reduce(
+    (sum, r) => sum + r.deductibleUsd,
+    0
+  );
+  const totalCasheaNetUsd = casheaRows.reduce(
+    (sum, r) => sum + r.netReceivableUsd,
+    0
+  );
+
   const handleExport = () => {
     downloadCsv(
       "reporte-gerencial-logik.csv",
@@ -158,6 +232,7 @@ export default function ReportesPage() {
         {(
           [
             ["resumen", "Resumen"],
+            ["cxc_cashea", "CxC & Cashea"],
             ["contable", "Contable"],
             ["fiscal", "Fiscal"],
             ["laboral", "Laboral"],
@@ -484,6 +559,205 @@ export default function ReportesPage() {
               </TableBody>
             </Table>
           </TableContainer>
+        </div>
+      )}
+
+      {/* TAB 6: CUENTAS POR COBRAR (CxC) Y FINANCIAMIENTO CASHEA */}
+      {tab === "cxc_cashea" && (
+        <div className="space-y-6">
+          {/* KPIs */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Card padding="md">
+              <span className="field-label">Cuentas por Cobrar (CxC)</span>
+              <p className="kpi-amount mt-2 text-[#B45309]">
+                {formatCurrency(totalCxcUsd)}
+              </p>
+              <p className="text-xs text-[#475569] mt-1">
+                {cxcSales.length} clientes con saldo pendiente ·{" "}
+                {formatCurrency(totalCxcUsd * exchangeRate, "VES")}
+              </p>
+            </Card>
+            <Card padding="md">
+              <span className="field-label">Financiado por Cashea</span>
+              <p className="kpi-amount mt-2 text-[#0052FF]">
+                {formatCurrency(totalCasheaFinancedUsd)}
+              </p>
+              <p className="text-xs text-[#475569] mt-1">
+                {casheaRows.length} órdenes financiadas (Base Precio Regular)
+              </p>
+            </Card>
+            <Card padding="md">
+              <span className="field-label">Deducibles Cashea</span>
+              <p className="kpi-amount mt-2 text-[#BE123C]">
+                -{formatCurrency(totalCasheaDeductibleUsd)}
+              </p>
+              <p className="text-xs text-[#475569] mt-1">
+                Comisión plataforma ({casheaFeePct}% actual)
+              </p>
+            </Card>
+            <Card padding="md">
+              <span className="field-label">Neto por Liquidar Cashea</span>
+              <p className="kpi-amount mt-2 text-[#047857]">
+                {formatCurrency(totalCasheaNetUsd)}
+              </p>
+              <p className="text-xs text-[#475569] mt-1">
+                {formatCurrency(totalCasheaNetUsd * exchangeRate, "VES")} a BCV
+              </p>
+            </Card>
+          </div>
+
+          {/* Tabla 1: Cuentas por Cobrar (CxC) */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2>Cuentas por Cobrar (CxC)</h2>
+                <p className="text-xs text-[#475569]">
+                  Operaciones con abono parcial registradas desde el POS.
+                </p>
+              </div>
+              <Badge variant={cxcSales.length > 0 ? "warning" : "success"}>
+                {cxcSales.length} pendientes
+              </Badge>
+            </div>
+            <TableContainer>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Factura</TableHead>
+                    <TableHead>Fecha</TableHead>
+                    <TableHead>Cliente</TableHead>
+                    <TableHead align="right">Total Venta</TableHead>
+                    <TableHead align="right">Abonado</TableHead>
+                    <TableHead align="right">Saldo CxC</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {cxcSales.length === 0 ? (
+                    <TableRow>
+                      <TableCell
+                        colSpan={6}
+                        className="py-8 text-center text-xs text-[#94A3B8]"
+                      >
+                        No hay Cuentas por Cobrar (CxC) pendientes en este
+                        momento.
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    cxcSales.map((s) => {
+                      const pending = s.pendingBalanceUsd ?? 0;
+                      const paid = Math.max(0, s.totalUsd - pending);
+                      return (
+                        <TableRow key={s.id}>
+                          <TableCell className="font-mono text-xs font-semibold text-[#0052FF]">
+                            {s.invoice}
+                          </TableCell>
+                          <TableCell className="font-mono text-xs text-[#64748B]">
+                            {s.date}
+                          </TableCell>
+                          <TableCell className="font-semibold text-[#0A0A0A]">
+                            {s.customer}
+                          </TableCell>
+                          <TableCell numeric>
+                            {formatCurrency(s.totalUsd)}
+                          </TableCell>
+                          <TableCell numeric className="text-[#047857]">
+                            {formatCurrency(paid)}
+                          </TableCell>
+                          <TableCell
+                            numeric
+                            className="font-bold text-[#B45309]"
+                          >
+                            {formatCurrency(pending)}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
+                  )}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </div>
+
+          {/* Tabla 2: Financiamiento Cashea con Deducibles */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2>Financiamiento Cashea (Liquidación y Deducibles)</h2>
+                <p className="text-xs text-[#475569]">
+                  Todas las ventas Cashea se calculan a Precio Regular; aquí se
+                  desglosa la inicial cobrada, lo financiado por la plataforma,
+                  el deducible y el neto por liquidar.
+                </p>
+              </div>
+              <Badge variant="brand">{casheaRows.length} órdenes</Badge>
+            </div>
+            <TableContainer>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Factura / Orden</TableHead>
+                    <TableHead>Cliente</TableHead>
+                    <TableHead align="right">Total Regular</TableHead>
+                    <TableHead align="right">Inicial Tienda</TableHead>
+                    <TableHead align="right">Financiado Cashea</TableHead>
+                    <TableHead align="right">Deducible</TableHead>
+                    <TableHead align="right">Neto a Recibir</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {casheaRows.length === 0 ? (
+                    <TableRow>
+                      <TableCell
+                        colSpan={7}
+                        className="py-8 text-center text-xs text-[#94A3B8]"
+                      >
+                        Aún no hay ventas registradas con Financiamiento Cashea.
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    casheaRows.map((row) => (
+                      <TableRow key={row.sale.id}>
+                        <TableCell>
+                          <p className="font-mono text-xs font-semibold text-[#0A0A0A]">
+                            {row.sale.invoice}
+                          </p>
+                          {row.sale.casheaOrderCode && (
+                            <p className="font-mono text-[10px] text-[#0052FF]">
+                              {row.sale.casheaOrderCode}
+                            </p>
+                          )}
+                        </TableCell>
+                        <TableCell className="font-semibold text-[#0A0A0A]">
+                          {row.sale.customer}
+                        </TableCell>
+                        <TableCell numeric>
+                          {formatCurrency(row.sale.totalUsd)}
+                        </TableCell>
+                        <TableCell numeric className="text-[#475569]">
+                          {formatCurrency(row.downPaymentUsd)}
+                        </TableCell>
+                        <TableCell numeric className="font-semibold text-[#0052FF]">
+                          {formatCurrency(row.financedUsd)}
+                        </TableCell>
+                        <TableCell numeric className="text-[#BE123C]">
+                          -{formatCurrency(row.deductibleUsd)}{" "}
+                          <span className="text-[10px] opacity-75">
+                            ({row.feePct}%)
+                          </span>
+                        </TableCell>
+                        <TableCell
+                          numeric
+                          className="font-bold text-[#047857]"
+                        >
+                          {formatCurrency(row.netReceivableUsd)}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </div>
         </div>
       )}
     </div>
