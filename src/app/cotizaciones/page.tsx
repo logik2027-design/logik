@@ -12,6 +12,7 @@ import {
   Gift,
   Trash2,
   X,
+  Download,
 } from "lucide-react";
 import {
   Badge,
@@ -30,7 +31,7 @@ import {
   DeliveryNotePrint,
   type PaperSize,
 } from "@/components/print";
-import { useStore } from "@/components/store/StoreProvider";
+import { downloadCsv, useStore } from "@/components/store/StoreProvider";
 import type {
   PriceModality,
   QuoteLineItem,
@@ -250,10 +251,40 @@ export default function CotizacionesPage() {
     );
   }
 
+  const handleExportCsv = () => {
+    downloadCsv(
+      "cotizaciones-logik.csv",
+      [
+        "Folio",
+        "Fecha",
+        "Cliente",
+        "Documento",
+        "Teléfono",
+        "Asesor",
+        "Modalidad",
+        "Estado",
+        "Ítems",
+        "Total USD",
+      ],
+      quotes.map((q) => [
+        q.quoteNumber,
+        q.createdAt,
+        q.customerName,
+        q.customerDoc,
+        q.customerPhone,
+        q.advisorName,
+        q.modality,
+        q.status,
+        q.items.length,
+        q.totalUsd.toFixed(2),
+      ])
+    );
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Cotizaciones · LogiK</h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -261,9 +292,15 @@ export default function CotizacionesPage() {
             por WhatsApp/PDF y conviértelos a Nota de Venta en un clic.
           </p>
         </div>
-        <Badge variant="brand" dot={false}>
-          {quotes.length} cotizaciones registradas
-        </Badge>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Badge variant="brand" dot={false}>
+            {quotes.length} cotizaciones registradas
+          </Badge>
+          <Button variant="secondary" onClick={handleExportCsv}>
+            <Download className="h-4 w-4" />
+            Exportar CSV/Excel
+          </Button>
+        </div>
       </div>
 
       {/* Nueva Cotización */}
@@ -438,7 +475,7 @@ export default function CotizacionesPage() {
               <TableHead>Modalidad</TableHead>
               <TableHead>Estado</TableHead>
               <TableHead numeric>Total USD</TableHead>
-              <TableHead numeric>Acciones</TableHead>
+              <TableHead align="right">Acciones</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -471,8 +508,8 @@ export default function CotizacionesPage() {
                   </Badge>
                 </TableCell>
                 <TableCell numeric>{formatCurrency(q.totalUsd)}</TableCell>
-                <TableCell numeric>
-                  <div className="inline-flex items-center gap-1.5">
+                <TableCell align="right">
+                  <div className="inline-flex items-center justify-end gap-1.5">
                     {q.status === "VIGENTE" && (
                       <Link href={`/pos?cotizacion=${q.quoteNumber}`}>
                         <Button variant="primary" size="sm">
@@ -490,7 +527,7 @@ export default function CotizacionesPage() {
                       PDF
                     </Button>
                     <Button
-                      variant="ghost"
+                      variant="secondary"
                       size="sm"
                       onClick={() => handleCopyWhatsApp(q)}
                       title="Copiar para WhatsApp"
@@ -503,12 +540,12 @@ export default function CotizacionesPage() {
                     </Button>
                     {q.status === "VIGENTE" && (
                       <Button
-                        variant="ghost"
+                        variant="danger"
                         size="sm"
                         onClick={() => updateQuoteStatus(q.id, "ANULADA")}
                         title="Anular cotización"
                       >
-                        <XCircle className="h-3.5 w-3.5 text-[#BE123C]" />
+                        <XCircle className="h-3.5 w-3.5" />
                       </Button>
                     )}
                   </div>

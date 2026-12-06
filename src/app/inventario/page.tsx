@@ -25,7 +25,6 @@ import {
 } from "@/components/ui";
 import { downloadCsv, useStore } from "@/components/store/StoreProvider";
 import {
-  EXCHANGE_RATE_VES,
   getStockBadgeInfo,
   type Product,
 } from "@/lib/mock-data";
@@ -34,7 +33,7 @@ import { cn, formatCurrency } from "@/lib/utils";
 type StockFilter = "Todos" | "Stock OK" | "Stock Bajo" | "Sin Stock";
 
 export default function InventarioPage() {
-  const { products, addProduct, adjustStock } = useStore();
+  const { products, exchangeRate, addProduct, adjustStock } = useStore();
   const [search, setSearch] = React.useState("");
   const [stockFilter, setStockFilter] = React.useState<StockFilter>("Todos");
   const [modalOpen, setModalOpen] = React.useState(false);
@@ -75,7 +74,7 @@ export default function InventarioPage() {
         p.grade ?? "",
         p.stock,
         p.priceUsd.toFixed(2),
-        (p.priceUsd * EXCHANGE_RATE_VES).toFixed(2),
+        (p.priceUsd * exchangeRate).toFixed(2),
       ])
     );
   };
@@ -105,7 +104,7 @@ export default function InventarioPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Inventario · LogiK</h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -115,18 +114,17 @@ export default function InventarioPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Link href="/catalogo" target="_blank">
-            <Button variant="secondary" shape="pill">
+            <Button variant="secondary">
               <ExternalLink className="h-4 w-4" />
               Catálogo Público
             </Button>
           </Link>
-          <Button variant="secondary" shape="pill" onClick={handleExportCsv}>
+          <Button variant="secondary" onClick={handleExportCsv}>
             <Download className="h-4 w-4" />
-            Exportar CSV
+            Exportar CSV/Excel
           </Button>
           <Button
             variant="primary"
-            shape="pill"
             onClick={() => setModalOpen(true)}
           >
             <Plus className="h-4 w-4" />
@@ -181,7 +179,7 @@ export default function InventarioPage() {
               <TableHead numeric>Stock</TableHead>
               <TableHead numeric>Precio USD</TableHead>
               <TableHead numeric>Ref. VES</TableHead>
-              <TableHead numeric>Ficha</TableHead>
+              <TableHead align="right">Acciones</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -241,15 +239,15 @@ export default function InventarioPage() {
                   </TableCell>
                   <TableCell numeric>{formatCurrency(product.priceUsd)}</TableCell>
                   <TableCell numeric className="text-[#475569]">
-                    {formatCurrency(product.priceUsd * EXCHANGE_RATE_VES, "VES")}
+                    {formatCurrency(product.priceUsd * exchangeRate, "VES")}
                   </TableCell>
-                  <TableCell numeric>
+                  <TableCell align="right">
                     {product.catalogSlug ? (
                       <Link
                         href={`/catalogo/${product.catalogSlug}`}
                         target="_blank"
                       >
-                        <Button variant="ghost" size="sm">
+                        <Button variant="secondary" size="sm">
                           Ver ficha
                           <ExternalLink className="h-3 w-3" />
                         </Button>

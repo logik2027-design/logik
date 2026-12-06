@@ -10,9 +10,11 @@ import {
   Cpu,
   ArrowRight,
   SlidersHorizontal,
+  Download,
 } from "lucide-react";
 import { LogikLogo } from "@/components/brand/LogikLogo";
 import { Button, Card, Input } from "@/components/ui";
+import { downloadCsv } from "@/components/store/StoreProvider";
 import {
   CertificationBadge,
   HardwareSpecBar,
@@ -74,6 +76,40 @@ export default function CatalogoPage() {
     gradeFilter !== "Todos" ||
     ramFilter !== "Todas" ||
     useCaseFilter !== "Todos";
+
+  const handleExportCsv = () => {
+    downloadCsv(
+      "catalogo-certificado-logik.csv",
+      [
+        "SKU",
+        "Marca",
+        "Modelo",
+        "Grado",
+        "Procesador",
+        "RAM",
+        "Almacenamiento",
+        "Batería",
+        "Uso Recomendado",
+        "Disponibles",
+        "Precio Contado USD",
+        "Inicial Cashea 40% USD",
+      ],
+      filtered.map((l) => [
+        l.sku,
+        l.brand,
+        l.model,
+        l.grade,
+        l.specs.processorFull,
+        l.specs.ram,
+        l.specs.storage,
+        l.specs.batteryHealth,
+        l.useCase,
+        l.stockCount,
+        l.priceUsd.toFixed(2),
+        (l.priceUsd * 0.4).toFixed(2),
+      ])
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#F6F8FB] flex flex-col">
@@ -180,7 +216,7 @@ export default function CatalogoPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
               <span className="inline-flex items-center gap-1.5 font-mono text-[#475569]">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 {filtered.length} de {CERTIFIED_LAPTOPS.length} equipos
@@ -199,6 +235,10 @@ export default function CatalogoPage() {
                   Limpiar filtros
                 </button>
               )}
+              <Button variant="secondary" size="sm" onClick={handleExportCsv}>
+                <Download className="h-3.5 w-3.5" />
+                Exportar CSV/Excel
+              </Button>
             </div>
           </div>
 

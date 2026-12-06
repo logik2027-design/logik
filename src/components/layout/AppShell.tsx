@@ -21,8 +21,11 @@ import {
   Menu,
   X,
   ChevronRight,
+  ChevronDown,
   ExternalLink,
   LogOut,
+  Plus,
+  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
@@ -88,6 +91,74 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+interface QuickActionItem {
+  href: string;
+  label: string;
+  description: string;
+  moduleKey?: LogikModuleKey;
+  icon: React.ComponentType<{ className?: string }>;
+  external?: boolean;
+}
+
+const QUICK_ACTIONS: QuickActionItem[] = [
+  {
+    href: "/pos",
+    label: "Nueva Venta (POS)",
+    description: "Facturar equipo, accesorio o servicio",
+    moduleKey: "pos",
+    icon: ShoppingCart,
+  },
+  {
+    href: "/ventas",
+    label: "Ventas y Caja",
+    description: "Facturas, flujo por método y cierre",
+    moduleKey: "caja",
+    icon: Wallet,
+  },
+  {
+    href: "/inventario",
+    label: "Inventario",
+    description: "Stock, seriales y nuevos equipos",
+    moduleKey: "inventario",
+    icon: Laptop,
+  },
+  {
+    href: "/catalogo",
+    label: "Catálogo Web",
+    description: "Vista pública de equipos certificados",
+    icon: BookOpen,
+    external: true,
+  },
+  {
+    href: "/clientes",
+    label: "Clientes",
+    description: "Directorio, historial y seriales S/N",
+    moduleKey: "clientes",
+    icon: Users,
+  },
+  {
+    href: "/taller",
+    label: "Taller / Laboratorio",
+    description: "Órdenes de servicio y diagnóstico",
+    moduleKey: "taller",
+    icon: Wrench,
+  },
+  {
+    href: "/comisiones",
+    label: "Comisiones",
+    description: "Liquidación y metas por asesor",
+    moduleKey: "comisiones",
+    icon: Award,
+  },
+  {
+    href: "/reportes",
+    label: "Reportes",
+    description: "CxC, Cashea, fiscal y auditoría",
+    moduleKey: "reportes",
+    icon: BarChart3,
+  },
+];
+
 function InnerAppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -102,10 +173,44 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
   } = useStore();
   const { currentUser, canView } = usePermissions();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [quickMenuOpen, setQuickMenuOpen] = React.useState(false);
+  const quickMenuRef = React.useRef<HTMLDivElement>(null);
+
+  const visibleQuickActions = React.useMemo(
+    () =>
+      QUICK_ACTIONS.filter(
+        (item) => !item.moduleKey || canView(item.moduleKey)
+      ),
+    [canView]
+  );
 
   React.useEffect(() => {
     setMobileMenuOpen(false);
+    setQuickMenuOpen(false);
   }, [pathname]);
+
+  React.useEffect(() => {
+    if (!quickMenuOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        quickMenuRef.current &&
+        !quickMenuRef.current.contains(event.target as Node)
+      ) {
+        setQuickMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setQuickMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [quickMenuOpen]);
 
   const isPublicExperience =
     pathname.startsWith("/login") ||
@@ -347,6 +452,69 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            {/* Botón + Acción Rápida */}
+            {visibleQuickActions.length > 0 && (
+              <div ref={quickMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setQuickMenuOpen((prev) => !prev)}
+                  aria-expanded={quickMenuOpen}
+                  aria-haspopup="menu"
+                  className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0052FF] px-3.5 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(0,82,255,0.28)] transition-all duration-150 hover:bg-[#003ECC] active:scale-[0.98]"
+                >
+                  <Plus className="h-3.5 w-3.5 shrink-0" />
+                  <span>Acción Rápida</span>
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 shrink-0 transition-transform duration-150",
+                      quickMenuOpen && "rotate-180"
+                    )}
+                  />
+                </button>
+
+                {quickMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 mt-2 w-72 origin-top-right rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.16),0_2px_8px_rgba(15,23,42,0.06)] z-50"
+                  >
+                    <p className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+                      Accesos directos · 1 clic
+                    </p>
+                    <div className="space-y-0.5">
+                      {visibleQuickActions.map((action) => {
+                        const Icon = action.icon;
+                        return (
+                          <Link
+                            key={action.href}
+                            href={action.href}
+                            target={action.external ? "_blank" : undefined}
+                            rel={action.external ? "noreferrer" : undefined}
+                            onClick={() => setQuickMenuOpen(false)}
+                            className="group flex items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[#F6F8FB]"
+                          >
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0052FF] transition-colors group-hover:border-[#0052FF]/35 group-hover:bg-[#EBF2FF]">
+                              <Icon className="h-4 w-4" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="flex items-center gap-1.5 text-xs font-semibold text-[#0A0A0A] group-hover:text-[#0052FF]">
+                                <span className="truncate">{action.label}</span>
+                                {action.external && (
+                                  <ExternalLink className="h-3 w-3 shrink-0 text-[#94A3B8]" />
+                                )}
+                              </span>
+                              <span className="block truncate text-[11px] text-[#475569]">
+                                {action.description}
+                              </span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="hidden md:flex items-center gap-2 rounded-xl bg-[#F1F5F9] px-3 py-1.5 text-xs">
               <span className="font-medium text-[#475569]">Tasa BCV:</span>
               <span className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
@@ -373,7 +541,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
 
         {/* Workspace Canvas */}
         <main className="min-w-0 flex-1 p-4 sm:p-6 print:p-0">
-          <div className="mx-auto w-full max-w-[1440px] print:max-w-none">
+          <div className="mx-auto w-full max-w-[1480px] print:max-w-none">
             {children}
           </div>
         </main>

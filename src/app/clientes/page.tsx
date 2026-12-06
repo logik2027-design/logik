@@ -9,10 +9,11 @@ import {
   ShoppingBag,
   Laptop,
   ExternalLink,
+  Download,
 } from "lucide-react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import { ServiceOrderStatusBadge } from "@/components/logik";
-import { useStore } from "@/components/store/StoreProvider";
+import { downloadCsv, useStore } from "@/components/store/StoreProvider";
 import { useWorkshop } from "@/components/taller/WorkshopProvider";
 import { cn, formatCurrency } from "@/lib/utils";
 
@@ -116,10 +117,36 @@ export default function ClientesPage() {
   const activeCustomer =
     filtered.find((c) => c.key === selectedKey) ?? filtered[0] ?? null;
 
+  const handleExportCsv = () => {
+    downloadCsv(
+      "clientes-logik.csv",
+      [
+        "Cliente",
+        "C.I. / RIF",
+        "Teléfono",
+        "Email",
+        "Compras",
+        "Órdenes Taller",
+        "Seriales Registrados",
+        "Total Gastado USD",
+      ],
+      filtered.map((c) => [
+        c.name,
+        c.idNumber,
+        c.phone,
+        c.email,
+        c.purchases.length,
+        c.workshopOrders.length,
+        c.devices.map((d) => d.serial).join(" | "),
+        c.totalSpentUsd.toFixed(2),
+      ])
+    );
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Clientes · LogiK</h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -127,9 +154,15 @@ export default function ClientesPage() {
             órdenes de servicio técnico.
           </p>
         </div>
-        <Badge variant="brand" dot={false}>
-          {customers.length} clientes registrados
-        </Badge>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Badge variant="brand" dot={false}>
+            {customers.length} clientes registrados
+          </Badge>
+          <Button variant="secondary" onClick={handleExportCsv}>
+            <Download className="h-4 w-4" />
+            Exportar CSV/Excel
+          </Button>
+        </div>
       </div>
 
       {/* Search */}

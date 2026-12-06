@@ -8,6 +8,7 @@ import {
   AlertCircle,
   Plus,
   X,
+  Download,
 } from "lucide-react";
 import {
   Badge,
@@ -23,6 +24,7 @@ import {
   TableRow,
 } from "@/components/ui";
 import { WarrantyCertificatePrint } from "@/components/print";
+import { downloadCsv } from "@/components/store/StoreProvider";
 import { supabase } from "@/lib/supabase";
 
 type WarrantyStatus = "Vigente" | "Por Vencer" | "En Reclamo" | "Vencida";
@@ -272,10 +274,40 @@ export default function GarantiasPage() {
     );
   }
 
+  const handleExportCsv = () => {
+    downloadCsv(
+      "garantias-logik.csv",
+      [
+        "Folio",
+        "Factura / Orden",
+        "Cliente",
+        "C.I. / RIF",
+        "Equipo / Servicio",
+        "Serial S/N",
+        "Emisión",
+        "Duración",
+        "Vencimiento",
+        "Estado",
+      ],
+      filtered.map((r) => [
+        r.folio,
+        r.invoiceNumber,
+        r.customerName,
+        r.customerId,
+        r.coveredItem,
+        r.serial,
+        r.issueDate,
+        r.durationLabel,
+        r.expirationDate,
+        r.status,
+      ])
+    );
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Garantías · LogiK</h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -283,14 +315,19 @@ export default function GarantiasPage() {
             certificados foliados emitidos.
           </p>
         </div>
-        <Button
-          variant="primary"
-          shape="pill"
-          onClick={() => setModalOpen(true)}
-        >
-          <Plus className="h-4 w-4" />
-          Emitir Certificado
-        </Button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button variant="secondary" onClick={handleExportCsv}>
+            <Download className="h-4 w-4" />
+            Exportar CSV/Excel
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => setModalOpen(true)}
+          >
+            <Plus className="h-4 w-4" />
+            Emitir Certificado
+          </Button>
+        </div>
       </div>
 
       {/* KPIs */}
@@ -338,7 +375,7 @@ export default function GarantiasPage() {
               <TableHead>Equipo / S/N</TableHead>
               <TableHead>Vigencia</TableHead>
               <TableHead>Estado</TableHead>
-              <TableHead numeric>Acciones</TableHead>
+              <TableHead align="right">Acciones</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -379,11 +416,11 @@ export default function GarantiasPage() {
                     {rec.status}
                   </Badge>
                 </TableCell>
-                <TableCell numeric>
-                  <div className="inline-flex items-center gap-1.5">
+                <TableCell align="right">
+                  <div className="inline-flex items-center justify-end gap-1.5">
                     {rec.status !== "En Reclamo" && (
                       <Button
-                        variant="ghost"
+                        variant="secondary"
                         size="sm"
                         onClick={() => handleMarkClaim(rec.id)}
                         title="Registrar ingreso por garantía"

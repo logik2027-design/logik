@@ -88,7 +88,7 @@ export default function ComisionesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Asesores y Comisiones · Doble Escala</h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -97,12 +97,12 @@ export default function ComisionesPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <Button variant="secondary" shape="pill" onClick={handleExport}>
+          <Button variant="secondary" onClick={handleExport}>
             <Download className="h-4 w-4" />
-            Exportar Nómina CSV
+            Exportar CSV/Excel
           </Button>
           <Link href="/tv-estadio" target="_blank">
-            <Button variant="primary" shape="pill">
+            <Button variant="primary">
               <Tv className="h-4 w-4" />
               Abrir TV Estadio
             </Button>

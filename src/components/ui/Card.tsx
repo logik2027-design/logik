@@ -18,7 +18,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(10,10,10,0.04)] transition-all duration-150 hover:border-[#0052FF]/40",
+          "rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.06)] transition-all duration-150 hover:border-[#0052FF]/35 hover:shadow-[0_2px_6px_rgba(10,10,10,0.05),0_8px_22px_-6px_rgba(0,82,255,0.08)]",
           paddingClasses[padding],
           interactive && "cursor-pointer active:scale-[0.99]",
           className

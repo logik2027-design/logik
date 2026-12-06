@@ -203,7 +203,7 @@ export default function ReportesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Reportes, Finanzas y Auditoría</h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -212,13 +212,12 @@ export default function ReportesPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 print:hidden">
-          <Button variant="secondary" shape="pill" onClick={handleExport}>
+          <Button variant="secondary" onClick={handleExport}>
             <Download className="h-4 w-4" />
-            Exportar CSV
+            Exportar CSV/Excel
           </Button>
           <Button
             variant="primary"
-            shape="pill"
             onClick={() => window.print()}
           >
             <Printer className="h-4 w-4" />

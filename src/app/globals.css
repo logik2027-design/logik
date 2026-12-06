@@ -98,9 +98,24 @@
   .sku-code {
     @apply font-mono text-xs tabular-nums text-[#475569];
   }
+
+  .panel-surface {
+    @apply rounded-2xl border border-[#E2E8F0] bg-white;
+    box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+  }
 }
 
-/* Scrollbar sutil */
+/* Tablas legibles, cifras alineadas y botones siempre visibles sin cortes */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+table button,
+table a {
+  white-space: nowrap;
+}
+
+/* Scrollbar sutil y discreto */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -111,12 +126,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: rgba(148, 163, 184, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: rgba(100, 116, 139, 0.7);
 }
 
 /* ==========================================================================

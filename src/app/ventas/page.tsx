@@ -281,7 +281,7 @@ export default function VentasPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Caja y Cierres · LogiK</h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -290,20 +290,19 @@ export default function VentasPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 print:hidden">
-          <Button variant="secondary" shape="pill" onClick={handleExportCsv}>
+          <Button variant="secondary" onClick={handleExportCsv}>
             <Download className="h-4 w-4" />
-            Exportar CSV
+            Exportar CSV/Excel
           </Button>
           <Button
             variant="secondary"
-            shape="pill"
             onClick={() => window.print()}
           >
             <Printer className="h-4 w-4" />
             Imprimir Corte Z
           </Button>
           <Link href="/pos">
-            <Button variant="primary" shape="pill">
+            <Button variant="primary">
               <ShoppingCart className="h-4 w-4" />
               Nueva Venta
             </Button>
