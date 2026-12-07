@@ -3,7 +3,7 @@
 import * as React from "react";
 import { supabase } from "@/lib/supabase";
 
-export type LogikRole = "Admin" | "Técnico" | "Asesor" | "Cajero";
+export type LogikRole = "Admin" | "Encargado" | "Técnico" | "Asesor" | "Cajero";
 
 export type LogikModuleKey =
   | "dashboard"
@@ -11,6 +11,7 @@ export type LogikModuleKey =
   | "caja"
   | "clientes"
   | "inventario"
+  | "cobertura"
   | "repuestos"
   | "taller"
   | "garantias"
@@ -37,6 +38,7 @@ export const LOGIK_PERMISSION_MODULES: ModulePermissionMeta[] = [
   { key: "caja", label: "Caja y Cierres", group: "Operación Diaria", supportsEdit: true },
   { key: "clientes", label: "Clientes", group: "Operación Diaria", supportsEdit: true },
   { key: "inventario", label: "Inventario Refurbished", group: "Inventario y Taller", supportsEdit: true },
+  { key: "cobertura", label: "Cobertura y Compras", group: "Inventario y Taller", supportsEdit: true },
   { key: "repuestos", label: "Accesorios y Repuestos", group: "Inventario y Taller", supportsEdit: true },
   { key: "taller", label: "Servicio Técnico", group: "Inventario y Taller", supportsEdit: true },
   { key: "garantias", label: "Garantías", group: "Inventario y Taller", supportsEdit: true },

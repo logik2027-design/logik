@@ -69,6 +69,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Inventario y Taller",
     items: [
       { href: "/inventario", label: "Inventario Refurbished", moduleKey: "inventario", icon: Laptop },
+      { href: "/inventario/cobertura", label: "Cobertura y Compras", moduleKey: "cobertura", icon: ShieldCheck, badge: "FISCAL" },
       { href: "/repuestos", label: "Accesorios y Repuestos", moduleKey: "repuestos", icon: Cpu },
       { href: "/taller", label: "Servicio Técnico", moduleKey: "taller", icon: Wrench, badge: "LAB" },
       { href: "/garantias", label: "Garantías", moduleKey: "garantias", icon: ShieldCheck },
@@ -277,8 +278,8 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
               {visibleItems.map((item) => {
                 const Icon = item.icon;
                 const isActive =
-                  item.href === "/"
-                    ? pathname === "/"
+                  item.href === "/" || item.href === "/inventario"
+                    ? pathname === item.href
                     : pathname.startsWith(item.href);
 
                 return (
