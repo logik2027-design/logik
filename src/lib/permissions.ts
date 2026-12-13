@@ -12,10 +12,17 @@ export type LogikModuleKey =
   | "clientes"
   | "inventario"
   | "cobertura"
+  | "logistica"
   | "repuestos"
   | "taller"
   | "garantias"
+  | "contabilidad"
+  | "conciliacion"
+  | "fiscal"
+  | "nomina"
+  | "equipo"
   | "comisiones"
+  | "auditoria"
   | "reportes"
   | "tv_estadio"
   | "print_center"
@@ -25,28 +32,36 @@ export interface ModulePermissionMeta {
   key: LogikModuleKey;
   label: string;
   group:
-    | "Operación Diaria"
-    | "Inventario y Taller"
-    | "Gestión y Equipo"
-    | "Pantallas e Impresión";
+    | "Dirección y Operación"
+    | "Inventario, Logística y Taller"
+    | "Finanzas, Contabilidad y Fiscal"
+    | "Equipo, Seguridad y Auditoría"
+    | "Pantallas, Impresión y Sistema";
   supportsEdit: boolean;
 }
 
 export const LOGIK_PERMISSION_MODULES: ModulePermissionMeta[] = [
-  { key: "dashboard", label: "Dashboard", group: "Operación Diaria", supportsEdit: false },
-  { key: "pos", label: "Punto de Venta (POS)", group: "Operación Diaria", supportsEdit: true },
-  { key: "caja", label: "Caja y Cierres", group: "Operación Diaria", supportsEdit: true },
-  { key: "clientes", label: "Clientes", group: "Operación Diaria", supportsEdit: true },
-  { key: "inventario", label: "Inventario Refurbished", group: "Inventario y Taller", supportsEdit: true },
-  { key: "cobertura", label: "Cobertura y Compras", group: "Inventario y Taller", supportsEdit: true },
-  { key: "repuestos", label: "Accesorios y Repuestos", group: "Inventario y Taller", supportsEdit: true },
-  { key: "taller", label: "Servicio Técnico", group: "Inventario y Taller", supportsEdit: true },
-  { key: "garantias", label: "Garantías", group: "Inventario y Taller", supportsEdit: true },
-  { key: "comisiones", label: "Asesores y Comisiones", group: "Gestión y Equipo", supportsEdit: true },
-  { key: "reportes", label: "Reportes y Auditoría", group: "Gestión y Equipo", supportsEdit: true },
-  { key: "tv_estadio", label: "TV Estadio Broadcast", group: "Pantallas e Impresión", supportsEdit: false },
-  { key: "print_center", label: "Centro de Impresión", group: "Pantallas e Impresión", supportsEdit: false },
-  { key: "configuracion", label: "Configuración y Permisos", group: "Pantallas e Impresión", supportsEdit: true },
+  { key: "dashboard", label: "Panel Ejecutivo", group: "Dirección y Operación", supportsEdit: false },
+  { key: "pos", label: "Punto de Venta (POS)", group: "Dirección y Operación", supportsEdit: true },
+  { key: "caja", label: "Caja y Arqueo", group: "Dirección y Operación", supportsEdit: true },
+  { key: "clientes", label: "Clientes", group: "Dirección y Operación", supportsEdit: true },
+  { key: "inventario", label: "Inventario Refurbished", group: "Inventario, Logística y Taller", supportsEdit: true },
+  { key: "cobertura", label: "Cobertura y Compras", group: "Inventario, Logística y Taller", supportsEdit: true },
+  { key: "logistica", label: "Logística y Carga Masiva", group: "Inventario, Logística y Taller", supportsEdit: true },
+  { key: "repuestos", label: "Accesorios y Repuestos", group: "Inventario, Logística y Taller", supportsEdit: true },
+  { key: "taller", label: "Servicio Técnico", group: "Inventario, Logística y Taller", supportsEdit: true },
+  { key: "garantias", label: "Garantías", group: "Inventario, Logística y Taller", supportsEdit: true },
+  { key: "contabilidad", label: "Contabilidad y Tesorería", group: "Finanzas, Contabilidad y Fiscal", supportsEdit: true },
+  { key: "conciliacion", label: "Conciliación Bancaria", group: "Finanzas, Contabilidad y Fiscal", supportsEdit: true },
+  { key: "fiscal", label: "Gestión Fiscal (Venezuela)", group: "Finanzas, Contabilidad y Fiscal", supportsEdit: true },
+  { key: "nomina", label: "Nómina", group: "Finanzas, Contabilidad y Fiscal", supportsEdit: true },
+  { key: "reportes", label: "Reportes y CxC / Cashea", group: "Finanzas, Contabilidad y Fiscal", supportsEdit: false },
+  { key: "equipo", label: "Personal y Accesos", group: "Equipo, Seguridad y Auditoría", supportsEdit: true },
+  { key: "comisiones", label: "Asesores y Comisiones", group: "Equipo, Seguridad y Auditoría", supportsEdit: true },
+  { key: "auditoria", label: "Motor de Auditoría", group: "Equipo, Seguridad y Auditoría", supportsEdit: false },
+  { key: "tv_estadio", label: "TV Estadio Broadcast", group: "Pantallas, Impresión y Sistema", supportsEdit: false },
+  { key: "print_center", label: "Centro de Impresión y Etiquetas", group: "Pantallas, Impresión y Sistema", supportsEdit: false },
+  { key: "configuracion", label: "Configuración", group: "Pantallas, Impresión y Sistema", supportsEdit: true },
 ];
 
 export interface LogikUserProfile {

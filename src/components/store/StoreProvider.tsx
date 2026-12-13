@@ -25,6 +25,14 @@ import { supabase } from "@/lib/supabase";
 const PRODUCTS_KEY = "logik_products_v1";
 const SALES_KEY = "logik_sales_v1";
 const CASH_KEY = "logik_cash_movements_v1";
+const BRANCH_KEY = "logik_active_branch_v1";
+
+export const LOGIK_BRANCHES = [
+  "Consolidada",
+  "Sede Principal",
+  "Sede Valencia",
+  "Depósito Taller Lab",
+] as const;
 
 const INITIAL_CASH_MOVEMENTS: CashMovement[] = [
   {
@@ -95,6 +103,8 @@ interface StoreContextValue {
   quotes: QuoteRecord[];
   cashMovements: CashMovement[];
   cashClosings: CashClosingRecord[];
+  activeBranch: string;
+  setActiveBranch: (branch: string) => void;
   exchangeRate: number;
   usdtRate: number;
   regularSurchargePct: number;
@@ -165,6 +175,26 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cashClosings, setCashClosings] = React.useState<CashClosingRecord[]>(
     []
   );
+  const [activeBranch, setActiveBranchState] =
+    React.useState<string>("Consolidada");
+
+  const setActiveBranch = React.useCallback((branch: string) => {
+    setActiveBranchState(branch);
+    try {
+      window.localStorage.setItem(BRANCH_KEY, branch);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  React.useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(BRANCH_KEY);
+      if (saved) setActiveBranchState(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
   const [exchangeRate, setExchangeRateState] = React.useState<number>(
     EXCHANGE_RATE_VES
   );
@@ -1006,6 +1036,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       quotes,
       cashMovements,
       cashClosings,
+      activeBranch,
+      setActiveBranch,
       exchangeRate,
       usdtRate,
       regularSurchargePct,
@@ -1037,6 +1069,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       quotes,
       cashMovements,
       cashClosings,
+      activeBranch,
+      setActiveBranch,
       exchangeRate,
       usdtRate,
       regularSurchargePct,

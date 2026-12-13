@@ -26,6 +26,15 @@ import {
   LogOut,
   Plus,
   BookOpen,
+  Building2,
+  Truck,
+  Landmark,
+  Scale,
+  Receipt,
+  BadgeDollarSign,
+  UserCheck,
+  Activity,
+  Tag,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
@@ -33,7 +42,11 @@ import { LogikLogo } from "@/components/brand/LogikLogo";
 import { NotificationBell } from "@/components/layout/NotificationBell";
 import { AuthProvider, useAuth } from "@/components/auth/AuthProvider";
 import { WorkshopProvider } from "@/components/taller/WorkshopProvider";
-import { StoreProvider, useStore } from "@/components/store/StoreProvider";
+import {
+  LOGIK_BRANCHES,
+  StoreProvider,
+  useStore,
+} from "@/components/store/StoreProvider";
 import {
   PermissionsProvider,
   usePermissions,
@@ -56,37 +69,50 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: "Operación Diaria",
+    title: "Dirección y Operación",
     items: [
-      { href: "/", label: "Dashboard", moduleKey: "dashboard", icon: LayoutDashboard },
+      { href: "/", label: "Panel Ejecutivo", moduleKey: "dashboard", icon: LayoutDashboard },
       { href: "/pos", label: "Punto de Venta (POS)", moduleKey: "pos", icon: ShoppingCart, badge: "POS" },
       { href: "/cotizaciones", label: "Cotizaciones", moduleKey: "pos", icon: FileText },
-      { href: "/ventas", label: "Caja y Cierres", moduleKey: "caja", icon: Wallet },
+      { href: "/ventas", label: "Caja y Arqueo", moduleKey: "caja", icon: Wallet },
       { href: "/clientes", label: "Clientes", moduleKey: "clientes", icon: Users },
     ],
   },
   {
-    title: "Inventario y Taller",
+    title: "Inventario, Logística y Taller",
     items: [
       { href: "/inventario", label: "Inventario Refurbished", moduleKey: "inventario", icon: Laptop },
       { href: "/inventario/cobertura", label: "Cobertura y Compras", moduleKey: "cobertura", icon: ShieldCheck, badge: "FISCAL" },
+      { href: "/logistica", label: "Logística y Carga Masiva", moduleKey: "logistica", icon: Truck },
       { href: "/repuestos", label: "Accesorios y Repuestos", moduleKey: "repuestos", icon: Cpu },
       { href: "/taller", label: "Servicio Técnico", moduleKey: "taller", icon: Wrench, badge: "LAB" },
       { href: "/garantias", label: "Garantías", moduleKey: "garantias", icon: ShieldCheck },
     ],
   },
   {
-    title: "Gestión y Equipo",
+    title: "Finanzas, Contabilidad y Fiscal",
     items: [
-      { href: "/comisiones", label: "Asesores y Comisiones", moduleKey: "comisiones", icon: Award },
-      { href: "/reportes", label: "Reportes", moduleKey: "reportes", icon: BarChart3 },
+      { href: "/finanzas/contabilidad", label: "Contabilidad y Tesorería", moduleKey: "contabilidad", icon: Landmark },
+      { href: "/finanzas/conciliacion", label: "Conciliación Bancaria", moduleKey: "conciliacion", icon: Scale },
+      { href: "/finanzas/fiscal", label: "Gestión Fiscal (VE)", moduleKey: "fiscal", icon: Receipt },
+      { href: "/finanzas/nomina", label: "Nómina", moduleKey: "nomina", icon: BadgeDollarSign },
+      { href: "/reportes", label: "Reportes y CxC / Cashea", moduleKey: "reportes", icon: BarChart3 },
     ],
   },
   {
-    title: "Pantallas e Impresión",
+    title: "Equipo, Seguridad y Auditoría",
+    items: [
+      { href: "/equipo", label: "Personal y Accesos", moduleKey: "equipo", icon: UserCheck },
+      { href: "/comisiones", label: "Asesores y Comisiones", moduleKey: "comisiones", icon: Award },
+      { href: "/auditoria", label: "Motor de Auditoría", moduleKey: "auditoria", icon: Activity },
+    ],
+  },
+  {
+    title: "Pantallas, Impresión y Sistema",
     items: [
       { href: "/tv-estadio", label: "TV Estadio Broadcast", moduleKey: "tv_estadio", icon: Tv, badge: "LIVE" },
       { href: "/print-center", label: "Centro de Impresión", moduleKey: "print_center", icon: Printer, badge: "PDF" },
+      { href: "/print-center/etiquetas", label: "Etiquetas SKU / S/N", moduleKey: "print_center", icon: Tag },
       { href: "/configuracion", label: "Configuración", moduleKey: "configuracion", icon: Settings },
     ],
   },
@@ -165,6 +191,8 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { user, loading: authLoading, signOut } = useAuth();
   const {
+    activeBranch,
+    setActiveBranch,
     exchangeRate,
     usdtRate,
     regularSurchargePct,
@@ -259,7 +287,26 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
         </button>
       </div>
 
-      {/* 4 Unified Navigation Groups filtered by Granular Permissions */}
+      {/* Selector compacto de Sede / Depósito */}
+      <div className="shrink-0 border-b border-[#1E293B] px-3.5 py-2.5">
+        <div className="flex items-center gap-2 rounded-xl border border-[#1E293B] bg-[#14161A] px-2.5 py-1.5">
+          <Building2 className="h-3.5 w-3.5 shrink-0 text-[#0052FF]" />
+          <select
+            value={activeBranch}
+            onChange={(e) => setActiveBranch(e.target.value)}
+            aria-label="Sede o Depósito activo"
+            className="w-full bg-transparent text-xs font-semibold text-white focus:outline-none"
+          >
+            {LOGIK_BRANCHES.map((branch) => (
+              <option key={branch} value={branch} className="bg-[#0A0A0A] text-white">
+                {branch === "Consolidada" ? "Todas las Sedes" : branch}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* 5 Unified Navigation Groups filtered by Granular Permissions */}
       <nav
         className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
         aria-label="Navegación principal LogiK"
@@ -278,7 +325,9 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
               {visibleItems.map((item) => {
                 const Icon = item.icon;
                 const isActive =
-                  item.href === "/" || item.href === "/inventario"
+                  item.href === "/" ||
+                  item.href === "/inventario" ||
+                  item.href === "/print-center"
                     ? pathname === item.href
                     : pathname.startsWith(item.href);
 

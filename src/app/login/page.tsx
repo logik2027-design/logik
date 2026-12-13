@@ -1,27 +1,37 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, Mail, User, ArrowRight, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, KeyRound, Mail, ShieldCheck, Sparkles } from "lucide-react";
 import { LogikLogo } from "@/components/brand/LogikLogo";
-import { Button, Card, Input } from "@/components/ui";
+import { Button, Input } from "@/components/ui";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { usePermissions } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
+type LoginMode = "passwordless" | "password" | "register";
+
 export default function LoginPage() {
   const router = useRouter();
-  const { user, signIn, signUp, signInDemo } = useAuth();
-  const { users, setCurrentUserId } = usePermissions();
+  const {
+    user,
+    sendMagicLink,
+    verifyOtpCode,
+    signIn,
+    signUp,
+    signInDemo,
+  } = useAuth();
+  const { setCurrentUserId } = usePermissions();
 
-  const [mode, setMode] = React.useState<"login" | "register">("login");
-  const [fullName, setFullName] = React.useState("");
+  const [mode, setMode] = React.useState<LoginMode>("passwordless");
   const [email, setEmail] = React.useState("");
+  const [otpSent, setOtpSent] = React.useState(false);
+  const [otpCode, setOtpCode] = React.useState("");
   const [password, setPassword] = React.useState("");
+  const [fullName, setFullName] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
-  const [info, setInfo] = React.useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (user) {
@@ -29,30 +39,30 @@ export default function LoginPage() {
     }
   }, [user, router]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handlePasswordlessSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
-    setInfo(null);
+    setErrorMsg(null);
+    setInfoMsg(null);
     setSubmitting(true);
 
     try {
-      if (mode === "login") {
-        const res = await signIn(email, password);
+      if (!otpSent) {
+        const res = await sendMagicLink(email);
         if (!res.ok) {
-          setError(res.error ?? "Credenciales inválidas.");
+          setErrorMsg(res.error ?? "No se pudo enviar el enlace de acceso.");
         } else {
-          const matched = users.find(
-            (u) => u.email?.toLowerCase() === email.trim().toLowerCase()
+          setOtpSent(true);
+          setInfoMsg(
+            res.message ??
+              "Revisa tu correo: haz clic en el enlace mágico o ingresa el código de 6 dígitos."
           );
-          if (matched) setCurrentUserId(matched.id);
-          router.replace("/");
         }
       } else {
-        const res = await signUp(email, password, fullName);
+        const res = await verifyOtpCode(email, otpCode);
         if (!res.ok) {
-          setError(res.error ?? "No se pudo registrar la cuenta.");
+          setErrorMsg(res.error ?? "Código inválido o expirado.");
         } else {
-          setInfo(res.message ?? "Cuenta creada.");
+          router.replace("/");
         }
       }
     } finally {
@@ -60,205 +70,259 @@ export default function LoginPage() {
     }
   };
 
-  const handleQuickRoleAccess = (profileId: string) => {
-    const profile = users.find((u) => u.id === profileId) ?? users[0];
-    if (!profile) return;
-    setCurrentUserId(profile.id);
-    signInDemo(profile.email ?? `${profile.id}@logik.tech`, profile.name);
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+    setInfoMsg(null);
+    setSubmitting(true);
+    try {
+      if (mode === "password") {
+        const res = await signIn(email, password);
+        if (!res.ok) setErrorMsg(res.error ?? "Credenciales inválidas.");
+        else router.replace("/");
+      } else {
+        const res = await signUp(email, password, fullName);
+        if (!res.ok) setErrorMsg(res.error ?? "No se pudo crear la cuenta.");
+        else setInfoMsg(res.message ?? "Cuenta registrada correctamente.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleQuickDemo = (
+    userId: string,
+    demoEmail: string,
+    demoName: string
+  ) => {
+    setCurrentUserId(userId);
+    signInDemo(demoEmail, demoName);
     router.replace("/");
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F6F8FB]">
-      {/* Left Brand Panel (#0A0A0A Industrial Suizo) */}
-      <div className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#0A0A0A] text-white p-10 xl:p-14 border-r border-[#1E293B]">
-        <div className="space-y-8">
-          <LogikLogo theme="dark" size="lg" showAccentRule />
-          <div className="space-y-3 max-w-sm">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#0052FF] font-semibold">
-              Tecnología con criterio
-            </p>
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-white leading-tight">
-              Plataforma operativa unificada de LogiK.
-            </h1>
-            <p className="text-sm leading-relaxed text-slate-400">
-              Punto de venta multi-moneda, inventario refurbished por serial
-              S/N, laboratorio de servicio técnico, garantías y TV Estadio en
-              tiempo real.
+    <div className="min-h-screen bg-[#F6F8FB] flex flex-col items-center justify-center px-4 py-10">
+      <div className="w-full max-w-md space-y-6">
+        {/* Tarjeta principal centrada Minimalismo Industrial Suizo */}
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-7 sm:p-8 shadow-[0_4px_24px_rgba(10,10,10,0.04)] space-y-6">
+          {/* Logo + subtítulo */}
+          <div className="flex flex-col items-center text-center space-y-2">
+            <LogikLogo theme="light" size="lg" showAccentRule />
+            <p className="text-xs font-medium text-[#475569]">
+              Tecnología con criterio · Plataforma ERP Unificada
             </p>
           </div>
-        </div>
 
-        <div className="space-y-3 border-t border-[#1E293B] pt-6 text-xs text-slate-400">
-          <div className="flex items-center gap-2 text-white font-semibold">
-            <ShieldCheck className="h-4 w-4 text-[#0052FF]" />
-            Autenticación respaldada por Supabase Auth + Permisos JSONB
+          {/* Selector de método de acceso */}
+          <div className="grid grid-cols-3 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1 text-[11px] font-semibold">
+            <button
+              type="button"
+              onClick={() => {
+                setMode("passwordless");
+                setErrorMsg(null);
+                setInfoMsg(null);
+              }}
+              className={cn(
+                "inline-flex items-center justify-center gap-1 rounded-lg py-1.5 transition-all",
+                mode === "passwordless"
+                  ? "bg-[#0052FF] text-white"
+                  : "text-[#475569] hover:text-[#0A0A0A]"
+              )}
+            >
+              <Sparkles className="h-3 w-3" />
+              Sin Clave
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("password");
+                setErrorMsg(null);
+                setInfoMsg(null);
+              }}
+              className={cn(
+                "inline-flex items-center justify-center gap-1 rounded-lg py-1.5 transition-all",
+                mode === "password"
+                  ? "bg-[#0A0A0A] text-white"
+                  : "text-[#475569] hover:text-[#0A0A0A]"
+              )}
+            >
+              <KeyRound className="h-3 w-3" />
+              Contraseña
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("register");
+                setErrorMsg(null);
+                setInfoMsg(null);
+              }}
+              className={cn(
+                "rounded-lg py-1.5 transition-all",
+                mode === "register"
+                  ? "bg-[#0A0A0A] text-white"
+                  : "text-[#475569] hover:text-[#0A0A0A]"
+              )}
+            >
+              Crear Cuenta
+            </button>
           </div>
-          <div className="flex items-center gap-4 pt-1">
-            <Link
-              href="/catalogo"
-              className="text-slate-300 hover:text-white underline underline-offset-4"
-            >
-              Catálogo Público
-            </Link>
-            <Link
-              href="/seguimiento/LGK-ST-0148"
-              className="text-slate-300 hover:text-white underline underline-offset-4"
-            >
-              Seguimiento Cliente
-            </Link>
-            <Link
-              href="/tv-estadio"
-              className="text-slate-300 hover:text-white underline underline-offset-4"
-            >
-              TV Estadio
-            </Link>
-          </div>
-        </div>
-      </div>
 
-      {/* Right Auth Form */}
-      <div className="lg:col-span-7 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md space-y-6">
-          <div className="lg:hidden flex justify-center">
-            <LogikLogo theme="light" size="md" showAccentRule />
-          </div>
-
-          <Card padding="lg" className="space-y-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-xl font-bold text-[#0A0A0A]">
-                  {mode === "login" ? "Acceso al Panel" : "Crear Cuenta"}
-                </h2>
-                <p className="text-xs text-[#475569] mt-0.5">
-                  Ingresa con tus credenciales de equipo LogiK.
-                </p>
-              </div>
-              <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F6F8FB] p-0.5 text-xs font-semibold">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("login");
-                    setError(null);
-                    setInfo(null);
-                  }}
-                  className={cn(
-                    "rounded-md px-2.5 py-1",
-                    mode === "login"
-                      ? "bg-[#0A0A0A] text-white"
-                      : "text-[#475569]"
-                  )}
-                >
-                  Entrar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("register");
-                    setError(null);
-                    setInfo(null);
-                  }}
-                  className={cn(
-                    "rounded-md px-2.5 py-1",
-                    mode === "register"
-                      ? "bg-[#0A0A0A] text-white"
-                      : "text-[#475569]"
-                  )}
-                >
-                  Registro
-                </button>
-              </div>
+          {errorMsg && (
+            <div className="rounded-xl border border-[#FCA5A5] bg-[#FFF1F2] px-3.5 py-2.5 text-xs font-medium text-[#BE123C]">
+              {errorMsg}
             </div>
+          )}
 
-            {error && (
-              <div className="rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-3.5 py-2.5 text-xs font-semibold text-[#BE123C]">
-                {error}
+          {infoMsg && (
+            <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-2.5 text-xs font-medium text-[#047857]">
+              {infoMsg}
+            </div>
+          )}
+
+          {/* MODO 1: PASSWORDLESS (MAGIC LINK + OTP 6 DÍGITOS) */}
+          {mode === "passwordless" ? (
+            <form onSubmit={handlePasswordlessSubmit} className="space-y-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3.5 py-2.5 text-xs text-[#475569]">
+                <span className="font-semibold text-[#0A0A0A]">
+                  Acceso Passwordless:
+                </span>{" "}
+                ingresa tu correo corporativo y recibe un enlace directo o
+                código de 6 dígitos sin recordar contraseñas.
               </div>
-            )}
 
-            {info && (
-              <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-2.5 text-xs font-semibold text-[#047857]">
-                {info}
-              </div>
-            )}
+              <Input
+                label="Correo Corporativo"
+                type="email"
+                placeholder="admin@logik.tech"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={otpSent}
+              />
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+              {otpSent && (
+                <div className="space-y-1.5">
+                  <Input
+                    label="Código OTP (6 dígitos)"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    placeholder="000000"
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value)}
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOtpSent(false);
+                      setOtpCode("");
+                      setInfoMsg(null);
+                    }}
+                    className="text-[11px] font-semibold text-[#0052FF] hover:underline"
+                  >
+                    Cambiar correo o reenviar código
+                  </button>
+                </div>
+              )}
+
+              <Button
+                type="submit"
+                variant="primary"
+                shape="pill"
+                className="w-full bg-[#0052FF] hover:bg-[#003ECC]"
+                disabled={submitting}
+              >
+                <Mail className="h-4 w-4" />
+                {submitting
+                  ? "Procesando..."
+                  : otpSent
+                    ? "Verificar Código e Ingresar"
+                    : "Enviar Enlace / Código de Acceso"}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </form>
+          ) : (
+            /* MODO 2 y 3: CONTRASEÑA / REGISTRO */
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
               {mode === "register" && (
                 <Input
                   label="Nombre Completo"
-                  placeholder="Ej. Rubén B."
+                  placeholder="Rubén Bonilla"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  leftIcon={<User className="h-4 w-4" />}
                   required
                 />
               )}
-
               <Input
                 label="Correo Electrónico"
                 type="email"
-                placeholder="usuario@logik.tech"
+                placeholder="admin@logik.tech"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                leftIcon={<Mail className="h-4 w-4" />}
                 required
               />
-
               <Input
                 label="Contraseña"
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                leftIcon={<Lock className="h-4 w-4" />}
                 required
               />
-
               <Button
                 type="submit"
                 variant="primary"
-                size="lg"
                 shape="pill"
-                fullWidth
+                className="w-full bg-[#0052FF] hover:bg-[#003ECC]"
                 disabled={submitting}
               >
                 {submitting
                   ? "Verificando..."
-                  : mode === "login"
-                  ? "Iniciar Sesión"
-                  : "Crear Cuenta en Supabase"}
+                  : mode === "password"
+                    ? "Iniciar Sesión"
+                    : "Registrar Cuenta"}
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </form>
+          )}
 
-            {/* Acceso Rápido por Rol para pruebas inmediatas */}
-            <div className="border-t border-[#F1F5F9] pt-5 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="field-label inline-flex items-center gap-1.5">
-                  <Zap className="h-3.5 w-3.5 text-[#0052FF]" />
-                  Acceso Rápido por Rol (Demo)
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {users.map((profile) => (
-                  <button
-                    key={profile.id}
-                    type="button"
-                    onClick={() => handleQuickRoleAccess(profile.id)}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-left transition-colors hover:border-[#0052FF]/50 hover:bg-white"
-                  >
-                    <p className="text-xs font-bold text-[#0A0A0A]">
-                      {profile.role}
-                    </p>
-                    <p className="text-[11px] text-[#475569] truncate">
-                      {profile.name}
-                    </p>
-                  </button>
-                ))}
-              </div>
+          {/* Accesos rápidos de demostración (solo lectura local si RLS exige sesión) */}
+          <div className="border-t border-[#F1F5F9] pt-4 space-y-2.5">
+            <p className="text-center font-mono text-[10px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+              Vista Rápida por Perfil (Demo Local)
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              {(
+                [
+                  ["usr-admin", "admin@logik.tech", "Rubén B.", "Admin"],
+                  ["usr-tech", "marco@logik.tech", "Marco Rojas", "Técnico"],
+                  ["usr-sales", "camila@logik.tech", "Camila Rojas", "Asesor"],
+                  ["usr-cashier", "valeria@logik.tech", "Valeria Díaz", "Cajero"],
+                ] as const
+              ).map(([uid, mail, name, role]) => (
+                <button
+                  key={uid}
+                  type="button"
+                  onClick={() => handleQuickDemo(uid, mail, name)}
+                  className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-left text-xs hover:border-[#0052FF] hover:bg-white transition-colors"
+                >
+                  <span className="font-semibold text-[#0A0A0A] truncate">
+                    {name}
+                  </span>
+                  <span className="font-mono text-[10px] font-semibold text-[#0052FF]">
+                    {role}
+                  </span>
+                </button>
+              ))}
             </div>
-          </Card>
+          </div>
         </div>
+
+        <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#64748B]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#0052FF]" />
+          Autenticación segura Supabase Auth · PWA Instalable LogiK
+        </p>
       </div>
     </div>
   );

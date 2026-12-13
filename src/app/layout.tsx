@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
@@ -23,10 +23,26 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0A0A0A",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: "LogiK — Tecnología con Criterio",
   description:
-    "Sistema de Diseño oficial LogiK: laptops empresariales refurbished certificadas y servicio técnico transparente.",
+    "Plataforma ERP unificada de LogiK: laptops empresariales refurbished certificadas, POS multi-moneda, servicio técnico y finanzas.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "LogiK",
+  },
+  icons: {
+    icon: "/icons/logik-icon-192.svg",
+    apple: "/icons/logik-icon-192.svg",
+  },
 };
 
 export default function RootLayout({

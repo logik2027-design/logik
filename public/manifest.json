@@ -1,0 +1,43 @@
+{
+  "name": "LogiK — Tecnología con Criterio",
+  "short_name": "LogiK",
+  "description": "Plataforma ERP, POS, Servicio Técnico y Finanzas de LogiK.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F8FB",
+  "theme_color": "#0A0A0A",
+  "lang": "es-VE",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/logik-icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/logik-icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Punto de Venta (POS)",
+      "short_name": "POS",
+      "url": "/pos"
+    },
+    {
+      "name": "Servicio Técnico",
+      "short_name": "Taller",
+      "url": "/taller"
+    },
+    {
+      "name": "TV Estadio Broadcast",
+      "short_name": "TV Estadio",
+      "url": "/tv-estadio"
+    }
+  ]
+}

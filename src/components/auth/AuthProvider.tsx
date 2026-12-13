@@ -15,6 +15,13 @@ export interface AuthUser {
 interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
+  sendMagicLink: (
+    email: string
+  ) => Promise<{ ok: boolean; message?: string; error?: string }>;
+  verifyOtpCode: (
+    email: string,
+    token: string
+  ) => Promise<{ ok: boolean; error?: string }>;
   signIn: (
     email: string,
     password: string
@@ -98,6 +105,56 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       sub?.data.subscription.unsubscribe();
     };
   }, []);
+
+  const sendMagicLink = React.useCallback(async (email: string) => {
+    if (!supabase) {
+      return { ok: false, error: "Supabase no está configurado." };
+    }
+    const redirectTo =
+      typeof window !== "undefined" ? `${window.location.origin}/` : undefined;
+    const { error } = await supabase.auth.signInWithOtp({
+      email: email.trim(),
+      options: {
+        emailRedirectTo: redirectTo,
+        shouldCreateUser: true,
+      },
+    });
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+    return {
+      ok: true,
+      message:
+        "Te enviamos un enlace mágico y un código de 6 dígitos a tu correo.",
+    };
+  }, []);
+
+  const verifyOtpCode = React.useCallback(
+    async (email: string, token: string) => {
+      if (!supabase) {
+        return { ok: false, error: "Supabase no está configurado." };
+      }
+      const { data, error } = await supabase.auth.verifyOtp({
+        email: email.trim(),
+        token: token.trim(),
+        type: "email",
+      });
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+      if (data.user) {
+        setUser({
+          id: data.user.id,
+          email: data.user.email ?? email.trim(),
+          name:
+            (data.user.user_metadata?.full_name as string) ||
+            email.split("@")[0],
+        });
+      }
+      return { ok: true };
+    },
+    []
+  );
 
   const signIn = React.useCallback(async (email: string, password: string) => {
     if (!supabase) {
@@ -188,12 +245,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => ({
       user,
       loading,
+      sendMagicLink,
+      verifyOtpCode,
       signIn,
       signUp,
       signInDemo,
       signOut,
     }),
-    [user, loading, signIn, signUp, signInDemo, signOut]
+    [
+      user,
+      loading,
+      sendMagicLink,
+      verifyOtpCode,
+      signIn,
+      signUp,
+      signInDemo,
+      signOut,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
