@@ -263,6 +263,7 @@ export default function DashboardPage() {
   const {
     products,
     sales,
+    activeBranch,
     exchangeRate,
     setExchangeRate,
     refreshRates,
@@ -464,8 +465,12 @@ export default function DashboardPage() {
             <h1 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A]">
               Resumen Operativo
             </h1>
-            <p className="text-xs capitalize text-[#475569] mt-0.5">
-              {todayFormatted}
+            <p className="text-xs capitalize text-[#475569] mt-0.5 flex flex-wrap items-center gap-2">
+              <span>{todayFormatted}</span>
+              <span className="text-[#CBD5E1]">·</span>
+              <span className="font-mono text-[11px] font-semibold normal-case text-[#0052FF]">
+                {activeBranch === "Consolidada" ? "Todas las Sedes" : activeBranch}
+              </span>
             </p>
           </div>
 

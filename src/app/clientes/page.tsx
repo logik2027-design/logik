@@ -25,6 +25,13 @@ interface UnifiedCustomer {
   email: string;
   totalSpentUsd: number;
   purchases: { invoice: string; date: string; totalUsd: number; method: string }[];
+  tradeIns: {
+    invoice: string;
+    date: string;
+    model: string;
+    serial: string;
+    amountUsd: number;
+  }[];
   devices: { model: string; serial: string; orderId: string }[];
   workshopOrders: {
     id: string;
@@ -55,6 +62,7 @@ export default function ClientesPage() {
           email: "cliente@logik.tech",
           totalSpentUsd: 0,
           purchases: [],
+          tradeIns: [],
           devices: [],
           workshopOrders: [],
         };
@@ -92,6 +100,19 @@ export default function ClientesPage() {
         totalUsd: sale.totalUsd,
         method: sale.paymentMethod,
       });
+      if (sale.paymentSplits) {
+        sale.paymentSplits
+          .filter((sp) => sp.method === "Parte de Pago")
+          .forEach((sp) => {
+            c.tradeIns.push({
+              invoice: sale.invoice,
+              date: sale.date,
+              model: sp.tradeInModel || "Equipo recibido en parte de pago",
+              serial: sp.tradeInSerial || "S/N por verificar",
+              amountUsd: sp.amountUsd,
+            });
+          });
+      }
     });
 
     return Array.from(map.values()).sort(
@@ -313,6 +334,40 @@ export default function ClientesPage() {
                   </div>
                 )}
               </div>
+
+              {/* Equipos entregados como Parte de Pago (Trade-in) */}
+              {activeCustomer.tradeIns.length > 0 && (
+                <div className="space-y-2.5 border-t border-[#F1F5F9] pt-4">
+                  <div className="flex items-center justify-between">
+                    <span className="field-label">
+                      Equipos Recibidos en Parte de Pago (Trade-in)
+                    </span>
+                    <Badge variant="brand" dot={false}>
+                      {activeCustomer.tradeIns.length} equipo(s)
+                    </Badge>
+                  </div>
+                  <div className="space-y-2">
+                    {activeCustomer.tradeIns.map((ti, idx) => (
+                      <div
+                        key={`${ti.invoice}-${idx}`}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#0052FF]/20 bg-[#EBF2FF]/40 px-3.5 py-2.5 text-xs"
+                      >
+                        <div>
+                          <p className="font-semibold text-[#0A0A0A]">
+                            {ti.model}
+                          </p>
+                          <p className="font-mono text-[10.5px] text-[#475569]">
+                            S/N {ti.serial} · Aplicado en {ti.invoice} ({ti.date})
+                          </p>
+                        </div>
+                        <span className="font-mono font-bold tabular-nums text-[#0052FF]">
+                          -{formatCurrency(ti.amountUsd)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Compras */}
               <div className="space-y-2.5 border-t border-[#F1F5F9] pt-4">

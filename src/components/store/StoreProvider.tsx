@@ -131,6 +131,7 @@ interface StoreContextValue {
   refreshRates: () => Promise<void>;
   isRemoteConnected: boolean;
   recordSale: (input: RecordSaleInput) => SaleRecord;
+  voidSale: (saleId: string, reason: string) => void;
   createQuote: (input: CreateQuoteInput) => QuoteRecord;
   updateQuoteStatus: (quoteId: string, status: QuoteStatus) => void;
   addProduct: (input: AddProductInput) => Product;
@@ -823,6 +824,60 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [sales.length]
   );
 
+  const voidSale = React.useCallback((saleId: string, reason: string) => {
+    const cleanReason = reason.trim() || "Devolución / Anulación en Caja";
+    let targetSale: SaleRecord | undefined;
+
+    setSales((prev) =>
+      prev.map((s) => {
+        if (s.id !== saleId) return s;
+        targetSale = s;
+        return {
+          ...s,
+          status: "Anulado",
+          note: s.note ? `${s.note} | ANULADA: ${cleanReason}` : `ANULADA: ${cleanReason}`,
+        };
+      })
+    );
+
+    if (supabase) {
+      void supabase
+        .from("sales")
+        .update({
+          status: "Anulado",
+          note: `ANULADA: ${cleanReason}`,
+        })
+        .eq("id", saleId);
+    }
+
+    if (targetSale && targetSale.totalUsd > 0) {
+      const reversal: CashMovement = {
+        id: `cm-rev-${Date.now()}`,
+        time: formatHHMM(),
+        type: "Egreso",
+        concept: `Devolución / Anulación ${targetSale.invoice}: ${cleanReason}`,
+        method:
+          targetSale.paymentMethod === "Pago Mixto"
+            ? "Efectivo USD"
+            : targetSale.paymentMethod,
+        amountUsd: targetSale.totalUsd,
+        author: "Caja LogiK",
+      };
+      setCashMovements((prev) => [reversal, ...prev]);
+      if (supabase) {
+        void supabase.from("cash_movements").insert({
+          id: reversal.id,
+          time: reversal.time,
+          type: reversal.type,
+          concept: reversal.concept,
+          method: reversal.method,
+          amount_usd: reversal.amountUsd,
+          author: reversal.author,
+        });
+      }
+    }
+  }, []);
+
   const addProduct = React.useCallback((input: AddProductInput): Product => {
     const created: Product = {
       id: `p-${Date.now()}`,
@@ -1056,6 +1111,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       refreshRates,
       isRemoteConnected: Boolean(supabase),
       recordSale,
+      voidSale,
       createQuote,
       updateQuoteStatus,
       addProduct,
@@ -1088,6 +1144,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateRateSettings,
       refreshRates,
       recordSale,
+      voidSale,
       createQuote,
       updateQuoteStatus,
       addProduct,

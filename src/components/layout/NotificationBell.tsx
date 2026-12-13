@@ -16,7 +16,7 @@ interface AlertItem {
 }
 
 export function NotificationBell() {
-  const { products } = useStore();
+  const { products, sales, activeBranch } = useStore();
   const { orders } = useWorkshop();
   const [open, setOpen] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement | null>(null);
@@ -37,13 +37,15 @@ export function NotificationBell() {
   const alerts = React.useMemo<AlertItem[]>(() => {
     const list: AlertItem[] = [];
 
-    const outOfStock = products.filter((p) => p.stock === 0);
+    const outOfStock = products.filter(
+      (p) => p.stock === 0 && p.category !== "Servicios"
+    );
     if (outOfStock.length > 0) {
       list.push({
         id: "stock-out",
-        title: `${outOfStock.length} SKU sin stock`,
+        title: `${outOfStock.length} SKU sin stock (Reposición urgente)`,
         detail: outOfStock.map((p) => p.name).slice(0, 2).join(", "),
-        href: "/repuestos",
+        href: "/inventario/cobertura",
         tone: "danger",
       });
     }
@@ -55,9 +57,41 @@ export function NotificationBell() {
       list.push({
         id: "stock-low",
         title: `${lowStock.length} productos en stock bajo`,
-        detail: "Requieren reposición prioritaria en almacén.",
-        href: "/inventario",
+        detail: `Revisar cobertura fiscal y reorden Miami (${activeBranch === "Consolidada" ? "Todas las Sedes" : activeBranch}).`,
+        href: "/inventario/cobertura",
         tone: "warning",
+      });
+    }
+
+    const cxcSales = sales.filter(
+      (s) => s.status !== "Anulado" && (s.pendingBalanceUsd ?? 0) > 0.01
+    );
+    if (cxcSales.length > 0) {
+      const totalCxc = cxcSales.reduce(
+        (sum, s) => sum + (s.pendingBalanceUsd ?? 0),
+        0
+      );
+      list.push({
+        id: "cxc-pending",
+        title: `${cxcSales.length} Cuenta(s) por Cobrar (CxC) activas`,
+        detail: `Saldo pendiente total: $${totalCxc.toFixed(2)} USD.`,
+        href: "/reportes",
+        tone: "warning",
+      });
+    }
+
+    const casheaPending = sales.filter(
+      (s) =>
+        s.status !== "Anulado" &&
+        (s.status === "Cashea" || (s.casheaFinancedUsd ?? 0) > 0)
+    );
+    if (casheaPending.length > 0) {
+      list.push({
+        id: "cashea-pending",
+        title: `${casheaPending.length} liquidación(es) Cashea en seguimiento`,
+        detail: "Verificar deducibles y neto por liquidar en CxC & Cashea.",
+        href: "/reportes",
+        tone: "info",
       });
     }
 
@@ -86,7 +120,7 @@ export function NotificationBell() {
     }
 
     return list;
-  }, [products, orders]);
+  }, [products, sales, orders, activeBranch]);
 
   return (
     <div ref={containerRef} className="relative">

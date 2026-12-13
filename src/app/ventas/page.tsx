@@ -51,15 +51,19 @@ export default function VentasPage() {
     sales,
     cashMovements,
     cashClosings,
+    activeBranch,
     exchangeRate,
     setExchangeRate,
     addCashMovement,
     registerDailyClosing,
+    voidSale,
   } = useStore();
   const [tab, setTab] = React.useState<CashTab>("facturas");
   const [printingSale, setPrintingSale] = React.useState<SaleRecord | null>(
     null
   );
+  const [voidingSale, setVoidingSale] = React.useState<SaleRecord | null>(null);
+  const [voidReason, setVoidReason] = React.useState("");
   const [paperSize, setPaperSize] = React.useState<PaperSize>("A4");
   const [rateDraft, setRateDraft] = React.useState(String(exchangeRate));
   const [closingFeedback, setClosingFeedback] = React.useState<{
@@ -283,10 +287,13 @@ export default function VentasPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1>Caja y Cierres · LogiK</h1>
+          <h1>Caja y Arqueo · LogiK</h1>
           <p className="mt-1 text-sm text-[#475569]">
-            Flujo por método de pago, tasa BCV, ingresos/egresos y arqueo de
-            cierre diario.
+            Flujo por método de pago, tasa BCV, devoluciones y arqueo de cierre
+            diario ·{" "}
+            <strong className="font-mono text-xs text-[#0052FF]">
+              {activeBranch === "Consolidada" ? "Todas las Sedes" : activeBranch}
+            </strong>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 print:hidden">
@@ -457,14 +464,29 @@ export default function VentasPage() {
                     {formatCurrency(sale.totalUsd * exchangeRate, "VES")}
                   </TableCell>
                   <TableCell align="right">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => setPrintingSale(sale)}
-                    >
-                      <Printer className="h-3.5 w-3.5" />
-                      Nota
-                    </Button>
+                    <div className="inline-flex items-center gap-1.5">
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => setPrintingSale(sale)}
+                      >
+                        <Printer className="h-3.5 w-3.5" />
+                        Nota
+                      </Button>
+                      {sale.status !== "Anulado" && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setVoidingSale(sale);
+                            setVoidReason("");
+                          }}
+                          className="text-[#BE123C] hover:bg-[#FFF1F2]"
+                        >
+                          Anular
+                        </Button>
+                      )}
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
@@ -709,6 +731,66 @@ export default function VentasPage() {
                 </TableBody>
               </Table>
             </TableContainer>
+          </div>
+        </div>
+      )}
+      {/* Modal de Devolución / Anulación controlada */}
+      {voidingSale && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
+          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-[#0A0A0A]">
+                Anular / Devolver {voidingSale.invoice}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setVoidingSale(null)}
+                className="text-[#94A3B8] hover:text-[#0A0A0A]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="text-xs text-[#475569]">
+              Cliente: <strong>{voidingSale.customer}</strong> · Monto:{" "}
+              <span className="font-mono font-bold text-[#0A0A0A]">
+                {formatCurrency(voidingSale.totalUsd)}
+              </span>
+              . Se registrará el reverso automático en los movimientos de caja.
+            </p>
+            <div className="space-y-1.5">
+              <label className="field-label block">
+                Motivo de Devolución / Anulación *
+              </label>
+              <input
+                value={voidReason}
+                onChange={(e) => setVoidReason(e.target.value)}
+                placeholder="Ej. Cambio de equipo, error de cobro, devolución..."
+                className="h-10 w-full rounded-xl border border-[#CBD5E1] px-3 text-xs text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                autoFocus
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                shape="pill"
+                onClick={() => setVoidingSale(null)}
+              >
+                Cancelar
+              </Button>
+              <Button
+                variant="danger"
+                size="sm"
+                shape="pill"
+                disabled={!voidReason.trim()}
+                onClick={() => {
+                  voidSale(voidingSale.id, voidReason);
+                  setVoidingSale(null);
+                }}
+              >
+                Confirmar Anulación
+              </Button>
+            </div>
           </div>
         </div>
       )}
