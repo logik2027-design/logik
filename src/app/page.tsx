@@ -1,24 +1,26 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import {
-  ShoppingCart,
-  Wrench,
-  Printer,
-  Wallet,
-  Clock,
-  CheckCircle2,
   AlertTriangle,
+  ArrowRight,
   ArrowUpRight,
+  Check,
+  ExternalLink,
+  MessageCircle,
+  Pencil,
+  Plus,
+  Printer,
+  RefreshCw,
+  Tv,
+  Wrench,
+  X,
 } from "lucide-react";
 import {
   Badge,
   Button,
   Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
   Table,
   TableBody,
   TableCell,
@@ -30,253 +32,1198 @@ import {
 import { ServiceOrderStatusBadge } from "@/components/logik";
 import { useWorkshop } from "@/components/taller/WorkshopProvider";
 import { useStore } from "@/components/store/StoreProvider";
-import {
-  EXCHANGE_RATE_VES,
-  getSaleStatusVariant,
-} from "@/lib/mock-data";
-import { formatCurrency } from "@/lib/utils";
+import { getOrderQuoteTotal } from "@/lib/workshop-data";
+import { cn, formatCurrency } from "@/lib/utils";
+
+type PeriodKey = "hoy" | "7d" | "mes";
+type ActivityTab = "todas" | "ventas" | "taller";
+
+interface PaymentChannelRow {
+  key: "efectivo" | "zelle" | "pago_movil" | "pos" | "cashea";
+  label: string;
+  color: string;
+  txCount: number;
+  amountUsd: number;
+  showVes?: boolean;
+  casheaDownRatio?: number;
+}
+
+interface TrendPoint {
+  label: string;
+  refurbishedUsd: number;
+  workshopUsd: number;
+}
+
+interface PeriodDataset {
+  label: string;
+  goalLabel: string;
+  salesUsd: number;
+  salesCount: number;
+  deltaPct: string;
+  goalUsd: number;
+  channels: PaymentChannelRow[];
+  trend: TrendPoint[];
+}
+
+const PERIOD_DATASETS: Record<PeriodKey, PeriodDataset> = {
+  hoy: {
+    label: "Hoy",
+    goalLabel: "Meta Diaria",
+    salesUsd: 4280.0,
+    salesCount: 11,
+    deltaPct: "+14.2%",
+    goalUsd: 5760.0,
+    channels: [
+      {
+        key: "efectivo",
+        label: "Efectivo $",
+        color: "#10B981",
+        txCount: 3,
+        amountUsd: 1320.0,
+      },
+      {
+        key: "zelle",
+        label: "Zelle",
+        color: "#8B5CF6",
+        txCount: 2,
+        amountUsd: 980.0,
+      },
+      {
+        key: "pago_movil",
+        label: "Pago Móvil",
+        color: "#06B6D4",
+        txCount: 3,
+        amountUsd: 740.0,
+        showVes: true,
+      },
+      {
+        key: "pos",
+        label: "Punto de Venta",
+        color: "#0052FF",
+        txCount: 2,
+        amountUsd: 620.0,
+        showVes: true,
+      },
+      {
+        key: "cashea",
+        label: "Cashea",
+        color: "#F59E0B",
+        txCount: 1,
+        amountUsd: 620.0,
+        casheaDownRatio: 0.4,
+      },
+    ],
+    trend: [
+      { label: "09h", refurbishedUsd: 395, workshopUsd: 65 },
+      { label: "10h", refurbishedUsd: 465, workshopUsd: 120 },
+      { label: "11h", refurbishedUsd: 690, workshopUsd: 95 },
+      { label: "12h", refurbishedUsd: 380, workshopUsd: 45 },
+      { label: "13h", refurbishedUsd: 180, workshopUsd: 70 },
+      { label: "14h", refurbishedUsd: 540, workshopUsd: 135 },
+      { label: "15h", refurbishedUsd: 495, workshopUsd: 110 },
+      { label: "16h", refurbishedUsd: 340, workshopUsd: 80 },
+      { label: "17h", refurbishedUsd: 75, workshopUsd: 0 },
+    ],
+  },
+  "7d": {
+    label: "7 Días",
+    goalLabel: "Meta Semanal",
+    salesUsd: 26840.0,
+    salesCount: 68,
+    deltaPct: "+11.8%",
+    goalUsd: 32000.0,
+    channels: [
+      {
+        key: "efectivo",
+        label: "Efectivo $",
+        color: "#10B981",
+        txCount: 19,
+        amountUsd: 7850.0,
+      },
+      {
+        key: "zelle",
+        label: "Zelle",
+        color: "#8B5CF6",
+        txCount: 14,
+        amountUsd: 6120.0,
+      },
+      {
+        key: "pago_movil",
+        label: "Pago Móvil",
+        color: "#06B6D4",
+        txCount: 15,
+        amountUsd: 4890.0,
+        showVes: true,
+      },
+      {
+        key: "pos",
+        label: "Punto de Venta",
+        color: "#0052FF",
+        txCount: 11,
+        amountUsd: 3940.0,
+        showVes: true,
+      },
+      {
+        key: "cashea",
+        label: "Cashea",
+        color: "#F59E0B",
+        txCount: 9,
+        amountUsd: 4040.0,
+        casheaDownRatio: 0.4,
+      },
+    ],
+    trend: [
+      { label: "Lun", refurbishedUsd: 3120, workshopUsd: 480 },
+      { label: "Mar", refurbishedUsd: 2890, workshopUsd: 520 },
+      { label: "Mié", refurbishedUsd: 3640, workshopUsd: 610 },
+      { label: "Jue", refurbishedUsd: 3250, workshopUsd: 440 },
+      { label: "Vie", refurbishedUsd: 4480, workshopUsd: 690 },
+      { label: "Sáb", refurbishedUsd: 3920, workshopUsd: 580 },
+      { label: "Dom", refurbishedUsd: 1950, workshopUsd: 270 },
+    ],
+  },
+  mes: {
+    label: "Este Mes",
+    goalLabel: "Meta Mensual",
+    salesUsd: 98420.0,
+    salesCount: 249,
+    deltaPct: "+18.6%",
+    goalUsd: 120000.0,
+    channels: [
+      {
+        key: "efectivo",
+        label: "Efectivo $",
+        color: "#10B981",
+        txCount: 72,
+        amountUsd: 29400.0,
+      },
+      {
+        key: "zelle",
+        label: "Zelle",
+        color: "#8B5CF6",
+        txCount: 54,
+        amountUsd: 22150.0,
+      },
+      {
+        key: "pago_movil",
+        label: "Pago Móvil",
+        color: "#06B6D4",
+        txCount: 51,
+        amountUsd: 17620.0,
+        showVes: true,
+      },
+      {
+        key: "pos",
+        label: "Punto de Venta",
+        color: "#0052FF",
+        txCount: 39,
+        amountUsd: 14180.0,
+        showVes: true,
+      },
+      {
+        key: "cashea",
+        label: "Cashea",
+        color: "#F59E0B",
+        txCount: 33,
+        amountUsd: 15070.0,
+        casheaDownRatio: 0.4,
+      },
+    ],
+    trend: [
+      { label: "Sem 1", refurbishedUsd: 19800, workshopUsd: 3120 },
+      { label: "Sem 2", refurbishedUsd: 22450, workshopUsd: 3480 },
+      { label: "Sem 3", refurbishedUsd: 21300, workshopUsd: 3290 },
+      { label: "Sem 4", refurbishedUsd: 21520, workshopUsd: 3460 },
+    ],
+  },
+};
+
+function getPaymentPillStyle(method: string): string {
+  const m = method.toLowerCase();
+  if (m.includes("efectivo")) {
+    return "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]";
+  }
+  if (m.includes("zelle")) {
+    return "bg-[#F5F3FF] text-[#6D28D9] border-[#DDD6FE]";
+  }
+  if (m.includes("móvil") || m.includes("movil")) {
+    return "bg-[#ECFEFF] text-[#0E7490] border-[#A5F3FC]";
+  }
+  if (m.includes("cashea")) {
+    return "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]";
+  }
+  if (m.includes("punto")) {
+    return "bg-[#EBF2FF] text-[#0052FF] border-[#BFDBFE]";
+  }
+  return "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]";
+}
 
 export default function DashboardPage() {
   const { orders } = useWorkshop();
-  const { products, sales } = useStore();
+  const {
+    products,
+    sales,
+    exchangeRate,
+    setExchangeRate,
+    refreshRates,
+    isSyncingRates,
+  } = useStore();
 
-  const totalSalesToday = sales
-    .filter((s) => s.status !== "Anulado")
-    .reduce((sum, s) => sum + s.totalUsd, 0);
-  const activeWorkshopOrders = orders.filter((o) => o.status !== "Entregado");
-  const awaitingApproval = orders.filter(
-    (o) => o.status === "Esperando Aprobación"
+  const [period, setPeriod] = React.useState<PeriodKey>("hoy");
+  const [activityTab, setActivityTab] = React.useState<ActivityTab>("todas");
+
+  // Editor inline de Tasa BCV desde el pill superior
+  const [ratePopoverOpen, setRatePopoverOpen] = React.useState(false);
+  const [rateInput, setRateInput] = React.useState(String(exchangeRate));
+
+  React.useEffect(() => {
+    setRateInput(exchangeRate.toFixed(2));
+  }, [exchangeRate]);
+
+  // Tooltip interactivo para gráfico de barras
+  const [hoveredBarIdx, setHoveredBarIdx] = React.useState<number | null>(null);
+
+  const todayFormatted = React.useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat("es-VE", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }).format(new Date());
+    } catch {
+      return "Hoy";
+    }
+  }, []);
+
+  const dataset = PERIOD_DATASETS[period];
+
+  // Sumar ventas reales nuevas registradas en POS sobre el baseline del periodo "Hoy"
+  const liveSalesDeltaUsd = React.useMemo(() => {
+    const liveValid = sales.filter((s) => s.status !== "Anulado");
+    if (liveValid.length <= 4) return 0;
+    return liveValid
+      .slice(0, liveValid.length - 4)
+      .reduce((acc, s) => acc + s.totalUsd, 0);
+  }, [sales]);
+
+  const effectiveSalesUsd = Number(
+    (dataset.salesUsd + liveSalesDeltaUsd).toFixed(2)
+  );
+  const effectiveSalesVes = effectiveSalesUsd * exchangeRate;
+  const effectiveSalesCount =
+    dataset.salesCount + (liveSalesDeltaUsd > 0 ? 1 : 0);
+
+  const goalPct = Math.min(
+    100,
+    Number(((effectiveSalesUsd / dataset.goalUsd) * 100).toFixed(1))
+  );
+  const remainingToGoalUsd = Math.max(
+    0,
+    Number((dataset.goalUsd - effectiveSalesUsd).toFixed(2))
+  );
+
+  // Taller: conteos reales sincronizados con WorkshopProvider
+  const activeWorkshopOrders = React.useMemo(
+    () => orders.filter((o) => o.status !== "Entregado"),
+    [orders]
+  );
+  const diagCount = activeWorkshopOrders.filter(
+    (o) =>
+      o.status === "Recibido" ||
+      o.status === "En Diagnóstico" ||
+      o.status === "Esperando Aprobación"
   ).length;
-  const readyForPickup = orders.filter(
+  const repairCount = activeWorkshopOrders.filter(
+    (o) => o.status === "En Reparación" || o.status === "Control de Calidad"
+  ).length;
+  const readyCount = activeWorkshopOrders.filter(
     (o) => o.status === "Listo para Entrega"
   ).length;
-  const lowStockCount = products.filter((p) => p.stock <= p.minStock).length;
+
+  // Priorizar órdenes que requieren atención inmediata (Esperando Aprobación y Urgentes primero)
+  const priorityOrders = React.useMemo(() => {
+    return [...activeWorkshopOrders]
+      .sort((a, b) => {
+        const score = (o: typeof a) => {
+          let s = 0;
+          if (o.status === "Esperando Aprobación") s += 10;
+          if (o.priority === "Urgente") s += 5;
+          if (o.status === "Listo para Entrega") s += 2;
+          return s;
+        };
+        return score(b) - score(a);
+      })
+      .slice(0, 4);
+  }, [activeWorkshopOrders]);
+
+  // Stock Refurbished Certificado (desde StoreProvider)
+  const laptopProducts = React.useMemo(
+    () => products.filter((p) => p.category === "Laptops"),
+    [products]
+  );
+  const certifiedLaptopUnits = laptopProducts.reduce(
+    (sum, p) => sum + p.stock,
+    0
+  );
+  const certifiedStockValueUsd = laptopProducts.reduce(
+    (sum, p) => sum + p.stock * p.priceUsd,
+    0
+  );
+  const pendingCertifyCount = activeWorkshopOrders.filter(
+    (o) => o.status === "Control de Calidad" || o.status === "En Diagnóstico"
+  ).length;
+
+  // Distribución por Grado Estético
+  const gradeCounts = React.useMemo(() => {
+    let aPlus = 0;
+    let a = 0;
+    let b = 0;
+    laptopProducts.forEach((p) => {
+      if (p.grade === "Grado A+") aPlus += p.stock;
+      else if (p.grade === "Grado A") a += p.stock;
+      else b += p.stock;
+    });
+    return { aPlus, a, b };
+  }, [laptopProducts]);
+
+  // Alertas de Reposición (Stock Bajo)
+  const lowStockItems = React.useMemo(
+    () =>
+      products
+        .filter((p) => p.category !== "Servicios" && p.stock <= p.minStock)
+        .sort((a, b) => a.stock - b.stock)
+        .slice(0, 4),
+    [products]
+  );
+
+  // Máximo para escalar barras del gráfico
+  const maxTrendTotal = Math.max(
+    1,
+    ...dataset.trend.map((pt) => pt.refurbishedUsd + pt.workshopUsd)
+  );
+
+  // Total canales para porcentajes
+  const totalChannelsUsd = Math.max(
+    1,
+    dataset.channels.reduce((sum, c) => sum + c.amountUsd, 0)
+  );
+
+  // Actividad Reciente unificada (Ventas POS + Taller)
+  const recentActivity = React.useMemo(() => {
+    const saleItems = sales.slice(0, 6).map((s) => ({
+      id: `sale-${s.id}`,
+      time: s.date,
+      folio: s.invoice,
+      type: "Venta" as const,
+      customer: s.customer,
+      detail: `${s.itemsCount} ítem${s.itemsCount === 1 ? "" : "s"} · ${s.priceModality ?? "DIVISAS"}`,
+      paymentMethod: s.paymentMethod,
+      amountUsd: s.totalUsd,
+      href: "/ventas",
+    }));
+
+    const workshopItems = orders.slice(0, 6).map((o) => ({
+      id: `ord-${o.id}`,
+      time: o.elapsedLabel,
+      folio: o.folio,
+      type: "Taller" as const,
+      customer: o.customer.fullName,
+      detail: `${o.device.brand} ${o.device.model} · S/N ${o.device.serial}`,
+      paymentMethod: o.status,
+      amountUsd: getOrderQuoteTotal(o),
+      href: `/taller/${o.id}`,
+    }));
+
+    const merged = [...saleItems, ...workshopItems];
+    if (activityTab === "ventas") {
+      return merged.filter((i) => i.type === "Venta");
+    }
+    if (activityTab === "taller") {
+      return merged.filter((i) => i.type === "Taller");
+    }
+    return merged.slice(0, 8);
+  }, [sales, orders, activityTab]);
+
+  const handleSaveRate = (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsed = Number(rateInput);
+    if (!Number.isNaN(parsed) && parsed > 0) {
+      setExchangeRate(parsed);
+      setRatePopoverOpen(false);
+    }
+  };
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <h1>Resumen Operativo · LogiK</h1>
-          <p className="mt-1 text-sm text-[#475569]">
-            Control unificado de Servicio Técnico, ventas de equipos certificados
-            e inventario.
-          </p>
+      {/* 1. BARRA SUPERIOR DE CONTROL Y ACCIONES RÁPIDAS */}
+      <div className="flex flex-col gap-3.5 xl:flex-row xl:items-center xl:justify-between">
+        {/* Izquierda: Título + fecha + selector de periodo */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 min-w-0">
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A]">
+              Resumen Operativo
+            </h1>
+            <p className="text-xs capitalize text-[#475569] mt-0.5">
+              {todayFormatted}
+            </p>
+          </div>
+
+          {/* Selector de periodo segmentado */}
+          <div
+            className="inline-flex w-fit items-center rounded-xl border border-[#E2E8F0] bg-white p-1"
+            role="tablist"
+            aria-label="Periodo del dashboard"
+          >
+            {(
+              [
+                ["hoy", "Hoy"],
+                ["7d", "7 Días"],
+                ["mes", "Este Mes"],
+              ] as [PeriodKey, string][]
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={period === key}
+                onClick={() => {
+                  setPeriod(key);
+                  setHoveredBarIdx(null);
+                }}
+                className={cn(
+                  "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+                  period === key
+                    ? "bg-[#0A0A0A] text-white"
+                    : "text-[#475569] hover:text-[#0A0A0A]"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link href="/print-center">
-            <Button variant="secondary" shape="pill">
-              <Printer className="h-4 w-4" />
-              Print Center
-            </Button>
-          </Link>
-          <Link href="/taller">
-            <Button variant="dark" shape="pill">
-              <Wrench className="h-4 w-4" />
-              Ir al Taller
-            </Button>
-          </Link>
-          <Link href="/pos">
-            <Button variant="primary" shape="pill">
-              <ShoppingCart className="h-4 w-4" />
-              Abrir POS
-            </Button>
-          </Link>
-        </div>
-      </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card padding="md">
-          <div className="flex items-center justify-between gap-2">
-            <span className="field-label">Ventas del Día</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF2FF] text-[#0052FF]">
-              <Wallet className="h-4 w-4" />
-            </span>
-          </div>
-          <p className="kpi-amount mt-3">{formatCurrency(totalSalesToday)}</p>
-          <div className="mt-2 flex items-center justify-between gap-2 text-xs">
-            <span className="font-mono tabular-nums text-[#475569]">
-              {formatCurrency(totalSalesToday * EXCHANGE_RATE_VES, "VES")}
-            </span>
-            <Badge variant="success" dot={false}>
-              +14.2%
-            </Badge>
-          </div>
-        </Card>
-
-        <Card padding="md">
-          <div className="flex items-center justify-between gap-2">
-            <span className="field-label">En Taller Activos</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F1F5F9] text-[#0A0A0A]">
-              <Wrench className="h-4 w-4" />
-            </span>
-          </div>
-          <p className="kpi-amount mt-3">{activeWorkshopOrders.length}</p>
-          <div className="mt-2 flex items-center justify-between gap-2 text-xs">
-            <span className="text-[#475569] inline-flex items-center gap-1">
-              <Clock className="h-3 w-3 text-[#B45309]" />
-              {awaitingApproval} por aprobar
-            </span>
-            <span className="font-mono text-[#0052FF] font-semibold">
-              SLA 24h
-            </span>
-          </div>
-        </Card>
-
-        <Card padding="md">
-          <div className="flex items-center justify-between gap-2">
-            <span className="field-label">Listos para Entrega</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#047857]">
-              <CheckCircle2 className="h-4 w-4" />
-            </span>
-          </div>
-          <p className="kpi-amount mt-3">{readyForPickup}</p>
-          <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[#475569]">
-            <span>Equipos probados en lab</span>
-            <Link
-              href="/taller"
-              className="font-semibold text-[#0052FF] hover:underline"
+        {/* Centro-Derecha + Accesos Directos */}
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Pill interactivo de Tasa del Día (editable) */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setRatePopoverOpen((v) => !v)}
+              title="Haz clic para editar la Tasa BCV y recalcular los montos en Bs."
+              className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-[#0A0A0A] hover:border-[#0052FF]/50 transition-colors"
             >
-              Ver taller
-            </Link>
-          </div>
-        </Card>
+              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+              <span>BCV: Bs. {exchangeRate.toFixed(2)}</span>
+              <Pencil className="h-3 w-3 text-[#64748B]" />
+            </button>
 
-        <Card padding="md">
-          <div className="flex items-center justify-between gap-2">
-            <span className="field-label">Alertas de Stock</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFFBEB] text-[#B45309]">
-              <AlertTriangle className="h-4 w-4" />
-            </span>
-          </div>
-          <p className="kpi-amount mt-3">{lowStockCount}</p>
-          <div className="mt-2 flex items-center justify-between gap-2 text-xs">
-            <span className="text-[#475569]">Requieren reposición</span>
-            <Badge variant="warning">Revisar</Badge>
-          </div>
-        </Card>
-      </div>
-
-      {/* Main Grid: Active Workshop Orders + Recent Sales */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        {/* Live Workshop Queue (5 cols) */}
-        <Card padding="lg" className="xl:col-span-5 flex flex-col justify-between">
-          <div>
-            <CardHeader className="px-0 pt-0">
-              <div>
-                <CardTitle>Servicio Técnico en Curso</CardTitle>
-                <CardDescription>
-                  Órdenes sincronizadas en tiempo real con el laboratorio.
-                </CardDescription>
-              </div>
-              <Link href="/taller">
-                <Button variant="ghost" size="sm">
-                  Tablero
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Button>
-              </Link>
-            </CardHeader>
-
-            <CardContent className="space-y-2.5">
-              {activeWorkshopOrders.slice(0, 4).map((order) => (
-                <Link
-                  key={order.id}
-                  href={`/taller/${order.id}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3 transition-colors hover:border-[#0052FF]/40 hover:bg-white"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#0052FF]">
-                        {order.folio}
-                      </span>
-                      <span className="text-xs text-[#94A3B8]">
-                        · {order.elapsedLabel}
-                      </span>
-                    </div>
-                    <p className="truncate text-sm font-semibold text-[#0A0A0A] mt-0.5">
-                      {order.device.brand} {order.device.model}
-                    </p>
-                    <p className="truncate text-xs text-[#475569]">
-                      {order.customer.fullName}
-                    </p>
+            {ratePopoverOpen && (
+              <div className="absolute right-0 z-40 mt-2 w-72 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-xs font-bold text-[#0A0A0A]">
+                    Actualizar Tasa BCV (Bs./USD)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setRatePopoverOpen(false)}
+                    className="text-[#94A3B8] hover:text-[#0A0A0A]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <form onSubmit={handleSaveRate} className="space-y-2.5">
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="1"
+                    value={rateInput}
+                    onChange={(e) => setRateInput(e.target.value)}
+                    className="h-9 w-full rounded-xl border border-[#CBD5E1] px-3 font-mono text-sm font-semibold tabular-nums text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                    autoFocus
+                  />
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void refreshRates()}
+                      disabled={isSyncingRates}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052FF] hover:underline"
+                    >
+                      <RefreshCw
+                        className={cn(
+                          "h-3 w-3",
+                          isSyncingRates && "animate-spin"
+                        )}
+                      />
+                      Sincronizar BCV
+                    </button>
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#0052FF] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#003ECC]"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      Aplicar
+                    </button>
                   </div>
-                  <ServiceOrderStatusBadge status={order.status} />
-                </Link>
-              ))}
-            </CardContent>
+                </form>
+              </div>
+            )}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
-            <Link href="/seguimiento/LGK-ST-0148" target="_blank">
-              <Button variant="ghost" size="sm">
-                Demo Seguimiento Cliente
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Button>
-            </Link>
-            <Link href="/taller">
-              <Button variant="secondary" size="sm" shape="pill">
-                Abrir Taller
-              </Button>
-            </Link>
-          </div>
-        </Card>
+          {/* + Orden Taller */}
+          <Link href="/taller">
+            <Button variant="secondary" size="sm" className="rounded-xl">
+              <Plus className="h-3.5 w-3.5" />
+              Orden Taller
+            </Button>
+          </Link>
 
-        {/* Recent Sales (7 cols) */}
-        <div className="space-y-3 xl:col-span-7 min-w-0">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h2>Últimas Ventas y Caja</h2>
-              <p className="text-xs text-[#475569]">
-                Movimientos recientes de mostrador y pagos digitales.
-              </p>
-            </div>
-            <Link href="/ventas">
-              <Button variant="ghost" size="sm">
-                Ver todas
-              </Button>
-            </Link>
-          </div>
+          {/* + Nueva Venta */}
+          <Link href="/pos">
+            <Button
+              variant="primary"
+              size="sm"
+              shape="pill"
+              className="bg-[#0052FF] hover:bg-[#003ECC]"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Nueva Venta
+            </Button>
+          </Link>
 
-          <TableContainer>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Factura</TableHead>
-                  <TableHead>Cliente</TableHead>
-                  <TableHead>Método</TableHead>
-                  <TableHead>Estado</TableHead>
-                  <TableHead numeric>Total USD</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {sales.slice(0, 5).map((sale) => (
-                  <TableRow key={sale.id}>
-                    <TableCell>
-                      <div className="font-mono text-xs font-semibold text-[#0A0A0A] tabular-nums">
-                        {sale.invoice}
-                      </div>
-                      <div className="text-xs text-[#94A3B8]">{sale.date}</div>
-                    </TableCell>
-                    <TableCell className="font-medium max-w-[180px] truncate">
-                      {sale.customer}
-                    </TableCell>
-                    <TableCell className="text-xs text-[#475569] whitespace-nowrap">
-                      {sale.paymentMethod}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={getSaleStatusVariant(sale.status)}>
-                        {sale.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell numeric>{formatCurrency(sale.totalUsd)}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+          {/* Botón icono minimalista TV Estadio */}
+          <Link
+            href="/tv-estadio"
+            title="Abrir TV Estadio"
+            aria-label="Abrir TV Estadio"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0A0A0A] hover:border-[#0052FF] hover:text-[#0052FF] transition-colors"
+          >
+            <Tv className="h-4 w-4" />
+          </Link>
         </div>
       </div>
+
+      {/* 2. FRANJA DE KPIS PRINCIPALES (GRID 4 TARJETAS) */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {/* KPI 1: Ventas del Periodo (Multi-Moneda) */}
+        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="field-label">Ventas · {dataset.label}</span>
+            <span className="inline-flex items-center rounded-full bg-[#ECFDF5] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[#047857]">
+              {dataset.deltaPct}
+            </span>
+          </div>
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+            {formatCurrency(effectiveSalesUsd)}
+          </p>
+          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+            <span className="font-mono text-xs tabular-nums text-[#475569]">
+              {formatCurrency(effectiveSalesVes, "VES")}
+            </span>
+            <span className="font-mono text-[11px] tabular-nums text-[#64748B]">
+              {effectiveSalesCount} ventas
+            </span>
+          </div>
+        </Card>
+
+        {/* KPI 2: Meta Diaria / Semanal / Mensual */}
+        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="field-label">{dataset.goalLabel}</span>
+            <span className="font-mono text-[11px] font-semibold tabular-nums text-[#475569]">
+              Obj. {formatCurrency(dataset.goalUsd)}
+            </span>
+          </div>
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+            {goalPct.toFixed(1)}%
+          </p>
+          <div className="mt-2.5 space-y-1.5">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+              <div
+                className="h-full rounded-full bg-[#0052FF] transition-all duration-300"
+                style={{ width: `${goalPct}%` }}
+              />
+            </div>
+            <p className="font-mono text-[11px] tabular-nums text-[#475569]">
+              {remainingToGoalUsd > 0
+                ? `Restan ${formatCurrency(remainingToGoalUsd)} para la meta`
+                : "Meta superada ✓"}
+            </p>
+          </div>
+        </Card>
+
+        {/* KPI 3: Órdenes de Taller Activas */}
+        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="field-label">Órdenes de Taller Activas</span>
+            <Wrench className="h-4 w-4 text-[#475569]" />
+          </div>
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+            {activeWorkshopOrders.length}{" "}
+            <span className="font-sans text-sm font-semibold text-[#475569]">
+              equipos
+            </span>
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#475569]">
+            <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+              <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+              {diagCount} diag.
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+              <span className="h-2 w-2 rounded-full bg-[#0052FF]" />
+              {repairCount} rep.
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+              <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+              {readyCount} listos
+            </span>
+          </div>
+        </Card>
+
+        {/* KPI 4: Stock Refurbished Certificado */}
+        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="field-label">Stock Refurbished Cert.</span>
+            {pendingCertifyCount > 0 && (
+              <Link
+                href="/taller"
+                className="rounded-full bg-[#EBF2FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0052FF] hover:underline"
+              >
+                +{pendingCertifyCount} por certificar
+              </Link>
+            )}
+          </div>
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+            {certifiedLaptopUnits}{" "}
+            <span className="font-sans text-sm font-semibold text-[#475569]">
+              unidades
+            </span>
+          </p>
+          <p className="mt-1.5 font-mono text-xs tabular-nums text-[#475569]">
+            Valorizado en{" "}
+            <strong className="text-[#0A0A0A]">
+              {formatCurrency(certifiedStockValueUsd)}
+            </strong>
+          </p>
+        </Card>
+      </div>
+
+      {/* 3. FILA CENTRAL — FINANZAS Y SALUD OPERATIVA (GRID 12 COLUMNAS) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 items-start">
+        {/* COLUMNA IZQUIERDA (7 cols): Métodos de Pago + Tendencia */}
+        <div className="space-y-6 xl:col-span-7 min-w-0">
+          {/* 3.1 Desglose por Método de Pago (Caja en Tiempo Real) */}
+          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#0A0A0A]">
+                  Desglose por Método de Pago
+                </h2>
+                <p className="text-xs text-[#475569]">
+                  Caja en tiempo real · Periodo {dataset.label}
+                </p>
+              </div>
+              <span className="font-mono text-xs font-semibold tabular-nums text-[#475569]">
+                Total: {formatCurrency(totalChannelsUsd)}
+              </span>
+            </div>
+
+            <div className="space-y-3.5">
+              {dataset.channels.map((ch) => {
+                const pct = Number(
+                  ((ch.amountUsd / totalChannelsUsd) * 100).toFixed(1)
+                );
+                const vesEq = ch.amountUsd * exchangeRate;
+                const casheaInit = ch.casheaDownRatio
+                  ? ch.amountUsd * ch.casheaDownRatio
+                  : 0;
+                const casheaFin = ch.casheaDownRatio
+                  ? ch.amountUsd - casheaInit
+                  : 0;
+
+                return (
+                  <div key={ch.key} className="space-y-1.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="h-2.5 w-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: ch.color }}
+                        />
+                        <span className="font-semibold text-[#0A0A0A]">
+                          {ch.label}
+                        </span>
+                        <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+                          ({ch.txCount} ops)
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-baseline gap-2.5 font-mono tabular-nums">
+                        {ch.showVes && (
+                          <span className="text-[11px] text-[#475569]">
+                            {formatCurrency(vesEq, "VES")}
+                          </span>
+                        )}
+                        {ch.casheaDownRatio && (
+                          <span className="text-[10.5px] text-[#B45309]">
+                            Ini {formatCurrency(casheaInit)} + Fin{" "}
+                            {formatCurrency(casheaFin)}
+                          </span>
+                        )}
+                        <strong className="text-[#0A0A0A]">
+                          {formatCurrency(ch.amountUsd)}
+                        </strong>
+                        <span className="w-11 text-right text-[11px] text-[#64748B]">
+                          {pct}%
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                      <div
+                        className="h-full rounded-full transition-all duration-300"
+                        style={{
+                          width: `${Math.max(3, pct)}%`,
+                          backgroundColor: ch.color,
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#F1F5F9] pt-3.5 text-xs">
+              <span className="text-[#64748B]">
+                Equivalente en Bs. calculado a BCV{" "}
+                <span className="font-mono font-semibold text-[#0A0A0A] tabular-nums">
+                  {exchangeRate.toFixed(2)}
+                </span>
+              </span>
+              <Link
+                href="/ventas"
+                className="inline-flex items-center gap-1 font-semibold text-[#0052FF] hover:underline"
+              >
+                Ir a Caja y Arqueo
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Card>
+
+          {/* 3.2 Tendencia de Ingresos (Gráfico Minimalista) */}
+          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#0A0A0A]">
+                  Tendencia de Ingresos
+                </h2>
+                <p className="text-xs text-[#475569]">
+                  {period === "hoy"
+                    ? "Distribución por hora"
+                    : period === "7d"
+                      ? "Distribución diaria (últimos 7 días)"
+                      : "Distribución semanal del mes"}
+                </p>
+              </div>
+              <div className="flex items-center gap-4 text-[11px] font-medium text-[#475569]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0052FF]" />
+                  Laptops Refurbished
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0A0A0A]" />
+                  Taller y Upgrades
+                </span>
+              </div>
+            </div>
+
+            {/* Gráfico de barras apiladas con tooltip #0A0A0A */}
+            <div className="relative pt-8">
+              <div className="flex h-48 items-end justify-between gap-2 sm:gap-3 border-b border-[#E2E8F0] pb-2">
+                {dataset.trend.map((pt, idx) => {
+                  const total = pt.refurbishedUsd + pt.workshopUsd;
+                  const refPct = (pt.refurbishedUsd / maxTrendTotal) * 100;
+                  const workPct = (pt.workshopUsd / maxTrendTotal) * 100;
+                  const isHovered = hoveredBarIdx === idx;
+
+                  return (
+                    <div
+                      key={pt.label}
+                      onMouseEnter={() => setHoveredBarIdx(idx)}
+                      onMouseLeave={() => setHoveredBarIdx(null)}
+                      onFocus={() => setHoveredBarIdx(idx)}
+                      onBlur={() => setHoveredBarIdx(null)}
+                      tabIndex={0}
+                      className="relative flex h-full flex-1 flex-col items-center justify-end outline-none group cursor-pointer"
+                    >
+                      {/* Tooltip #0A0A0A */}
+                      {isHovered && (
+                        <div className="pointer-events-none absolute -top-12 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-xl bg-[#0A0A0A] px-3 py-2 text-white shadow-lg">
+                          <p className="font-mono text-[10px] text-slate-300">
+                            {pt.label} · Total {formatCurrency(total)}
+                          </p>
+                          <div className="mt-0.5 flex items-center gap-2 font-mono text-[10.5px] tabular-nums">
+                            <span className="text-[#60A5FA]">
+                              Refurb: {formatCurrency(pt.refurbishedUsd)}
+                            </span>
+                            <span className="text-slate-500">|</span>
+                            <span className="text-white">
+                              Taller: {formatCurrency(pt.workshopUsd)}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="flex h-full w-full max-w-[38px] flex-col justify-end gap-0.5">
+                        {pt.workshopUsd > 0 && (
+                          <div
+                            className={cn(
+                              "w-full rounded-t-md bg-[#0A0A0A] transition-opacity",
+                              hoveredBarIdx !== null && !isHovered && "opacity-40"
+                            )}
+                            style={{ height: `${Math.max(4, workPct)}%` }}
+                          />
+                        )}
+                        {pt.refurbishedUsd > 0 && (
+                          <div
+                            className={cn(
+                              "w-full bg-[#0052FF] transition-opacity",
+                              pt.workshopUsd === 0 ? "rounded-t-md" : "rounded-t-[2px]",
+                              "rounded-b-sm",
+                              hoveredBarIdx !== null && !isHovered && "opacity-40"
+                            )}
+                            style={{ height: `${Math.max(6, refPct)}%` }}
+                          />
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-2 flex items-center justify-between gap-2 sm:gap-3">
+                {dataset.trend.map((pt) => (
+                  <span
+                    key={pt.label}
+                    className="flex-1 text-center font-mono text-[10.5px] text-[#64748B]"
+                  >
+                    {pt.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        {/* COLUMNA DERECHA (5 cols): Pulso de Taller + Stock Refurbished */}
+        <div className="space-y-6 xl:col-span-5 min-w-0">
+          {/* 3.3 Estado del Servicio Técnico */}
+          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#0A0A0A]">
+                  Estado del Servicio Técnico
+                </h2>
+                <p className="text-xs text-[#475569]">
+                  Priorizando órdenes por aprobar y urgentes.
+                </p>
+              </div>
+              <Link
+                href="/taller"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052FF] hover:underline shrink-0"
+              >
+                Ver Tablero
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="space-y-2.5">
+              {priorityOrders.map((order) => {
+                const phoneDigits = order.customer.phone.replace(/\D/g, "");
+                const waText = encodeURIComponent(
+                  `Hola ${order.customer.fullName}, te escribimos de Laboratorio LogiK sobre tu orden ${order.folio} (${order.device.brand} ${order.device.model}).`
+                );
+                return (
+                  <div
+                    key={order.id}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3 hover:border-[#0052FF]/40 hover:bg-white transition-colors"
+                  >
+                    <Link
+                      href={`/taller/${order.id}`}
+                      className="min-w-0 flex-1 space-y-0.5"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-mono text-xs font-bold text-[#0052FF]">
+                          {order.folio}
+                        </span>
+                        {order.priority === "Urgente" && (
+                          <span className="rounded bg-[#FFF1F2] px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#BE123C]">
+                            URGENTE
+                          </span>
+                        )}
+                        <span className="font-mono text-[10.5px] text-[#64748B]">
+                          · {order.elapsedLabel}
+                        </span>
+                      </div>
+                      <p className="truncate text-sm font-semibold text-[#0A0A0A]">
+                        {order.device.brand} {order.device.model}
+                      </p>
+                      <p className="truncate text-xs text-[#475569]">
+                        {order.customer.fullName}
+                      </p>
+                    </Link>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <ServiceOrderStatusBadge status={order.status} />
+                      <a
+                        href={`https://wa.me/${phoneDigits}?text=${waText}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        title="Contactar cliente por WhatsApp"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#047857] hover:border-[#047857]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                      </a>
+                      <Link
+                        href={`/taller/${order.id}`}
+                        title="Abrir ficha de taller"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0A0A0A] hover:border-[#0052FF] hover:text-[#0052FF]"
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Card>
+
+          {/* 3.4 Distribución de Stock Refurbished */}
+          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#0A0A0A]">
+                  Distribución de Stock Refurbished
+                </h2>
+                <p className="text-xs text-[#475569]">
+                  Clasificación estética y alertas de reposición.
+                </p>
+              </div>
+              <Link
+                href="/inventario"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052FF] hover:underline shrink-0"
+              >
+                Ver Inventario
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            {/* 3 mini-bloques por grado estético */}
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="rounded-xl border border-[#E2E8F0] border-t-2 border-t-[#0052FF] bg-[#F6F8FB] p-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#475569]">
+                  Grado A+
+                </p>
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#0A0A0A]">
+                  {gradeCounts.aPlus}
+                  <span className="ml-1 font-sans text-xs font-medium text-[#64748B]">
+                    uds
+                  </span>
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-[#E2E8F0] border-t-2 border-t-[#0A0A0A] bg-[#F6F8FB] p-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#475569]">
+                  Grado A
+                </p>
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#0A0A0A]">
+                  {gradeCounts.a}
+                  <span className="ml-1 font-sans text-xs font-medium text-[#64748B]">
+                    uds
+                  </span>
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-[#E2E8F0] border-t-2 border-t-[#94A3B8] bg-[#F6F8FB] p-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#475569]">
+                  Grado B
+                </p>
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#0A0A0A]">
+                  {gradeCounts.b}
+                  <span className="ml-1 font-sans text-xs font-medium text-[#64748B]">
+                    uds
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            {/* Alertas de Reposición (Stock Bajo) */}
+            <div className="space-y-2 border-t border-[#F1F5F9] pt-3">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0A]">
+                  <AlertTriangle className="h-3.5 w-3.5 text-[#B45309]" />
+                  Alertas de Reposición (Stock Bajo)
+                </span>
+                <Link
+                  href="/inventario/cobertura"
+                  className="font-mono text-[11px] font-semibold text-[#0052FF] hover:underline"
+                >
+                  Cobertura →
+                </Link>
+              </div>
+
+              {lowStockItems.length === 0 ? (
+                <p className="text-xs text-[#64748B]">
+                  Todo el inventario se encuentra por encima del mínimo.
+                </p>
+              ) : (
+                <div className="divide-y divide-[#F1F5F9]">
+                  {lowStockItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between gap-2 py-2 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-[#0A0A0A]">
+                          {item.name}
+                        </p>
+                        <p className="font-mono text-[10px] text-[#64748B]">
+                          {item.sku} · Mín. {item.minStock}
+                        </p>
+                      </div>
+                      <Badge
+                        variant={item.stock === 0 ? "danger" : "warning"}
+                        dot={false}
+                      >
+                        <span className="font-mono tabular-nums">
+                          {item.stock} {item.stock === 1 ? "ud" : "uds"}
+                        </span>
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </Card>
+        </div>
+      </div>
+
+      {/* 4. FILA INFERIOR — ACTIVIDAD RECIENTE (TABLA LIMPIA A TODO LO ANCHO) */}
+      <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-base font-bold text-[#0A0A0A]">
+              Últimas Operaciones
+            </h2>
+            <p className="text-xs text-[#475569]">
+              Actividad consolidada de mostrador POS y Laboratorio Técnico.
+            </p>
+          </div>
+
+          <div className="inline-flex w-fit rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1">
+            {(
+              [
+                ["todas", "Todas"],
+                ["ventas", "Ventas POS"],
+                ["taller", "Taller"],
+              ] as [ActivityTab, string][]
+            ).map(([tabKey, label]) => (
+              <button
+                key={tabKey}
+                type="button"
+                onClick={() => setActivityTab(tabKey)}
+                className={cn(
+                  "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
+                  activityTab === tabKey
+                    ? "bg-[#0A0A0A] text-white"
+                    : "text-[#475569] hover:text-[#0A0A0A]"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <TableContainer>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Hora</TableHead>
+                <TableHead>Folio</TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead>Cliente</TableHead>
+                <TableHead>Detalle / S/N</TableHead>
+                <TableHead>Método / Estado</TableHead>
+                <TableHead align="right">Monto USD / Bs.</TableHead>
+                <TableHead align="right">Acción</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {recentActivity.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="font-mono text-xs text-[#64748B] whitespace-nowrap">
+                    {row.time}
+                  </TableCell>
+                  <TableCell className="font-mono text-xs font-bold text-[#0052FF] whitespace-nowrap">
+                    {row.folio}
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={row.type === "Venta" ? "brand" : "neutral"}
+                      dot={false}
+                    >
+                      {row.type}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="font-semibold text-[#0A0A0A] max-w-[170px] truncate">
+                    {row.customer}
+                  </TableCell>
+                  <TableCell className="font-mono text-[11px] text-[#475569] max-w-[230px] truncate">
+                    {row.detail}
+                  </TableCell>
+                  <TableCell>
+                    <span
+                      className={cn(
+                        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap",
+                        getPaymentPillStyle(row.paymentMethod)
+                      )}
+                    >
+                      {row.paymentMethod}
+                    </span>
+                  </TableCell>
+                  <TableCell numeric>
+                    <p className="font-mono text-xs font-bold tabular-nums text-[#0A0A0A]">
+                      {formatCurrency(row.amountUsd)}
+                    </p>
+                    <p className="font-mono text-[10px] tabular-nums text-[#64748B]">
+                      {formatCurrency(row.amountUsd * exchangeRate, "VES")}
+                    </p>
+                  </TableCell>
+                  <TableCell align="right">
+                    <Link
+                      href={row.href}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-semibold text-[#0A0A0A] hover:border-[#0052FF] hover:text-[#0052FF] transition-colors"
+                    >
+                      {row.type === "Venta" ? (
+                        <>
+                          <Printer className="h-3 w-3" />
+                          Ver / PDF
+                        </>
+                      ) : (
+                        <>
+                          <ExternalLink className="h-3 w-3" />
+                          Abrir
+                        </>
+                      )}
+                    </Link>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Card>
     </div>
   );
 }
