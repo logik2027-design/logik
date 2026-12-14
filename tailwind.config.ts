@@ -20,7 +20,7 @@ const config: Config = {
           accent: "var(--logik-accent)",
           "accent-hover": "var(--logik-accent-hover)",
           "accent-soft": "var(--logik-accent-soft)",
-          // Aliases compatibles
+          "accent-text": "var(--logik-accent-text-on-light)",
           white: "var(--logik-surface)",
           ice: "var(--logik-bg)",
           black: "var(--logik-ink)",
@@ -41,12 +41,13 @@ const config: Config = {
           primary: "var(--logik-accent)",
           hover: "var(--logik-accent-hover)",
           soft: "var(--logik-accent-soft)",
+          text: "var(--logik-accent-text-on-light)",
         },
         border: {
           light: "var(--logik-border)",
           dark: "var(--logik-border-dark)",
           default: "var(--logik-border)",
-          focus: "var(--logik-accent)",
+          focus: "var(--logik-accent-text-on-light)",
         },
         semantic: {
           success: {
@@ -82,7 +83,7 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        card: "0 1px 3px rgba(20, 20, 20, 0.05)",
+        card: "0 1px 3px rgba(9, 13, 11, 0.05)",
       },
       borderRadius: {
         card: "1rem",

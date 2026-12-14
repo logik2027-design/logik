@@ -194,7 +194,7 @@ export default function VentasPage() {
   if (printingSale) {
     return (
       <div className="space-y-4 print:space-y-0">
-        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D6D6CE] bg-white px-5 py-3.5 shadow-sm">
+        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE1DD] bg-white px-5 py-3.5 shadow-sm">
           <div className="flex items-center gap-2">
             <Button
               variant="secondary"
@@ -204,15 +204,15 @@ export default function VentasPage() {
               <X className="h-4 w-4" />
               Volver a Ventas
             </Button>
-            <div className="inline-flex rounded-lg border border-[#D6D6CE] bg-[#F4F4F0] p-0.5 text-xs font-mono">
+            <div className="inline-flex rounded-lg border border-[#DCE1DD] bg-[#F7F8F7] p-0.5 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setPaperSize("A4")}
                 className={cn(
                   "rounded-md px-2.5 py-1 font-semibold",
                   paperSize === "A4"
-                    ? "bg-[#141414] text-white"
-                    : "text-[#52524E]"
+                    ? "bg-[#090D0B] text-white"
+                    : "text-[#4B5550]"
                 )}
               >
                 A4
@@ -223,8 +223,8 @@ export default function VentasPage() {
                 className={cn(
                   "rounded-md px-2.5 py-1 font-semibold",
                   paperSize === "HALF_LETTER"
-                    ? "bg-[#141414] text-white"
-                    : "text-[#52524E]"
+                    ? "bg-[#090D0B] text-white"
+                    : "text-[#4B5550]"
                 )}
               >
                 Media Carta
@@ -242,7 +242,7 @@ export default function VentasPage() {
           </Button>
         </div>
 
-        <div className="rounded-2xl border border-[#D6D6CE] bg-[#E5E5E0] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0">
+        <div className="rounded-2xl border border-[#DCE1DD] bg-[#ECEFED] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0">
           <div className="mx-auto w-fit print:w-auto">
             <DeliveryNotePrint
               paperSize={paperSize}
@@ -288,10 +288,10 @@ export default function VentasPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Caja y Arqueo · LogiK</h1>
-          <p className="mt-1 text-sm text-[#52524E]">
+          <p className="mt-1 text-sm text-[#4B5550]">
             Flujo por método de pago, tasa BCV, devoluciones y arqueo de cierre
             diario ·{" "}
-            <strong className="font-mono text-xs text-[#FF4500]">
+            <strong className="font-mono text-xs text-[#2D5A00]">
               {activeBranch === "Consolidada" ? "Todas las Sedes" : activeBranch}
             </strong>
           </p>
@@ -325,7 +325,7 @@ export default function VentasPage() {
             <Badge variant="success">Pagado</Badge>
           </div>
           <p className="kpi-amount mt-3">{formatCurrency(paidTotal)}</p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
             {formatCurrency(paidTotal * exchangeRate, "VES")}
           </p>
         </Card>
@@ -336,7 +336,7 @@ export default function VentasPage() {
             <Badge variant="info">Cashea</Badge>
           </div>
           <p className="kpi-amount mt-3">{formatCurrency(creditTotal)}</p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
             {formatCurrency(creditTotal * exchangeRate, "VES")}
           </p>
         </Card>
@@ -347,7 +347,7 @@ export default function VentasPage() {
             <Badge variant="warning">Pendiente</Badge>
           </div>
           <p className="kpi-amount mt-3">{formatCurrency(pendingTotal)}</p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
             {formatCurrency(pendingTotal * exchangeRate, "VES")}
           </p>
         </Card>
@@ -360,7 +360,7 @@ export default function VentasPage() {
           <p className="kpi-amount mt-3">
             {formatCurrency(paidTotal + ingresosTotal - egresosTotal)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
             Apertura + Ventas − Egresos ({formatCurrency(egresosTotal)})
           </p>
         </Card>
@@ -368,7 +368,7 @@ export default function VentasPage() {
 
       {/* Tabs + Tasa BCV Editor */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
-        <div className="inline-flex rounded-xl border border-[#D6D6CE] bg-white p-1">
+        <div className="inline-flex rounded-xl border border-[#DCE1DD] bg-white p-1">
           {(
             [
               ["facturas", "Facturas y Ventas"],
@@ -383,8 +383,8 @@ export default function VentasPage() {
               className={cn(
                 "rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
                 tab === id
-                  ? "bg-[#141414] text-white"
-                  : "text-[#52524E] hover:text-[#141414]"
+                  ? "bg-[#090D0B] text-white"
+                  : "text-[#4B5550] hover:text-[#090D0B]"
               )}
             >
               {label}
@@ -393,7 +393,7 @@ export default function VentasPage() {
         </div>
 
         <form onSubmit={handleSaveRate} className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-[#52524E]">
+          <span className="text-xs font-semibold text-[#4B5550]">
             Tasa BCV:
           </span>
           <input
@@ -402,7 +402,7 @@ export default function VentasPage() {
             min="1"
             value={rateDraft}
             onChange={(e) => setRateDraft(e.target.value)}
-            className="h-9 w-24 rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-right font-mono text-xs font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
+            className="h-9 w-24 rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-right font-mono text-xs font-semibold text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
           />
           <Button type="submit" variant="secondary" size="sm">
             Actualizar
@@ -431,22 +431,22 @@ export default function VentasPage() {
               {sales.map((sale) => (
                 <TableRow key={sale.id}>
                   <TableCell>
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#141414]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[#090D0B]">
                       {sale.invoice}
                     </span>
                   </TableCell>
-                  <TableCell className="text-xs text-[#52524E] whitespace-nowrap">
+                  <TableCell className="text-xs text-[#4B5550] whitespace-nowrap">
                     {sale.date}
                   </TableCell>
                   <TableCell className="font-medium max-w-[220px] truncate">
                     {sale.customer}
                   </TableCell>
-                  <TableCell className="text-xs text-[#52524E]">
-                    <p className="whitespace-nowrap font-medium text-[#141414]">
+                  <TableCell className="text-xs text-[#4B5550]">
+                    <p className="whitespace-nowrap font-medium text-[#090D0B]">
                       {sale.paymentMethod}
                     </p>
                     {sale.paymentSplits && sale.paymentSplits.length > 0 && (
-                      <p className="font-mono text-[10px] text-[#8A8A84]">
+                      <p className="font-mono text-[10px] text-[#828D87]">
                         {sale.paymentSplits
                           .map((sp) => `${sp.method}: $${sp.amountUsd}`)
                           .join(" · ")}
@@ -460,7 +460,7 @@ export default function VentasPage() {
                   </TableCell>
                   <TableCell numeric>{sale.itemsCount}</TableCell>
                   <TableCell numeric>{formatCurrency(sale.totalUsd)}</TableCell>
-                  <TableCell numeric className="text-[#52524E]">
+                  <TableCell numeric className="text-[#4B5550]">
                     {formatCurrency(sale.totalUsd * exchangeRate, "VES")}
                   </TableCell>
                   <TableCell align="right">
@@ -504,7 +504,7 @@ export default function VentasPage() {
           >
             <div>
               <h2>Cierre Diario Único por Fecha y Sede</h2>
-              <p className="text-xs text-[#52524E]">
+              <p className="text-xs text-[#4B5550]">
                 Protegido en Supabase PostgreSQL (
                 <code className="font-mono">UNIQUE(closing_date, branch)</code>)
                 para impedir cierres duplicados.
@@ -543,14 +543,14 @@ export default function VentasPage() {
                   const stats = byMethod[method] ?? { count: 0, totalUsd: 0 };
                   return (
                     <TableRow key={method}>
-                      <TableCell className="font-semibold text-[#141414]">
+                      <TableCell className="font-semibold text-[#090D0B]">
                         {method}
                       </TableCell>
                       <TableCell numeric>{stats.count}</TableCell>
                       <TableCell numeric>
                         {formatCurrency(stats.totalUsd)}
                       </TableCell>
-                      <TableCell numeric className="text-[#52524E]">
+                      <TableCell numeric className="text-[#4B5550]">
                         {formatCurrency(stats.totalUsd * exchangeRate, "VES")}
                       </TableCell>
                     </TableRow>
@@ -584,7 +584,7 @@ export default function VentasPage() {
                         <TableCell className="text-xs font-medium">
                           {c.branch}
                         </TableCell>
-                        <TableCell className="text-xs text-[#52524E]">
+                        <TableCell className="text-xs text-[#4B5550]">
                           {c.closedBy}
                         </TableCell>
                         <TableCell numeric>
@@ -627,7 +627,7 @@ export default function VentasPage() {
                         ? t === "Ingreso"
                           ? "border-[#047857] bg-[#ECFDF5] text-[#047857]"
                           : "border-[#BE123C] bg-[#FFF1F2] text-[#BE123C]"
-                        : "border-[#D6D6CE] bg-white text-[#52524E]"
+                        : "border-[#DCE1DD] bg-white text-[#4B5550]"
                     )}
                   >
                     {t}
@@ -643,7 +643,7 @@ export default function VentasPage() {
                   value={movConcept}
                   onChange={(e) => setMovConcept(e.target.value)}
                   placeholder="Ej. Retiro a bóveda, flete, insumos de taller..."
-                  className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-sm text-[#141414] focus:border-[#FF4500] focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-sm text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
                 />
               </div>
 
@@ -655,7 +655,7 @@ export default function VentasPage() {
                     onChange={(e) =>
                       setMovMethod(e.target.value as PaymentMethod)
                     }
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#141414] focus:border-[#FF4500] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
                   >
                     {ALL_METHODS.map((m) => (
                       <option key={m} value={m}>
@@ -674,7 +674,7 @@ export default function VentasPage() {
                     value={movAmount}
                     onChange={(e) => setMovAmount(e.target.value)}
                     placeholder="25.00"
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-right font-mono text-sm font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-right font-mono text-sm font-semibold text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
                   />
                 </div>
               </div>
@@ -701,7 +701,7 @@ export default function VentasPage() {
                 <TableBody>
                   {cashMovements.map((m) => (
                     <TableRow key={m.id}>
-                      <TableCell className="font-mono text-xs text-[#52524E]">
+                      <TableCell className="font-mono text-xs text-[#4B5550]">
                         {m.time}
                       </TableCell>
                       <TableCell>
@@ -716,10 +716,10 @@ export default function VentasPage() {
                           {m.type}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs font-medium text-[#141414]">
+                      <TableCell className="text-xs font-medium text-[#090D0B]">
                         {m.concept}
                       </TableCell>
-                      <TableCell className="text-xs text-[#52524E]">
+                      <TableCell className="text-xs text-[#4B5550]">
                         {m.method}
                       </TableCell>
                       <TableCell numeric>
@@ -737,22 +737,22 @@ export default function VentasPage() {
       {/* Modal de Devolución / Anulación controlada */}
       {voidingSale && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-md rounded-2xl border border-[#D6D6CE] bg-white p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-2xl border border-[#DCE1DD] bg-white p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#141414]">
+              <h2 className="text-base font-bold text-[#090D0B]">
                 Anular / Devolver {voidingSale.invoice}
               </h2>
               <button
                 type="button"
                 onClick={() => setVoidingSale(null)}
-                className="text-[#8A8A84] hover:text-[#141414]"
+                className="text-[#828D87] hover:text-[#090D0B]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="text-xs text-[#52524E]">
+            <p className="text-xs text-[#4B5550]">
               Cliente: <strong>{voidingSale.customer}</strong> · Monto:{" "}
-              <span className="font-mono font-bold text-[#141414]">
+              <span className="font-mono font-bold text-[#090D0B]">
                 {formatCurrency(voidingSale.totalUsd)}
               </span>
               . Se registrará el reverso automático en los movimientos de caja.
@@ -765,7 +765,7 @@ export default function VentasPage() {
                 value={voidReason}
                 onChange={(e) => setVoidReason(e.target.value)}
                 placeholder="Ej. Cambio de equipo, error de cobro, devolución..."
-                className="h-10 w-full rounded-xl border border-[#CBD5E1] px-3 text-xs text-[#141414] focus:border-[#FF4500] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#CBD5E1] px-3 text-xs text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
                 autoFocus
               />
             </div>

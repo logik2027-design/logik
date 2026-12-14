@@ -206,7 +206,7 @@ export default function ReportesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Reportes, Finanzas y Auditoría</h1>
-          <p className="mt-1 text-sm text-[#52524E]">
+          <p className="mt-1 text-sm text-[#4B5550]">
             Módulos administrativos unificados: Resumen, Contable, Fiscal,
             Laboral y Auditoría Semanal (Conteo Ciego + Pareto 80/20).
           </p>
@@ -227,7 +227,7 @@ export default function ReportesPage() {
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex flex-wrap rounded-xl border border-[#D6D6CE] bg-white p-1 print:hidden">
+      <div className="inline-flex flex-wrap rounded-xl border border-[#DCE1DD] bg-white p-1 print:hidden">
         {(
           [
             ["resumen", "Resumen"],
@@ -245,8 +245,8 @@ export default function ReportesPage() {
             className={cn(
               "rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
               tab === id
-                ? "bg-[#141414] text-white"
-                : "text-[#52524E] hover:text-[#141414]"
+                ? "bg-[#090D0B] text-white"
+                : "text-[#4B5550] hover:text-[#090D0B]"
             )}
           >
             {label}
@@ -261,7 +261,7 @@ export default function ReportesPage() {
             <Card padding="md">
               <span className="field-label">Facturación Efectiva</span>
               <p className="kpi-amount mt-2">{formatCurrency(totalRevenue)}</p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 {effectiveSales.length} operaciones válidas
               </p>
             </Card>
@@ -270,7 +270,7 @@ export default function ReportesPage() {
               <p className="kpi-amount mt-2 text-[#047857]">
                 {formatCurrency(netMarginUsd)}
               </p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 Margen bruto − egresos ({formatCurrency(totalExpenses)})
               </p>
             </Card>
@@ -279,16 +279,16 @@ export default function ReportesPage() {
               <p className="kpi-amount mt-2">
                 {formatCurrency(inventoryCapital)}
               </p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 Laptops certificadas + repuestos
               </p>
             </Card>
             <Card padding="md">
               <span className="field-label">Cartera en Taller</span>
-              <p className="kpi-amount mt-2 text-[#FF4500]">
+              <p className="kpi-amount mt-2 text-[#2D5A00]">
                 {formatCurrency(workshopPipelineUsd)}
               </p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 {orders.length} órdenes registradas
               </p>
             </Card>
@@ -308,7 +308,7 @@ export default function ReportesPage() {
               <TableBody>
                 {categoryBreakdown.map((row) => (
                   <TableRow key={row.category}>
-                    <TableCell className="font-semibold text-[#141414]">
+                    <TableCell className="font-semibold text-[#090D0B]">
                       {row.category}
                     </TableCell>
                     <TableCell numeric>{row.skus}</TableCell>
@@ -334,7 +334,7 @@ export default function ReportesPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card padding="lg" className="space-y-4">
             <h2>Estado de Resultados Simplificado (P&amp;L)</h2>
-            <dl className="divide-y divide-[#E5E5E0] text-sm">
+            <dl className="divide-y divide-[#ECEFED] text-sm">
               {[
                 ["Ingresos por Ventas", formatCurrency(totalRevenue)],
                 [
@@ -349,8 +349,8 @@ export default function ReportesPage() {
                   key={label}
                   className="flex items-center justify-between py-2.5"
                 >
-                  <dt className="text-[#52524E]">{label}</dt>
-                  <dd className="font-mono font-semibold tabular-nums text-[#141414]">
+                  <dt className="text-[#4B5550]">{label}</dt>
+                  <dd className="font-mono font-semibold tabular-nums text-[#090D0B]">
                     {val}
                   </dd>
                 </div>
@@ -360,7 +360,7 @@ export default function ReportesPage() {
 
           <Card padding="lg" className="space-y-4">
             <h2>Balance Rápido de Activos</h2>
-            <dl className="divide-y divide-[#E5E5E0] text-sm">
+            <dl className="divide-y divide-[#ECEFED] text-sm">
               {[
                 ["Inventario Físico (Valor Venta)", formatCurrency(inventoryCapital)],
                 [
@@ -379,8 +379,8 @@ export default function ReportesPage() {
                   key={label}
                   className="flex items-center justify-between py-2.5"
                 >
-                  <dt className="text-[#52524E]">{label}</dt>
-                  <dd className="font-mono font-semibold tabular-nums text-[#141414]">
+                  <dt className="text-[#4B5550]">{label}</dt>
+                  <dd className="font-mono font-semibold tabular-nums text-[#090D0B]">
                     {val}
                   </dd>
                 </div>
@@ -398,16 +398,16 @@ export default function ReportesPage() {
             <p className="kpi-amount mt-2">
               {formatCurrency(totalRevenue / 1.16)}
             </p>
-            <p className="font-mono text-xs text-[#52524E] mt-1">
+            <p className="font-mono text-xs text-[#4B5550] mt-1">
               {formatCurrency((totalRevenue / 1.16) * exchangeRate, "VES")}
             </p>
           </Card>
           <Card padding="md">
             <span className="field-label">Débito Fiscal IVA (16%)</span>
-            <p className="kpi-amount mt-2 text-[#FF4500]">
+            <p className="kpi-amount mt-2 text-[#2D5A00]">
               {formatCurrency(ivaDebitoUsd)}
             </p>
-            <p className="font-mono text-xs text-[#52524E] mt-1">
+            <p className="font-mono text-xs text-[#4B5550] mt-1">
               {formatCurrency(ivaDebitoUsd * exchangeRate, "VES")}
             </p>
           </Card>
@@ -416,7 +416,7 @@ export default function ReportesPage() {
             <p className="kpi-amount mt-2 text-[#B45309]">
               {formatCurrency(igtfUsd)}
             </p>
-            <p className="text-xs text-[#52524E] mt-1">
+            <p className="text-xs text-[#4B5550] mt-1">
               Sobre cobros en Efectivo USD
             </p>
           </Card>
@@ -445,16 +445,16 @@ export default function ReportesPage() {
                     : adv.totalUsd * 0.045;
                 return (
                   <TableRow key={adv.id}>
-                    <TableCell className="font-semibold text-[#141414]">
+                    <TableCell className="font-semibold text-[#090D0B]">
                       {adv.name}
                     </TableCell>
-                    <TableCell className="text-xs text-[#52524E]">
+                    <TableCell className="text-xs text-[#4B5550]">
                       {adv.teamId === "taller"
                         ? "Taller & Upgrades"
                         : "Refurbished & Mostrador"}
                     </TableCell>
                     <TableCell numeric>{formatCurrency(base)}</TableCell>
-                    <TableCell numeric className="text-[#FF4500]">
+                    <TableCell numeric className="text-[#2D5A00]">
                       {formatCurrency(comm)}
                     </TableCell>
                     <TableCell numeric className="font-semibold">
@@ -473,10 +473,10 @@ export default function ReportesPage() {
         <div className="space-y-4">
           <Card padding="md" className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <ClipboardCheck className="h-5 w-5 text-[#FF4500]" />
+              <ClipboardCheck className="h-5 w-5 text-[#2D5A00]" />
               <div>
                 <h2>Auditoría Semanal: Conteo Ciego &amp; Pareto 80/20</h2>
-                <p className="text-xs text-[#52524E]">
+                <p className="text-xs text-[#4B5550]">
                   Ingresa el conteo físico en almacén para detectar diferencias
                   en tiempo real sobre los ítems Clase A (80% del capital).
                 </p>
@@ -505,7 +505,7 @@ export default function ReportesPage() {
                   return (
                     <TableRow key={item.id}>
                       <TableCell>
-                        <p className="font-semibold text-xs text-[#141414]">
+                        <p className="font-semibold text-xs text-[#090D0B]">
                           {item.name}
                         </p>
                         <p className="sku-code">{item.sku}</p>
@@ -518,7 +518,7 @@ export default function ReportesPage() {
                           {item.tier}
                         </Badge>
                       </TableCell>
-                      <TableCell numeric className="text-[#52524E]">
+                      <TableCell numeric className="text-[#4B5550]">
                         {item.cumulativePct.toFixed(1)}%
                       </TableCell>
                       <TableCell numeric>{item.stock}</TableCell>
@@ -534,12 +534,12 @@ export default function ReportesPage() {
                               [item.id]: e.target.value,
                             }))
                           }
-                          className="h-8 w-20 rounded-lg border border-[#CBD5E1] bg-white px-2 text-right font-mono text-xs font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
+                          className="h-8 w-20 rounded-lg border border-[#CBD5E1] bg-white px-2 text-right font-mono text-xs font-semibold text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
                         />
                       </TableCell>
                       <TableCell numeric>
                         {diff === null ? (
-                          <span className="text-xs text-[#8A8A84]">
+                          <span className="text-xs text-[#828D87]">
                             Pendiente
                           </span>
                         ) : diff === 0 ? (
@@ -571,17 +571,17 @@ export default function ReportesPage() {
               <p className="kpi-amount mt-2 text-[#B45309]">
                 {formatCurrency(totalCxcUsd)}
               </p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 {cxcSales.length} clientes con saldo pendiente ·{" "}
                 {formatCurrency(totalCxcUsd * exchangeRate, "VES")}
               </p>
             </Card>
             <Card padding="md">
               <span className="field-label">Financiado por Cashea</span>
-              <p className="kpi-amount mt-2 text-[#FF4500]">
+              <p className="kpi-amount mt-2 text-[#2D5A00]">
                 {formatCurrency(totalCasheaFinancedUsd)}
               </p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 {casheaRows.length} órdenes financiadas (Base Precio Regular)
               </p>
             </Card>
@@ -590,7 +590,7 @@ export default function ReportesPage() {
               <p className="kpi-amount mt-2 text-[#BE123C]">
                 -{formatCurrency(totalCasheaDeductibleUsd)}
               </p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 Comisión plataforma ({casheaFeePct}% actual)
               </p>
             </Card>
@@ -599,7 +599,7 @@ export default function ReportesPage() {
               <p className="kpi-amount mt-2 text-[#047857]">
                 {formatCurrency(totalCasheaNetUsd)}
               </p>
-              <p className="text-xs text-[#52524E] mt-1">
+              <p className="text-xs text-[#4B5550] mt-1">
                 {formatCurrency(totalCasheaNetUsd * exchangeRate, "VES")} a BCV
               </p>
             </Card>
@@ -610,7 +610,7 @@ export default function ReportesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2>Cuentas por Cobrar (CxC)</h2>
-                <p className="text-xs text-[#52524E]">
+                <p className="text-xs text-[#4B5550]">
                   Operaciones con abono parcial registradas desde el POS.
                 </p>
               </div>
@@ -635,7 +635,7 @@ export default function ReportesPage() {
                     <TableRow>
                       <TableCell
                         colSpan={6}
-                        className="py-8 text-center text-xs text-[#8A8A84]"
+                        className="py-8 text-center text-xs text-[#828D87]"
                       >
                         No hay Cuentas por Cobrar (CxC) pendientes en este
                         momento.
@@ -647,13 +647,13 @@ export default function ReportesPage() {
                       const paid = Math.max(0, s.totalUsd - pending);
                       return (
                         <TableRow key={s.id}>
-                          <TableCell className="font-mono text-xs font-semibold text-[#FF4500]">
+                          <TableCell className="font-mono text-xs font-semibold text-[#2D5A00]">
                             {s.invoice}
                           </TableCell>
                           <TableCell className="font-mono text-xs text-[#64748B]">
                             {s.date}
                           </TableCell>
-                          <TableCell className="font-semibold text-[#141414]">
+                          <TableCell className="font-semibold text-[#090D0B]">
                             {s.customer}
                           </TableCell>
                           <TableCell numeric>
@@ -682,7 +682,7 @@ export default function ReportesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2>Financiamiento Cashea (Liquidación y Deducibles)</h2>
-                <p className="text-xs text-[#52524E]">
+                <p className="text-xs text-[#4B5550]">
                   Todas las ventas Cashea se calculan a Precio Regular; aquí se
                   desglosa la inicial cobrada, lo financiado por la plataforma,
                   el deducible y el neto por liquidar.
@@ -708,7 +708,7 @@ export default function ReportesPage() {
                     <TableRow>
                       <TableCell
                         colSpan={7}
-                        className="py-8 text-center text-xs text-[#8A8A84]"
+                        className="py-8 text-center text-xs text-[#828D87]"
                       >
                         Aún no hay ventas registradas con Financiamiento Cashea.
                       </TableCell>
@@ -717,25 +717,25 @@ export default function ReportesPage() {
                     casheaRows.map((row) => (
                       <TableRow key={row.sale.id}>
                         <TableCell>
-                          <p className="font-mono text-xs font-semibold text-[#141414]">
+                          <p className="font-mono text-xs font-semibold text-[#090D0B]">
                             {row.sale.invoice}
                           </p>
                           {row.sale.casheaOrderCode && (
-                            <p className="font-mono text-[10px] text-[#FF4500]">
+                            <p className="font-mono text-[10px] text-[#2D5A00]">
                               {row.sale.casheaOrderCode}
                             </p>
                           )}
                         </TableCell>
-                        <TableCell className="font-semibold text-[#141414]">
+                        <TableCell className="font-semibold text-[#090D0B]">
                           {row.sale.customer}
                         </TableCell>
                         <TableCell numeric>
                           {formatCurrency(row.sale.totalUsd)}
                         </TableCell>
-                        <TableCell numeric className="text-[#52524E]">
+                        <TableCell numeric className="text-[#4B5550]">
                           {formatCurrency(row.downPaymentUsd)}
                         </TableCell>
-                        <TableCell numeric className="font-semibold text-[#FF4500]">
+                        <TableCell numeric className="font-semibold text-[#2D5A00]">
                           {formatCurrency(row.financedUsd)}
                         </TableCell>
                         <TableCell numeric className="text-[#BE123C]">

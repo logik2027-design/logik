@@ -20,8 +20,8 @@ const statusStyles: Record<
   { container: string; dot: string }
 > = {
   Recibido: {
-    container: "bg-[#E5E5E0] text-[#334155] border-[#CBD5E1]",
-    dot: "bg-[#52524E]",
+    container: "bg-[#ECEFED] text-[#334155] border-[#CBD5E1]",
+    dot: "bg-[#4B5550]",
   },
   "En Diagnóstico": {
     container: "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]",
@@ -32,19 +32,19 @@ const statusStyles: Record<
     dot: "bg-[#B45309]",
   },
   "En Reparación": {
-    container: "bg-[#FFF0EB] text-[#FF4500] border-[#FFCCBA]",
-    dot: "bg-[#FF4500]",
+    container: "bg-[#F2FFD6] text-[#2D5A00] border-[#C6EB73]",
+    dot: "bg-[#B6FF00]",
   },
   "Control de Calidad": {
-    container: "bg-[#FFF0EB] text-[#FF4500] border-[#FFCCBA]",
-    dot: "bg-[#FF4500]",
+    container: "bg-[#F2FFD6] text-[#2D5A00] border-[#C6EB73]",
+    dot: "bg-[#B6FF00]",
   },
   "Listo para Entrega": {
     container: "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]",
     dot: "bg-[#047857]",
   },
   Entregado: {
-    container: "bg-[#E5E5E0] text-[#334155] border-[#CBD5E1]",
+    container: "bg-[#ECEFED] text-[#334155] border-[#CBD5E1]",
     dot: "bg-[#334155]",
   },
 };

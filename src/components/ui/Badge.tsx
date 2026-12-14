@@ -19,8 +19,8 @@ const variantClasses: Record<BadgeVariant, string> = {
   warning: "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]",
   danger: "bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]",
   info: "bg-[#F0F9FF] text-[#0369A1] border-[#BAE6FD]",
-  brand: "bg-[#FFF0EB] text-[#FF4500] border-[#FFCCBA]",
-  neutral: "bg-[#E5E5E0] text-[#52524E] border-[#D6D6CE]",
+  brand: "bg-[#F2FFD6] text-[#2D5A00] border-[#C6EB73]",
+  neutral: "bg-[#ECEFED] text-[#4B5550] border-[#DCE1DD]",
 };
 
 const dotClasses: Record<BadgeVariant, string> = {

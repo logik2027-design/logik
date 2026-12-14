@@ -112,9 +112,9 @@ export default function CatalogoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F4F0] flex flex-col">
+    <div className="min-h-screen bg-[#F7F8F7] flex flex-col">
       {/* Public Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[#D6D6CE] bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#DCE1DD] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/catalogo" className="flex items-center">
             <LogikLogo theme="light" size="sm" />
@@ -123,13 +123,13 @@ export default function CatalogoPage() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/seguimiento/LGK-ST-0148"
-              className="hidden sm:inline-flex text-xs font-semibold text-[#52524E] hover:text-[#141414] transition-colors px-2 py-1"
+              className="hidden sm:inline-flex text-xs font-semibold text-[#4B5550] hover:text-[#090D0B] transition-colors px-2 py-1"
             >
               Seguir mi Orden
             </Link>
             <Link
               href="/taller"
-              className="text-xs font-semibold text-[#52524E] hover:text-[#FF4500] transition-colors px-2 py-1"
+              className="text-xs font-semibold text-[#4B5550] hover:text-[#2D5A00] transition-colors px-2 py-1"
             >
               Panel Interno
             </Link>
@@ -148,10 +148,10 @@ export default function CatalogoPage() {
       </header>
 
       {/* Hero Industrial Suizo */}
-      <section className="bg-[#141414] text-white border-b border-[#2E2E2B]">
+      <section className="bg-[#090D0B] text-white border-b border-[#222B26]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="max-w-3xl space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#FF4500]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#2D5A00]">
               LogiK · Catálogo Certificado
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
@@ -165,8 +165,8 @@ export default function CatalogoPage() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#2E2E2B] bg-[#1C1C1A] p-4 flex items-start gap-3">
-              <ClipboardCheck className="h-5 w-5 text-[#FF4500] shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-[#222B26] bg-[#121815] p-4 flex items-start gap-3">
+              <ClipboardCheck className="h-5 w-5 text-[#2D5A00] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">
                   Checklist de 10 puntos
@@ -176,8 +176,8 @@ export default function CatalogoPage() {
                 </p>
               </div>
             </div>
-            <div className="rounded-xl border border-[#2E2E2B] bg-[#1C1C1A] p-4 flex items-start gap-3">
-              <ShieldCheck className="h-5 w-5 text-[#FF4500] shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-[#222B26] bg-[#121815] p-4 flex items-start gap-3">
+              <ShieldCheck className="h-5 w-5 text-[#2D5A00] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">
                   Garantía escrita 6 meses
@@ -187,8 +187,8 @@ export default function CatalogoPage() {
                 </p>
               </div>
             </div>
-            <div className="rounded-xl border border-[#2E2E2B] bg-[#1C1C1A] p-4 flex items-start gap-3">
-              <Cpu className="h-5 w-5 text-[#FF4500] shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-[#222B26] bg-[#121815] p-4 flex items-start gap-3">
+              <Cpu className="h-5 w-5 text-[#2D5A00] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">
                   Asesoría sin presión
@@ -217,7 +217,7 @@ export default function CatalogoPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[#52524E]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[#4B5550]">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 {filtered.length} de {CERTIFIED_LAPTOPS.length} equipos
               </span>
@@ -230,7 +230,7 @@ export default function CatalogoPage() {
                     setRamFilter("Todas");
                     setUseCaseFilter("Todos");
                   }}
-                  className="font-semibold text-[#FF4500] hover:underline"
+                  className="font-semibold text-[#2D5A00] hover:underline"
                 >
                   Limpiar filtros
                 </button>
@@ -242,7 +242,7 @@ export default function CatalogoPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 border-t border-[#E5E5E0] pt-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 border-t border-[#ECEFED] pt-4 md:grid-cols-3">
             {/* Grado */}
             <div className="space-y-1.5">
               <span className="field-label block">Grado Estético</span>
@@ -255,8 +255,8 @@ export default function CatalogoPage() {
                     className={cn(
                       "rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors",
                       gradeFilter === grade
-                        ? "border-[#FF4500] bg-[#FFF0EB] text-[#FF4500]"
-                        : "border-[#D6D6CE] bg-white text-[#52524E] hover:border-[#141414]/30"
+                        ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
+                        : "border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#090D0B]/30"
                     )}
                   >
                     {grade}
@@ -277,8 +277,8 @@ export default function CatalogoPage() {
                     className={cn(
                       "rounded-full border px-2.5 py-1 font-mono text-xs font-semibold transition-colors",
                       ramFilter === ram
-                        ? "border-[#FF4500] bg-[#FFF0EB] text-[#FF4500]"
-                        : "border-[#D6D6CE] bg-white text-[#52524E] hover:border-[#141414]/30"
+                        ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
+                        : "border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#090D0B]/30"
                     )}
                   >
                     {ram === "Todas" ? "Todas" : `${ram}GB`}
@@ -299,8 +299,8 @@ export default function CatalogoPage() {
                     className={cn(
                       "rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors",
                       useCaseFilter === uc
-                        ? "border-[#FF4500] bg-[#FFF0EB] text-[#FF4500]"
-                        : "border-[#D6D6CE] bg-white text-[#52524E] hover:border-[#141414]/30"
+                        ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
+                        : "border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#090D0B]/30"
                     )}
                   >
                     {uc}
@@ -315,7 +315,7 @@ export default function CatalogoPage() {
         {filtered.length === 0 ? (
           <Card padding="lg" className="text-center py-14 space-y-3">
             <h2>No encontramos equipos con esos filtros</h2>
-            <p className="text-sm text-[#52524E]">
+            <p className="text-sm text-[#4B5550]">
               Prueba ampliando la selección o escríbenos para verificar stock
               entrante en laboratorio.
             </p>
@@ -346,18 +346,18 @@ export default function CatalogoPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <p className="font-mono text-[11px] text-[#8A8A84]">
+                      <p className="font-mono text-[11px] text-[#828D87]">
                         {laptop.sku} · {laptop.useCase}
                       </p>
                       <Link
                         href={`/catalogo/${laptop.slug}`}
                         className="block group"
                       >
-                        <h2 className="font-display text-lg font-extrabold tracking-tight text-[#141414] group-hover:text-[#FF4500] transition-colors">
+                        <h2 className="font-display text-lg font-extrabold tracking-tight text-[#090D0B] group-hover:text-[#2D5A00] transition-colors">
                           {laptop.brand} {laptop.model}
                         </h2>
                       </Link>
-                      <p className="text-xs leading-relaxed text-[#52524E]">
+                      <p className="text-xs leading-relaxed text-[#4B5550]">
                         {laptop.tagline}
                       </p>
                     </div>
@@ -370,19 +370,19 @@ export default function CatalogoPage() {
                     />
                   </div>
 
-                  <div className="space-y-4 border-t border-[#E5E5E0] pt-4">
+                  <div className="space-y-4 border-t border-[#ECEFED] pt-4">
                     <div className="flex items-baseline justify-between gap-2">
                       <div>
                         <span className="field-label block">Contado</span>
-                        <p className="font-mono text-2xl font-semibold tabular-nums text-[#141414]">
+                        <p className="font-mono text-2xl font-semibold tabular-nums text-[#090D0B]">
                           {formatCurrency(laptop.priceUsd)}
                         </p>
                       </div>
                       <div className="text-right">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#FF4500] block">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2D5A00] block">
                           Cashea Inicial
                         </span>
-                        <span className="font-mono text-xs font-semibold tabular-nums text-[#52524E]">
+                        <span className="font-mono text-xs font-semibold tabular-nums text-[#4B5550]">
                           {formatCurrency(casheaDownPayment)}
                         </span>
                       </div>
@@ -421,8 +421,8 @@ export default function CatalogoPage() {
       </main>
 
       {/* Clean Footer */}
-      <footer className="border-t border-[#D6D6CE] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 text-xs text-[#52524E]">
+      <footer className="border-t border-[#DCE1DD] bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 text-xs text-[#4B5550]">
           <div className="flex items-center gap-3">
             <LogikLogo theme="light" size="sm" />
             <span>· Tecnología con criterio</span>

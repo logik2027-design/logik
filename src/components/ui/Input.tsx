@@ -34,7 +34,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-semibold uppercase tracking-wider text-[#52524E]"
+            className="block text-xs font-semibold uppercase tracking-wider text-[#4B5550]"
           >
             {label}
           </label>
@@ -42,7 +42,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
         <div className="relative flex items-center">
           {leftIcon && (
-            <span className="pointer-events-none absolute left-3.5 flex items-center text-[#8A8A84]">
+            <span className="pointer-events-none absolute left-3.5 flex items-center text-[#828D87]">
               {leftIcon}
             </span>
           )}
@@ -51,9 +51,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              "w-full rounded-xl border border-[#CBD5E1] bg-white text-sm text-[#141414] placeholder:text-[#8A8A84] transition-all duration-150",
-              "focus:outline-none focus:ring-2 focus:ring-[#FF4500]/15 focus:border-[#FF4500]",
-              "disabled:cursor-not-allowed disabled:bg-[#E5E5E0] disabled:text-[#8A8A84]",
+              "w-full rounded-xl border border-[#CBD5E1] bg-white text-sm text-[#090D0B] placeholder:text-[#828D87] transition-all duration-150",
+              "focus:outline-none focus:ring-2 focus:ring-[#B6FF00]/15 focus:border-[#B6FF00]",
+              "disabled:cursor-not-allowed disabled:bg-[#ECEFED] disabled:text-[#828D87]",
               inputSize === "search" ? "h-11" : "h-11",
               leftIcon ? "pl-10" : "px-3.5",
               rightElement ? "pr-12" : "pr-3.5",
@@ -74,7 +74,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {error ? (
           <p className="text-xs font-medium text-[#BE123C]">{error}</p>
         ) : hint ? (
-          <p className="text-xs text-[#52524E]">{hint}</p>
+          <p className="text-xs text-[#4B5550]">{hint}</p>
         ) : null}
       </div>
     );

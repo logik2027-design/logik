@@ -4,29 +4,30 @@
 
 :root {
   /* ========================================================================
-     SISTEMA INDUSTRIAL SUIZO LOGIK — REGLA 60-30-10
+     LABORATORIO DE PRECISIÓN LOGIK — NEGRO PROFUNDO + BLANCO + LIMA ÁCIDO
      ======================================================================== */
 
-  /* 60% Base Clara y Aireada */
-  --logik-bg: #F4F4F0;
+  /* Modo Claro Operativo (Base Aireada) */
+  --logik-bg: #F7F8F7;
   --logik-surface: #FFFFFF;
-  --logik-subtle: #E5E5E0;
-  --logik-border: #D6D6CE;
+  --logik-subtle: #ECEFED;
+  --logik-border: #DCE1DD;
 
-  /* 30% Autoridad y Contraste (Sidebar, Textos y Modo TV) */
-  --logik-ink: #141414;
-  --logik-surface-dark: #1C1C1A;
-  --logik-border-dark: #2E2E2B;
-  --text-primary: #141414;
-  --text-secondary: #52524E;
-  --text-muted: #8A8A84;
+  /* Negro Profundo (Sidebar, Cabeceras, Login, Modo TV y Alto Contraste) */
+  --logik-ink: #090D0B;
+  --logik-surface-dark: #121815;
+  --logik-border-dark: #222B26;
+  --text-primary: #090D0B;
+  --text-secondary: #4B5550;
+  --text-muted: #828D87;
 
-  /* 10% Acento Oficial (Naranja Señal LogiK) */
-  --logik-accent: #FF4500;
-  --logik-accent-hover: #E03D00;
-  --logik-accent-soft: #FFF0EB;
+  /* 10% Acento Oficial — Lima Ácido */
+  --logik-accent: #B6FF00;
+  --logik-accent-hover: #A1E600;
+  --logik-accent-soft: #F2FFD6;
+  --logik-accent-text-on-light: #2D5A00;
 
-  /* Aliases de compatibilidad semántica */
+  /* Aliases semánticos de compatibilidad */
   --logik-white: var(--logik-surface);
   --logik-ice: var(--logik-bg);
   --logik-black: var(--logik-ink);
@@ -44,7 +45,7 @@
   --brand-hover: var(--logik-accent-hover);
   --brand-soft: var(--logik-accent-soft);
   --border-default: var(--logik-border);
-  --border-focus: var(--logik-accent);
+  --border-focus: var(--logik-accent-text-on-light);
 
   /* Estados Semánticos (Taller e Inventario) */
   --status-success-text: #047857;
@@ -55,17 +56,17 @@
   --status-warning-bg: #FFFBEB;
   --status-warning-border: #FDE68A;
 
-  --status-process-text: #FF4500;
-  --status-process-bg: #FFF0EB;
-  --status-process-border: #FFCCBA;
+  --status-process-text: #2D5A00;
+  --status-process-bg: #F2FFD6;
+  --status-process-border: #C6EB73;
 
   --status-danger-text: #BE123C;
   --status-danger-bg: #FFF1F2;
   --status-danger-border: #FECDD3;
 
-  --status-archived-text: #52524E;
-  --status-archived-bg: #E5E5E0;
-  --status-archived-border: #D6D6CE;
+  --status-archived-text: #4B5550;
+  --status-archived-bg: #ECEFED;
+  --status-archived-border: #DCE1DD;
 }
 
 @layer base {
@@ -83,15 +84,15 @@
   }
 
   h1 {
-    @apply font-display text-2xl font-bold tracking-tight text-[#141414];
+    @apply font-display text-2xl font-bold tracking-tight text-[#090D0B];
   }
 
   h2 {
-    @apply font-display text-base font-bold tracking-tight text-[#141414];
+    @apply font-display text-base font-bold tracking-tight text-[#090D0B];
   }
 
   h3 {
-    @apply font-display text-sm font-semibold tracking-tight text-[#141414];
+    @apply font-display text-sm font-semibold tracking-tight text-[#090D0B];
   }
 }
 
@@ -101,20 +102,20 @@
   }
 
   .kpi-amount {
-    @apply font-mono text-3xl font-semibold tracking-tight tabular-nums text-[#141414];
+    @apply font-mono text-3xl font-semibold tracking-tight tabular-nums text-[#090D0B];
   }
 
   .field-label {
-    @apply text-xs font-semibold uppercase tracking-wider text-[#52524E];
+    @apply text-xs font-semibold uppercase tracking-wider text-[#4B5550];
   }
 
   .sku-code {
-    @apply font-mono text-xs tabular-nums text-[#52524E];
+    @apply font-mono text-xs tabular-nums text-[#4B5550];
   }
 
   .panel-surface {
-    @apply rounded-2xl border border-[#D6D6CE] bg-white;
-    box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 4px 16px -4px rgba(20, 20, 20, 0.06);
+    @apply rounded-2xl border border-[#DCE1DD] bg-white;
+    box-shadow: 0 1px 2px rgba(9, 13, 11, 0.04), 0 4px 16px -4px rgba(9, 13, 11, 0.06);
   }
 }
 
@@ -137,12 +138,12 @@ table a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(138, 138, 132, 0.45);
+  background: rgba(130, 141, 135, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(82, 82, 78, 0.7);
+  background: rgba(75, 85, 80, 0.7);
 }
 
 /* ==========================================================================
@@ -162,7 +163,7 @@ table a {
   html,
   body {
     background: #FFFFFF !important;
-    color: #141414 !important;
+    color: #090D0B !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;

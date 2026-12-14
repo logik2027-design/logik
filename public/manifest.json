@@ -1,12 +1,12 @@
 {
   "name": "LogiK — Tecnología con Criterio",
   "short_name": "LogiK",
-  "description": "Plataforma ERP, POS, Servicio Técnico y Finanzas de LogiK.",
+  "description": "Laboratorio de Precisión LogiK: ERP, POS, Servicio Técnico y Finanzas.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F4F4F0",
-  "theme_color": "#141414",
+  "background_color": "#F7F8F7",
+  "theme_color": "#090D0B",
   "lang": "es-VE",
   "categories": ["business", "finance", "productivity"],
   "icons": [

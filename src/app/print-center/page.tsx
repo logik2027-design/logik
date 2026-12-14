@@ -217,11 +217,11 @@ export default function PrintCenterPage() {
   return (
     <div className="space-y-6 print:space-y-0">
       {/* Control Toolbar (Oculta al imprimir) */}
-      <div className="print:hidden rounded-2xl border border-[#D6D6CE] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(10,10,10,0.04)] space-y-4">
+      <div className="print:hidden rounded-2xl border border-[#DCE1DD] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(10,10,10,0.04)] space-y-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h1>Centro de Impresión LogiK</h1>
-            <p className="mt-0.5 text-sm text-[#52524E]">
+            <p className="mt-0.5 text-sm text-[#4B5550]">
               Formatos oficiales optimizados para impresión láser B/N o color en
               A4 y Media Carta.
             </p>
@@ -230,7 +230,7 @@ export default function PrintCenterPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Selector de tamaño de papel */}
             <div
-              className="inline-flex rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-1"
+              className="inline-flex rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-1"
               role="group"
               aria-label="Tamaño de papel"
             >
@@ -240,8 +240,8 @@ export default function PrintCenterPage() {
                 className={cn(
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-all",
                   paperSize === "A4"
-                    ? "bg-[#141414] text-white"
-                    : "text-[#52524E] hover:text-[#141414]"
+                    ? "bg-[#090D0B] text-white"
+                    : "text-[#4B5550] hover:text-[#090D0B]"
                 )}
               >
                 A4 (210×297mm)
@@ -252,8 +252,8 @@ export default function PrintCenterPage() {
                 className={cn(
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-all",
                   paperSize === "HALF_LETTER"
-                    ? "bg-[#141414] text-white"
-                    : "text-[#52524E] hover:text-[#141414]"
+                    ? "bg-[#090D0B] text-white"
+                    : "text-[#4B5550] hover:text-[#090D0B]"
                 )}
               >
                 Media Carta (140×216mm)
@@ -268,7 +268,7 @@ export default function PrintCenterPage() {
         </div>
 
         {/* Pestañas de documentos + Toggle Doble Copia */}
-        <div className="flex flex-col gap-3 border-t border-[#E5E5E0] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-[#ECEFED] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2" role="tablist">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -283,8 +283,8 @@ export default function PrintCenterPage() {
                   className={cn(
                     "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all",
                     isSelected
-                      ? "border-[#FF4500] bg-[#FFF0EB] text-[#FF4500]"
-                      : "border-[#D6D6CE] bg-white text-[#52524E] hover:bg-[#F4F4F0] hover:text-[#141414]"
+                      ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
+                      : "border-[#DCE1DD] bg-white text-[#4B5550] hover:bg-[#F7F8F7] hover:text-[#090D0B]"
                   )}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -295,22 +295,22 @@ export default function PrintCenterPage() {
           </div>
 
           {activeTab === "intake" && paperSize === "A4" && (
-            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] px-3 py-2 text-xs font-semibold text-[#141414] select-none">
+            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-2 text-xs font-semibold text-[#090D0B] select-none">
               <input
                 type="checkbox"
                 checked={dualCopy}
                 onChange={(e) => setDualCopy(e.target.checked)}
-                className="h-4 w-4 rounded border-[#CBD5E1] accent-[#FF4500]"
+                className="h-4 w-4 rounded border-[#CBD5E1] accent-[#B6FF00]"
               />
-              <Copy className="h-3.5 w-3.5 text-[#FF4500]" />
+              <Copy className="h-3.5 w-3.5 text-[#2D5A00]" />
               <span>Modo Doble Copia (Original Taller / Copia Cliente)</span>
             </label>
           )}
         </div>
       </div>
 
-      {/* Área de Simulación Visual de Hoja (Fondo #E5E5E0 en pantalla, puro #FFFFFF al imprimir) */}
-      <div className="rounded-2xl border border-[#D6D6CE] bg-[#E5E5E0] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0 print:overflow-visible">
+      {/* Área de Simulación Visual de Hoja (Fondo #ECEFED en pantalla, puro #FFFFFF al imprimir) */}
+      <div className="rounded-2xl border border-[#DCE1DD] bg-[#ECEFED] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0 print:overflow-visible">
         <div className="mx-auto w-fit print:w-auto">
           {activeTab === "delivery_note" && (
             <DeliveryNotePrint

@@ -185,7 +185,7 @@ export default function ConfiguracionPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Configuración y Permisos · LogiK</h1>
-          <p className="mt-1 text-sm text-[#52524E]">
+          <p className="mt-1 text-sm text-[#4B5550]">
             Control granular de accesos (Ver / Editar) persistido en Supabase
             JSONB, tasa BCV y parámetros de tienda.
           </p>
@@ -208,15 +208,15 @@ export default function ConfiguracionPage() {
 
       {/* Tabs + Active Role Preview Switcher */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-xl border border-[#D6D6CE] bg-white p-1">
+        <div className="inline-flex rounded-xl border border-[#DCE1DD] bg-white p-1">
           <button
             type="button"
             onClick={() => setActiveTab("permisos")}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
               activeTab === "permisos"
-                ? "bg-[#141414] text-white"
-                : "text-[#52524E] hover:text-[#141414]"
+                ? "bg-[#090D0B] text-white"
+                : "text-[#4B5550] hover:text-[#090D0B]"
             )}
           >
             <Shield className="h-3.5 w-3.5" />
@@ -228,8 +228,8 @@ export default function ConfiguracionPage() {
             className={cn(
               "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
               activeTab === "general"
-                ? "bg-[#141414] text-white"
-                : "text-[#52524E] hover:text-[#141414]"
+                ? "bg-[#090D0B] text-white"
+                : "text-[#4B5550] hover:text-[#090D0B]"
             )}
           >
             <Database className="h-3.5 w-3.5" />
@@ -237,13 +237,13 @@ export default function ConfiguracionPage() {
           </button>
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-[#D6D6CE] bg-white px-3 py-1.5 text-xs">
-          <Users className="h-3.5 w-3.5 text-[#FF4500]" />
-          <span className="font-medium text-[#52524E]">Probar como:</span>
+        <div className="flex items-center gap-2 rounded-xl border border-[#DCE1DD] bg-white px-3 py-1.5 text-xs">
+          <Users className="h-3.5 w-3.5 text-[#2D5A00]" />
+          <span className="font-medium text-[#4B5550]">Probar como:</span>
           <select
             value={currentUser.id}
             onChange={(e) => setCurrentUserId(e.target.value)}
-            className="bg-transparent font-semibold text-[#141414] focus:outline-none"
+            className="bg-transparent font-semibold text-[#090D0B] focus:outline-none"
           >
             {users.map((u) => (
               <option key={u.id} value={u.id}>
@@ -269,16 +269,16 @@ export default function ConfiguracionPage() {
                   className={cn(
                     "w-full text-left rounded-2xl border p-4 transition-all",
                     isSelected
-                      ? "border-[#FF4500] bg-white shadow-[0_2px_10px_rgba(255, 69, 0,0.08)]"
-                      : "border-[#D6D6CE] bg-white hover:border-[#FF4500]/40"
+                      ? "border-[#B6FF00] bg-white shadow-[0_2px_10px_rgba(182, 255, 0,0.08)]"
+                      : "border-[#DCE1DD] bg-white hover:border-[#B6FF00]/40"
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <p className="font-display text-sm font-bold text-[#141414]">
+                      <p className="font-display text-sm font-bold text-[#090D0B]">
                         {user.name}
                       </p>
-                      <p className="text-xs text-[#52524E]">{user.area}</p>
+                      <p className="text-xs text-[#4B5550]">{user.area}</p>
                     </div>
                     <Badge
                       variant={user.role === "Admin" ? "brand" : "neutral"}
@@ -286,7 +286,7 @@ export default function ConfiguracionPage() {
                       {user.role}
                     </Badge>
                   </div>
-                  <p className="mt-2 font-mono text-[11px] text-[#8A8A84]">
+                  <p className="mt-2 font-mono text-[11px] text-[#828D87]">
                     {user.permissions.length} permisos activos (JSONB)
                   </p>
                 </button>
@@ -296,15 +296,15 @@ export default function ConfiguracionPage() {
 
           {/* Matrix Table */}
           <Card padding="lg" className="lg:col-span-8 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E0] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECEFED] pb-3">
               <div>
                 <h2>
                   Permisos de {selectedUser.name}{" "}
-                  <span className="text-[#52524E] font-normal">
+                  <span className="text-[#4B5550] font-normal">
                     ({selectedUser.role})
                   </span>
                 </h2>
-                <p className="text-xs text-[#52524E] mt-0.5">
+                <p className="text-xs text-[#4B5550] mt-0.5">
                   Activar <strong>Editar</strong> habilita automáticamente{" "}
                   <strong>Ver</strong>. Los cambios se guardan al instante en
                   Supabase.
@@ -315,7 +315,7 @@ export default function ConfiguracionPage() {
               </Badge>
             </div>
 
-            <div className="divide-y divide-[#E5E5E0]">
+            <div className="divide-y divide-[#ECEFED]">
               {LOGIK_PERMISSION_MODULES.map((mod) => {
                 const isAdmin = selectedUser.role === "Admin";
                 const hasView =
@@ -329,16 +329,16 @@ export default function ConfiguracionPage() {
                     className="flex items-center justify-between gap-4 py-2.5"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[#141414]">
+                      <p className="text-sm font-semibold text-[#090D0B]">
                         {mod.label}
                       </p>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#8A8A84]">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#828D87]">
                         {mod.group} · {mod.key}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#141414] select-none">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#090D0B] select-none">
                         <input
                           type="checkbox"
                           checked={hasView}
@@ -350,13 +350,13 @@ export default function ConfiguracionPage() {
                               "view"
                             )
                           }
-                          className="h-4 w-4 rounded border-[#CBD5E1] accent-[#FF4500]"
+                          className="h-4 w-4 rounded border-[#CBD5E1] accent-[#B6FF00]"
                         />
                         Ver
                       </label>
 
                       {mod.supportsEdit ? (
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#FF4500] select-none w-16">
+                        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#2D5A00] select-none w-16">
                           <input
                             type="checkbox"
                             checked={hasEdit}
@@ -368,12 +368,12 @@ export default function ConfiguracionPage() {
                                 "edit"
                               )
                             }
-                            className="h-4 w-4 rounded border-[#CBD5E1] accent-[#FF4500]"
+                            className="h-4 w-4 rounded border-[#CBD5E1] accent-[#B6FF00]"
                           />
                           Editar
                         </label>
                       ) : (
-                        <span className="w-16 text-[11px] text-[#8A8A84]">
+                        <span className="w-16 text-[11px] text-[#828D87]">
                           Solo ver
                         </span>
                       )}
@@ -393,7 +393,7 @@ export default function ConfiguracionPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2>Tasas Automáticas y Recargo Precio Regular</h2>
-                <p className="text-xs text-[#52524E] mt-0.5">
+                <p className="text-xs text-[#4B5550] mt-0.5">
                   BCV aplica la tasa del día de lunes a viernes y la del
                   siguiente día hábil en sábado y domingo. USDT se sincroniza
                   automáticamente.
@@ -427,27 +427,27 @@ export default function ConfiguracionPage() {
 
             {/* Tarjetas de estado en vivo */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-3">
+              <div className="rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-3">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
                   BCV Vigente
                 </p>
-                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#141414]">
+                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#090D0B]">
                   Bs. {exchangeRate.toFixed(2)}
                 </p>
-                <p className="mt-1 text-[10.5px] text-[#52524E]">
+                <p className="mt-1 text-[10.5px] text-[#4B5550]">
                   {bcvRuleLabel}
                   {bcvEffectiveDate ? ` (${bcvEffectiveDate})` : ""}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-3">
+              <div className="rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-3">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
                   USDT Automático
                 </p>
-                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#FF4500]">
+                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#2D5A00]">
                   {usdtRate > 0 ? `Bs. ${usdtRate.toFixed(2)}` : "Sincronizando"}
                 </p>
-                <p className="mt-1 text-[10.5px] text-[#52524E]">
+                <p className="mt-1 text-[10.5px] text-[#4B5550]">
                   {usdtSource}
                   {liveSpreadPct !== null
                     ? ` · Brecha ${liveSpreadPct > 0 ? "+" : ""}${liveSpreadPct}%`
@@ -455,14 +455,14 @@ export default function ConfiguracionPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#FF4500]/20 bg-[#FFF0EB]/60 p-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#FF4500]">
+              <div className="rounded-xl border border-[#B6FF00]/20 bg-[#F2FFD6]/60 p-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#2D5A00]">
                   Recargo Regular
                 </p>
-                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#141414]">
+                <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#090D0B]">
                   +{effectiveSurcharge}%
                 </p>
-                <p className="mt-1 text-[10.5px] text-[#52524E]">
+                <p className="mt-1 text-[10.5px] text-[#4B5550]">
                   {autoSpread && rawAutoSurcharge !== null
                     ? `Base ${rawAutoSurcharge}% → Escalón 5 en 5 (piso 30%)`
                     : "Aplicado en POS y Cotizaciones"}
@@ -472,23 +472,23 @@ export default function ConfiguracionPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               {/* Toggle cálculo automático Regular desde brecha USDT/BCV */}
-              <div className="flex flex-col gap-2 rounded-xl border border-[#FF4500]/20 bg-[#FFF0EB]/40 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-2 rounded-xl border border-[#B6FF00]/20 bg-[#F2FFD6]/40 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs font-bold text-[#141414]">
+                  <p className="text-xs font-bold text-[#090D0B]">
                     Recargo Regular automático desde brecha USDT / BCV
                   </p>
-                  <p className="text-[11px] text-[#52524E]">
+                  <p className="text-[11px] text-[#4B5550]">
                     Cuando está activo, el Precio Regular se recalcula
                     automáticamente con la diferencia real entre USDT y BCV más
                     el margen adicional que indiques.
                   </p>
                 </div>
-                <label className="inline-flex cursor-pointer items-center gap-2 shrink-0 text-xs font-semibold text-[#FF4500]">
+                <label className="inline-flex cursor-pointer items-center gap-2 shrink-0 text-xs font-semibold text-[#2D5A00]">
                   <input
                     type="checkbox"
                     checked={autoSpread}
                     onChange={(e) => setAutoSpread(e.target.checked)}
-                    className="h-4 w-4 rounded border-[#CBD5E1] accent-[#FF4500]"
+                    className="h-4 w-4 rounded border-[#CBD5E1] accent-[#B6FF00]"
                   />
                   {autoSpread ? "Automático" : "Manual"}
                 </label>
@@ -539,7 +539,7 @@ export default function ConfiguracionPage() {
                       <button
                         type="button"
                         onClick={() => setSurchargeValue(String(liveSpreadPct))}
-                        className="text-[11px] font-semibold text-[#FF4500] hover:underline"
+                        className="text-[11px] font-semibold text-[#2D5A00] hover:underline"
                       >
                         Copiar brecha real USDT/BCV ({liveSpreadPct}%)
                       </button>
@@ -565,34 +565,34 @@ export default function ConfiguracionPage() {
               </div>
 
               {/* Simulador de 3 Modalidades */}
-              <div className="rounded-xl border border-[#D6D6CE] bg-white p-3.5 text-xs space-y-2">
-                <p className="font-semibold text-[#141414]">
+              <div className="rounded-xl border border-[#DCE1DD] bg-white p-3.5 text-xs space-y-2">
+                <p className="font-semibold text-[#090D0B]">
                   Simulador de cálculo (ejemplo equipo ${sampleDivisas}.00 Divisas)
                 </p>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 font-mono tabular-nums text-[#52524E]">
-                  <div className="rounded-lg bg-[#F4F4F0] p-2.5">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 font-mono tabular-nums text-[#4B5550]">
+                  <div className="rounded-lg bg-[#F7F8F7] p-2.5">
                     <p className="text-[10px] uppercase text-[#64748B]">Divisas</p>
-                    <p className="text-sm font-bold text-[#141414]">
+                    <p className="text-sm font-bold text-[#090D0B]">
                       ${sampleDivisas.toFixed(2)}
                     </p>
                     <p className="text-[10px]">Efectivo USD / Zelle</p>
                   </div>
-                  <div className="rounded-lg bg-[#FFF0EB]/60 p-2.5">
-                    <p className="text-[10px] uppercase text-[#FF4500]">
+                  <div className="rounded-lg bg-[#F2FFD6]/60 p-2.5">
+                    <p className="text-[10px] uppercase text-[#2D5A00]">
                       Regular (+{effectiveSurcharge}%)
                     </p>
-                    <p className="text-sm font-bold text-[#FF4500]">
+                    <p className="text-sm font-bold text-[#2D5A00]">
                       ${sampleRegularUsd.toFixed(2)}
                     </p>
-                    <p className="text-[10px] text-[#141414]">
+                    <p className="text-[10px] text-[#090D0B]">
                       Bs. {sampleRegularBs.toLocaleString("es-VE", { minimumFractionDigits: 2 })}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-[#F4F4F0] p-2.5">
+                  <div className="rounded-lg bg-[#F7F8F7] p-2.5">
                     <p className="text-[10px] uppercase text-[#64748B]">
                       Cashea (Regular)
                     </p>
-                    <p className="text-sm font-bold text-[#141414]">
+                    <p className="text-sm font-bold text-[#090D0B]">
                       ${sampleCasheaUsd.toFixed(2)}
                     </p>
                     <p className="text-[10px]">
@@ -633,7 +633,7 @@ export default function ConfiguracionPage() {
                   Guardar Parámetros y Recargo
                 </Button>
                 {ratesUpdatedAt && (
-                  <span className="font-mono text-[10.5px] text-[#8A8A84]">
+                  <span className="font-mono text-[10.5px] text-[#828D87]">
                     Última sync ({bcvSource}):{" "}
                     {new Date(ratesUpdatedAt).toLocaleTimeString("es-VE")}
                   </span>
@@ -645,23 +645,23 @@ export default function ConfiguracionPage() {
           <Card padding="lg" className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Database className="h-4 w-4 text-[#FF4500]" />
+                <Database className="h-4 w-4 text-[#2D5A00]" />
                 <h2>Estado Supabase PostgreSQL</h2>
               </div>
               <Badge variant={isSupabaseConfigured ? "success" : "warning"}>
                 {isSupabaseConfigured ? "Supabase Live" : "Modo Local"}
               </Badge>
             </div>
-            <p className="text-xs text-[#52524E] leading-relaxed">
+            <p className="text-xs text-[#4B5550] leading-relaxed">
               Tablas sincronizadas:{" "}
-              <code className="font-mono text-[#141414]">products</code>,{" "}
-              <code className="font-mono text-[#141414]">sales</code>,{" "}
-              <code className="font-mono text-[#141414]">workshop_orders</code>,{" "}
-              <code className="font-mono text-[#141414]">cash_movements</code>,{" "}
-              <code className="font-mono text-[#141414]">cash_closings</code>,{" "}
-              <code className="font-mono text-[#141414]">warranties</code>,{" "}
-              <code className="font-mono text-[#141414]">user_permissions</code>{" "}
-              y <code className="font-mono text-[#141414]">app_settings</code>.
+              <code className="font-mono text-[#090D0B]">products</code>,{" "}
+              <code className="font-mono text-[#090D0B]">sales</code>,{" "}
+              <code className="font-mono text-[#090D0B]">workshop_orders</code>,{" "}
+              <code className="font-mono text-[#090D0B]">cash_movements</code>,{" "}
+              <code className="font-mono text-[#090D0B]">cash_closings</code>,{" "}
+              <code className="font-mono text-[#090D0B]">warranties</code>,{" "}
+              <code className="font-mono text-[#090D0B]">user_permissions</code>{" "}
+              y <code className="font-mono text-[#090D0B]">app_settings</code>.
             </p>
           </Card>
         </div>

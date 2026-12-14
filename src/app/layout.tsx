@@ -24,7 +24,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#141414",
+  themeColor: "#090D0B",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "LogiK — Tecnología con Criterio",
   description:
-    "Sistema Industrial Suizo LogiK: laptops empresariales refurbished certificadas, POS multi-moneda, servicio técnico y finanzas.",
+    "Laboratorio de Precisión LogiK: laptops empresariales refurbished certificadas, POS multi-moneda, servicio técnico y finanzas.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -55,7 +55,7 @@ export default function RootLayout({
       lang="es"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="font-sans bg-[#F4F4F0] text-[#141414] antialiased">
+      <body className="font-sans bg-[#F7F8F7] text-[#090D0B] antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

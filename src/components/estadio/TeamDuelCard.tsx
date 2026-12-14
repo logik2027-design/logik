@@ -36,10 +36,10 @@ export function TeamDuelCard({
       : null;
 
   return (
-    <section className="rounded-2xl border border-[#2E2E2B] bg-[#1C1C1A] p-4 xl:p-5 flex flex-col justify-between gap-3.5">
+    <section className="rounded-2xl border border-[#222B26] bg-[#121815] p-4 xl:p-5 flex flex-col justify-between gap-3.5">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#8A8A84]">
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#828D87]">
           Duelo de Equipos · En Vivo
         </span>
         {leader ? (
@@ -54,7 +54,7 @@ export function TeamDuelCard({
             {leader.shortTag} +{fmt(diff)} arriba
           </span>
         ) : (
-          <span className="font-mono text-xs text-[#8A8A84]">Empate técnico</span>
+          <span className="font-mono text-xs text-[#828D87]">Empate técnico</span>
         )}
       </div>
 
@@ -74,7 +74,7 @@ export function TeamDuelCard({
             <span className="font-mono text-2xl xl:text-3xl font-extrabold tabular-nums text-white">
               {fmt(refurbishedTotal)}
             </span>
-            <span className="font-mono text-xs tabular-nums text-[#8A8A84]">
+            <span className="font-mono text-xs tabular-nums text-[#828D87]">
               {refurbishedDeals} equipos
             </span>
           </div>
@@ -91,7 +91,7 @@ export function TeamDuelCard({
             />
           </div>
           <div className="mt-1 flex items-baseline justify-end gap-2.5">
-            <span className="font-mono text-xs tabular-nums text-[#8A8A84]">
+            <span className="font-mono text-xs tabular-nums text-[#828D87]">
               {tallerDeals} órdenes
             </span>
             <span className="font-mono text-2xl xl:text-3xl font-extrabold tabular-nums text-white">
@@ -103,7 +103,7 @@ export function TeamDuelCard({
 
       {/* Tug-of-war Center Pulse Bar */}
       <div className="space-y-1.5">
-        <div className="relative flex h-4 w-full overflow-hidden rounded-full bg-[#141414] border border-[#2E2E2B]">
+        <div className="relative flex h-4 w-full overflow-hidden rounded-full bg-[#090D0B] border border-[#222B26]">
           <div
             className="h-full transition-all duration-700 ease-out"
             style={{
@@ -111,7 +111,7 @@ export function TeamDuelCard({
               backgroundColor: teamA.accentColor,
             }}
           />
-          <div className="w-[3px] shrink-0 bg-[#141414] z-10" />
+          <div className="w-[3px] shrink-0 bg-[#090D0B] z-10" />
           <div
             className="h-full transition-all duration-700 ease-out"
             style={{
@@ -120,7 +120,7 @@ export function TeamDuelCard({
             }}
           />
         </div>
-        <div className="flex items-center justify-between font-mono text-[11px] tabular-nums text-[#8A8A84]">
+        <div className="flex items-center justify-between font-mono text-[11px] tabular-nums text-[#828D87]">
           <span>{pctA.toFixed(1)}%</span>
           <span>{pctB.toFixed(1)}%</span>
         </div>

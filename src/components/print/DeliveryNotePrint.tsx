@@ -66,53 +66,53 @@ export function DeliveryNotePrint({
         {/* 1. Cliente y Modalidad */}
         <section className="print-avoid-break grid grid-cols-2 rounded-lg border border-[#CBD5E1] divide-x divide-[#CBD5E1] overflow-hidden">
           <div className={cn(compact ? "p-2.5 space-y-0.5" : "p-3.5 space-y-1")}>
-            <p className="font-display font-bold uppercase tracking-wider text-[#FF4500] text-[8.5px]">
+            <p className="font-display font-bold uppercase tracking-wider text-[#2D5A00] text-[8.5px]">
               Datos del Cliente
             </p>
-            <p className="font-semibold text-[#141414]">{data.customerName}</p>
+            <p className="font-semibold text-[#090D0B]">{data.customerName}</p>
             {data.customerDoc && (
-              <p className="text-[#52524E]">
+              <p className="text-[#4B5550]">
                 C.I. / RIF:{" "}
-                <span className="font-mono text-[#141414]">{data.customerDoc}</span>
+                <span className="font-mono text-[#090D0B]">{data.customerDoc}</span>
               </p>
             )}
             {data.customerPhone && (
-              <p className="text-[#52524E]">
+              <p className="text-[#4B5550]">
                 Teléfono:{" "}
-                <span className="font-mono text-[#141414]">{data.customerPhone}</span>
+                <span className="font-mono text-[#090D0B]">{data.customerPhone}</span>
               </p>
             )}
           </div>
 
           <div className={cn(compact ? "p-2.5 space-y-0.5" : "p-3.5 space-y-1")}>
-            <p className="font-display font-bold uppercase tracking-wider text-[#FF4500] text-[8.5px]">
+            <p className="font-display font-bold uppercase tracking-wider text-[#2D5A00] text-[8.5px]">
               Condiciones Comerciales
             </p>
-            <p className="text-[#52524E]">
+            <p className="text-[#4B5550]">
               Modalidad:{" "}
-              <strong className="font-mono text-[#141414]">{data.modality}</strong>
+              <strong className="font-mono text-[#090D0B]">{data.modality}</strong>
             </p>
-            <p className="text-[#52524E]">
+            <p className="text-[#4B5550]">
               Tasa BCV:{" "}
-              <span className="font-mono text-[#141414] tabular-nums">
+              <span className="font-mono text-[#090D0B] tabular-nums">
                 Bs. {data.exchangeRate.toFixed(2)}
               </span>
             </p>
             {data.advisorName && (
-              <p className="text-[#52524E]">
-                Asesor: <span className="text-[#141414]">{data.advisorName}</span>
+              <p className="text-[#4B5550]">
+                Asesor: <span className="text-[#090D0B]">{data.advisorName}</span>
               </p>
             )}
             {data.validityLabel && (
-              <p className="text-[#52524E]">
+              <p className="text-[#4B5550]">
                 Vigencia:{" "}
-                <strong className="text-[#FF4500]">{data.validityLabel}</strong>
+                <strong className="text-[#2D5A00]">{data.validityLabel}</strong>
               </p>
             )}
             {data.casheaOrderCode && (
-              <p className="text-[#52524E]">
+              <p className="text-[#4B5550]">
                 Orden Cashea:{" "}
-                <strong className="font-mono text-[#141414]">
+                <strong className="font-mono text-[#090D0B]">
                   {data.casheaOrderCode}
                 </strong>
               </p>
@@ -123,16 +123,16 @@ export function DeliveryNotePrint({
         {/* 2. Planilla de Entrega (si es Delivery o Envío Nacional) */}
         {!isQuote && data.deliveryMode && data.deliveryMode !== "TIENDA" && (
           <section className="print-avoid-break rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-3 space-y-1">
-            <p className="font-display font-bold uppercase tracking-wider text-[#FF4500] text-[8.5px]">
+            <p className="font-display font-bold uppercase tracking-wider text-[#2D5A00] text-[8.5px]">
               {data.deliveryMode === "DELIVERY"
                 ? "Planilla de Delivery Local"
                 : "Planilla de Envío Nacional (Encomienda)"}
             </p>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[#52524E]">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[#4B5550]">
               {data.deliveryDetails?.recipientName && (
                 <p>
                   Recibe:{" "}
-                  <strong className="text-[#141414]">
+                  <strong className="text-[#090D0B]">
                     {data.deliveryDetails.recipientName}
                   </strong>
                 </p>
@@ -140,7 +140,7 @@ export function DeliveryNotePrint({
               {data.deliveryDetails?.recipientPhone && (
                 <p>
                   Teléfono:{" "}
-                  <span className="font-mono text-[#141414]">
+                  <span className="font-mono text-[#090D0B]">
                     {data.deliveryDetails.recipientPhone}
                   </span>
                 </p>
@@ -148,7 +148,7 @@ export function DeliveryNotePrint({
               {data.deliveryDetails?.carrier && (
                 <p>
                   Agencia:{" "}
-                  <strong className="text-[#141414]">
+                  <strong className="text-[#090D0B]">
                     {data.deliveryDetails.carrier} ({data.deliveryDetails.shippingType ?? "Cobro en destino"})
                   </strong>
                 </p>
@@ -156,7 +156,7 @@ export function DeliveryNotePrint({
               {data.deliveryDetails?.cityOrZone && (
                 <p>
                   Zona / Ciudad:{" "}
-                  <span className="text-[#141414]">
+                  <span className="text-[#090D0B]">
                     {data.deliveryDetails.cityOrZone}
                   </span>
                 </p>
@@ -164,7 +164,7 @@ export function DeliveryNotePrint({
               {data.deliveryDetails?.address && (
                 <p className="col-span-2">
                   Dirección / Oficina:{" "}
-                  <span className="text-[#141414]">
+                  <span className="text-[#090D0B]">
                     {data.deliveryDetails.address}
                   </span>
                 </p>
@@ -176,7 +176,7 @@ export function DeliveryNotePrint({
         {/* 3. Tabla de Ítems */}
         <section className="print-avoid-break rounded-lg border border-[#CBD5E1] overflow-hidden">
           <table className="w-full border-collapse text-left">
-            <thead className="bg-[#F8FAFC] border-b border-[#CBD5E1] text-[8.5px] font-semibold uppercase tracking-wider text-[#52524E]">
+            <thead className="bg-[#F8FAFC] border-b border-[#CBD5E1] text-[8.5px] font-semibold uppercase tracking-wider text-[#4B5550]">
               <tr>
                 <th className="px-3 py-1.5">Descripción / SKU</th>
                 <th className="px-2 py-1.5 text-right">Cant.</th>
@@ -184,20 +184,20 @@ export function DeliveryNotePrint({
                 <th className="px-3 py-1.5 text-right">Subtotal</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#D6D6CE]">
+            <tbody className="divide-y divide-[#DCE1DD]">
               {data.items.map((item, idx) => (
                 <tr key={idx}>
                   <td className="px-3 py-2">
-                    <p className="font-semibold text-[#141414]">
+                    <p className="font-semibold text-[#090D0B]">
                       {item.description}{" "}
                       {item.isGift && (
-                        <span className="ml-1 rounded border border-[#FF4500]/40 px-1 py-0.5 font-mono text-[8px] font-bold text-[#FF4500]">
+                        <span className="ml-1 rounded border border-[#B6FF00]/40 px-1 py-0.5 font-mono text-[8px] font-bold text-[#2D5A00]">
                           OBSEQUIO
                         </span>
                       )}
                     </p>
                     {item.sku && (
-                      <p className="font-mono text-[8.5px] text-[#52524E]">
+                      <p className="font-mono text-[8.5px] text-[#4B5550]">
                         {item.sku}
                       </p>
                     )}
@@ -220,17 +220,17 @@ export function DeliveryNotePrint({
 
           {/* Totales */}
           <div className="border-t border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 flex items-center justify-between gap-4">
-            <div className="space-y-0.5 text-[9px] text-[#52524E]">
+            <div className="space-y-0.5 text-[9px] text-[#4B5550]">
               {data.paymentSummary && (
                 <p>
                   Pago:{" "}
-                  <strong className="text-[#141414]">
+                  <strong className="text-[#090D0B]">
                     {data.paymentSummary}
                   </strong>
                 </p>
               )}
               {data.modality === "CASHEA" && (
-                <p className="font-mono text-[#FF4500] font-semibold">
+                <p className="font-mono text-[#2D5A00] font-semibold">
                   Cashea: Inicial 40% ({formatCurrency(data.totalUsd * 0.4)}) + 3
                   cuotas de {formatCurrency((data.totalUsd * 0.6) / 3)}
                 </p>
@@ -243,13 +243,13 @@ export function DeliveryNotePrint({
             </div>
 
             <div className="text-right">
-              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#52524E]">
+              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#4B5550]">
                 Total Operación
               </p>
-              <p className="font-mono text-base font-extrabold tabular-nums text-[#141414]">
+              <p className="font-mono text-base font-extrabold tabular-nums text-[#090D0B]">
                 {formatCurrency(data.totalUsd)}
               </p>
-              <p className="font-mono text-[9px] tabular-nums text-[#52524E]">
+              <p className="font-mono text-[9px] tabular-nums text-[#4B5550]">
                 Ref. {formatCurrency(totalVes, "VES")}
               </p>
             </div>
@@ -258,13 +258,13 @@ export function DeliveryNotePrint({
 
         {/* Desglose de pagos mixtos / parte de pago */}
         {data.paymentSplits && data.paymentSplits.length > 0 && (
-          <section className="print-avoid-break rounded-lg border border-[#D6D6CE] px-3 py-2 text-[9px]">
-            <p className="font-semibold uppercase tracking-wider text-[#52524E] mb-1">
+          <section className="print-avoid-break rounded-lg border border-[#DCE1DD] px-3 py-2 text-[9px]">
+            <p className="font-semibold uppercase tracking-wider text-[#4B5550] mb-1">
               Detalle de Pagos Recibidos
             </p>
             <div className="space-y-0.5 font-mono">
               {data.paymentSplits.map((sp, i) => (
-                <p key={i} className="text-[#141414]">
+                <p key={i} className="text-[#090D0B]">
                   • {sp.method}: <strong>{formatCurrency(sp.amountUsd)}</strong>
                   {sp.reference ? ` · Ref: ${sp.reference}` : ""}
                   {sp.tradeInModel
@@ -278,9 +278,9 @@ export function DeliveryNotePrint({
 
         {/* Observaciones / Sin Cargador */}
         {(data.note || data.noChargerAuthorized) && (
-          <section className="print-avoid-break rounded-lg border border-[#D6D6CE] bg-[#F8FAFC] px-3 py-2 text-[9px] text-[#52524E] space-y-1">
+          <section className="print-avoid-break rounded-lg border border-[#DCE1DD] bg-[#F8FAFC] px-3 py-2 text-[9px] text-[#4B5550] space-y-1">
             {data.noChargerAuthorized && (
-              <p className="font-semibold text-[#141414]">
+              <p className="font-semibold text-[#090D0B]">
                 Autorización sin cargador:{" "}
                 <span className="font-normal">
                   {data.noChargerReason || "Cliente retiró equipo sin cargador."}
@@ -289,7 +289,7 @@ export function DeliveryNotePrint({
             )}
             {data.note && (
               <p>
-                <strong className="text-[#141414]">Observaciones: </strong>
+                <strong className="text-[#090D0B]">Observaciones: </strong>
                 {data.note}
               </p>
             )}
@@ -304,7 +304,7 @@ export function DeliveryNotePrint({
               compact ? "px-2.5 py-2 space-y-1" : "px-3.5 py-2.5 space-y-1.5"
             )}
           >
-            <p className="font-display font-bold uppercase tracking-wider text-[#FF4500] text-[8.5px]">
+            <p className="font-display font-bold uppercase tracking-wider text-[#2D5A00] text-[8.5px]">
               Condiciones y Términos de Garantía · LogiK
             </p>
             <ol
@@ -351,15 +351,15 @@ export function DeliveryNotePrint({
               compact ? "pt-6" : "pt-10"
             )}
           >
-            <div className="text-center border-t border-[#141414] pt-1.5">
-              <p className="font-semibold text-[#141414]">Recibí Conforme</p>
-              <p className="text-[8.5px] text-[#52524E]">
+            <div className="text-center border-t border-[#090D0B] pt-1.5">
+              <p className="font-semibold text-[#090D0B]">Recibí Conforme</p>
+              <p className="text-[8.5px] text-[#4B5550]">
                 Firma del Cliente · C.I. {data.customerDoc || "_____________"}
               </p>
             </div>
-            <div className="text-center border-t border-[#141414] pt-1.5">
-              <p className="font-semibold text-[#141414]">Despachado por LogiK</p>
-              <p className="text-[8.5px] text-[#52524E]">
+            <div className="text-center border-t border-[#090D0B] pt-1.5">
+              <p className="font-semibold text-[#090D0B]">Despachado por LogiK</p>
+              <p className="text-[8.5px] text-[#4B5550]">
                 {data.advisorName || "Asesor LogiK"}
               </p>
             </div>

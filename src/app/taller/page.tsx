@@ -68,7 +68,7 @@ export default function TallerPage() {
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex items-baseline gap-3">
           <h1>Servicio Técnico</h1>
-          <span className="inline-flex items-center rounded-full border border-[#D6D6CE] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-[#FF4500]">
+          <span className="inline-flex items-center rounded-full border border-[#DCE1DD] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-[#2D5A00]">
             {activeCount} activas
           </span>
         </div>
@@ -86,7 +86,7 @@ export default function TallerPage() {
 
           {/* Selector segmentado: Tablero Kanban | Tabla */}
           <div
-            className="inline-flex h-11 items-center rounded-xl border border-[#D6D6CE] bg-white p-1"
+            className="inline-flex h-11 items-center rounded-xl border border-[#DCE1DD] bg-white p-1"
             role="group"
             aria-label="Modo de vista"
           >
@@ -96,8 +96,8 @@ export default function TallerPage() {
               className={cn(
                 "inline-flex h-full items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-all",
                 viewMode === "kanban"
-                  ? "bg-[#141414] text-white"
-                  : "text-[#52524E] hover:text-[#141414]"
+                  ? "bg-[#090D0B] text-white"
+                  : "text-[#4B5550] hover:text-[#090D0B]"
               )}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -109,8 +109,8 @@ export default function TallerPage() {
               className={cn(
                 "inline-flex h-full items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-all",
                 viewMode === "table"
-                  ? "bg-[#141414] text-white"
-                  : "text-[#52524E] hover:text-[#141414]"
+                  ? "bg-[#090D0B] text-white"
+                  : "text-[#4B5550] hover:text-[#090D0B]"
               )}
             >
               <List className="h-3.5 w-3.5" />
@@ -136,10 +136,10 @@ export default function TallerPage() {
         <Card padding="md" className="flex flex-col justify-between">
           <span className="field-label">En Taller Hoy</span>
           <div className="mt-2 flex items-baseline justify-between">
-            <span className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#141414]">
+            <span className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#090D0B]">
               {activeCount}
             </span>
-            <span className="font-mono text-[11px] text-[#52524E]">
+            <span className="font-mono text-[11px] text-[#4B5550]">
               equipos
             </span>
           </div>
@@ -151,7 +151,7 @@ export default function TallerPage() {
             <span
               className={cn(
                 "font-mono text-2xl sm:text-3xl font-semibold tabular-nums",
-                awaitingApprovalCount > 0 ? "text-[#B45309]" : "text-[#141414]"
+                awaitingApprovalCount > 0 ? "text-[#B45309]" : "text-[#090D0B]"
               )}
             >
               {awaitingApprovalCount}
@@ -159,7 +159,7 @@ export default function TallerPage() {
             <span
               className={cn(
                 "text-[11px] font-semibold",
-                awaitingApprovalCount > 0 ? "text-[#B45309]" : "text-[#8A8A84]"
+                awaitingApprovalCount > 0 ? "text-[#B45309]" : "text-[#828D87]"
               )}
             >
               {awaitingApprovalCount > 0 ? "requiere seguimiento" : "al día"}
@@ -182,10 +182,10 @@ export default function TallerPage() {
         <Card padding="md" className="flex flex-col justify-between">
           <span className="field-label">Tiempo Promedio</span>
           <div className="mt-2 flex items-baseline justify-between">
-            <span className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#141414]">
+            <span className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#090D0B]">
               24h
             </span>
-            <span className="font-mono text-[11px] text-[#FF4500]">
+            <span className="font-mono text-[11px] text-[#2D5A00]">
               SLA OK
             </span>
           </div>
@@ -207,20 +207,20 @@ export default function TallerPage() {
               return (
                 <div
                   key={columnStatus}
-                  className="flex flex-col rounded-2xl bg-[#E5E5E0]/60 p-3 border border-[#D6D6CE]/70"
+                  className="flex flex-col rounded-2xl bg-[#ECEFED]/60 p-3 border border-[#DCE1DD]/70"
                 >
                   <div className="mb-3 flex items-center justify-between gap-2 px-1">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-[#141414] truncate">
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-[#090D0B] truncate">
                       {columnStatus}
                     </h2>
-                    <span className="rounded-full bg-white border border-[#D6D6CE] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#52524E]">
+                    <span className="rounded-full bg-white border border-[#DCE1DD] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#4B5550]">
                       {colOrders.length}
                     </span>
                   </div>
 
                   <div className="space-y-2.5 flex-1">
                     {colOrders.length === 0 ? (
-                      <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white/60 p-4 text-center text-xs text-[#8A8A84]">
+                      <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white/60 p-4 text-center text-xs text-[#828D87]">
                         Sin órdenes
                       </div>
                     ) : (
@@ -258,38 +258,38 @@ export default function TallerPage() {
                     <TableCell>
                       <Link
                         href={`/taller/${order.id}`}
-                        className="font-mono text-xs font-semibold tabular-nums text-[#FF4500] hover:underline"
+                        className="font-mono text-xs font-semibold tabular-nums text-[#2D5A00] hover:underline"
                       >
                         {order.folio}
                       </Link>
                     </TableCell>
-                    <TableCell className="font-medium text-[#141414] whitespace-nowrap">
+                    <TableCell className="font-medium text-[#090D0B] whitespace-nowrap">
                       {order.customer.fullName}
                     </TableCell>
                     <TableCell>
-                      <p className="font-semibold text-[#141414] text-xs whitespace-nowrap">
+                      <p className="font-semibold text-[#090D0B] text-xs whitespace-nowrap">
                         {order.device.brand} {order.device.model}
                       </p>
-                      <p className="font-mono text-[11px] text-[#8A8A84] tabular-nums">
+                      <p className="font-mono text-[11px] text-[#828D87] tabular-nums">
                         S/N {order.device.serial}
                       </p>
                     </TableCell>
                     <TableCell>
                       <ServiceOrderStatusBadge status={order.status} />
                     </TableCell>
-                    <TableCell className="text-xs text-[#52524E] whitespace-nowrap">
+                    <TableCell className="text-xs text-[#4B5550] whitespace-nowrap">
                       {order.technician.name}
                     </TableCell>
                     <TableCell numeric>
                       {total > 0 ? (
                         formatCurrency(total)
                       ) : (
-                        <span className="text-xs text-[#8A8A84] font-sans font-normal">
+                        <span className="text-xs text-[#828D87] font-sans font-normal">
                           Sin cotizar
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="font-mono text-xs text-[#52524E] whitespace-nowrap tabular-nums">
+                    <TableCell className="font-mono text-xs text-[#4B5550] whitespace-nowrap tabular-nums">
                       {order.elapsedLabel}
                     </TableCell>
                     <TableCell numeric>

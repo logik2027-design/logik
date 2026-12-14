@@ -9,15 +9,15 @@ export interface LogikLogoProps {
 }
 
 const logoDimensions = {
-  sm: { width: 100, height: 26 },
-  md: { width: 132, height: 34 },
-  lg: { width: 184, height: 48 },
+  sm: { width: 92, height: 26 },
+  md: { width: 120, height: 34 },
+  lg: { width: 168, height: 48 },
 };
 
 /**
- * Wordmark oficial LogiK (Sistema Industrial Suizo 60-30-10):
- * Corchete técnico sólido y grueso `[` en Naranja Señal #FF4500 a la izquierda de "LogiK"
- * en tipografía geométrica robusta (#141414 en modo claro / #FFFFFF en modo oscuro).
+ * Wordmark oficial LogiK — Laboratorio de Precisión:
+ * Negro Profundo (#090D0B) / Blanco (#FFFFFF) con trazos diagonales `<` de la "K"
+ * en Lima Ácido (#B6FF00).
  */
 export function LogikLogo({
   theme = "light",
@@ -26,7 +26,8 @@ export function LogikLogo({
   className,
 }: LogikLogoProps) {
   const { width, height } = logoDimensions[size];
-  const ink = theme === "dark" ? "#FFFFFF" : "#141414";
+  const ink = theme === "dark" ? "#FFFFFF" : "#090D0B";
+  const kAccentStroke = theme === "light" ? "#090D0B" : "none";
 
   return (
     <span
@@ -36,54 +37,51 @@ export function LogikLogo({
       <svg
         width={width}
         height={height}
-        viewBox="0 0 132 34"
+        viewBox="0 0 112 34"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-label="LogiK"
         className="block"
       >
-        {/* Firma visual: Corchete técnico sólido `[` en Naranja Señal #FF4500 */}
-        <path
-          d="M2 2.5H13.5V7.5H7.2V26.5H13.5V31.5H2V2.5Z"
-          fill="#FF4500"
-        />
+        {/* L — geométrica sólida */}
+        <path d="M2 5H7.7V22.5H19V27.6H2V5Z" fill={ink} />
 
-        {/* L — robusta industrial */}
-        <path d="M18.5 5H24.2V22.5H35.5V27.6H18.5V5Z" fill={ink} />
-
-        {/* o — anillo geométrico grueso */}
+        {/* o — anillo geométrico robusto */}
         <path
           fillRule="evenodd"
           clipRule="evenodd"
-          d="M46.5 10.6C41.2 10.6 37.3 14.3 37.3 19.3C37.3 24.3 41.2 28.0 46.5 28.0C51.8 28.0 55.7 24.3 55.7 19.3C55.7 14.3 51.8 10.6 46.5 10.6ZM46.5 15.2C44.2 15.2 42.6 16.9 42.6 19.3C42.6 21.7 44.2 23.4 46.5 23.4C48.8 23.4 50.4 21.7 50.4 19.3C50.4 16.9 48.8 15.2 46.5 15.2Z"
+          d="M30 10.6C24.7 10.6 20.8 14.3 20.8 19.3C20.8 24.3 24.7 28.0 30 28.0C35.3 28.0 39.2 24.3 39.2 19.3C39.2 14.3 35.3 10.6 30 10.6ZM30 15.2C27.7 15.2 26.1 16.9 26.1 19.3C26.1 21.7 27.7 23.4 30 23.4C32.3 23.4 33.9 21.7 33.9 19.3C33.9 16.9 32.3 15.2 30 15.2Z"
           fill={ink}
         />
 
-        {/* g — geométrica pesada */}
+        {/* g — industrial */}
         <path
           fillRule="evenodd"
           clipRule="evenodd"
-          d="M71.8 11H77V25.8C77 30.8 73.3 33.8 67.3 33.8C62.8 33.8 59.6 31.9 58.6 28.9L63.5 27.6C64.1 28.9 65.5 29.6 67.4 29.6C70.2 29.6 71.7 28.2 71.7 25.6V24.7C70.5 26.3 68.5 27.2 66.1 27.2C61.4 27.2 57.9 23.7 57.9 18.9C57.9 14.1 61.4 10.6 66.1 10.6C68.6 10.6 70.6 11.5 71.8 13.1V11ZM67.4 15.1C64.9 15.1 63.2 16.7 63.2 18.9C63.2 21.1 64.9 22.8 67.4 22.8C69.9 22.8 71.7 21.1 71.7 18.9C71.7 16.7 69.9 15.1 67.4 15.1Z"
+          d="M55.3 11H60.5V25.8C60.5 30.8 56.8 33.8 50.8 33.8C46.3 33.8 43.1 31.9 42.1 28.9L47 27.6C47.6 28.9 49 29.6 50.9 29.6C53.7 29.6 55.2 28.2 55.2 25.6V24.7C54 26.3 52 27.2 49.6 27.2C44.9 27.2 41.4 23.7 41.4 18.9C41.4 14.1 44.9 10.6 49.6 10.6C52.1 10.6 54.1 11.5 55.3 13.1V11ZM50.9 15.1C48.4 15.1 46.7 16.7 46.7 18.9C46.7 21.1 48.4 22.8 50.9 22.8C53.4 22.8 55.2 21.1 55.2 18.9C55.2 16.7 53.4 15.1 50.9 15.1Z"
           fill={ink}
         />
 
-        {/* i — sólida en tinta principal (sin punto azul) */}
-        <rect x="82.8" y="4.5" width="5.2" height="4.8" fill={ink} />
-        <rect x="82.8" y="11" width="5.2" height="16.6" fill={ink} />
+        {/* i — sólida en tinta principal */}
+        <rect x="66.3" y="4.5" width="5.2" height="4.8" fill={ink} />
+        <rect x="66.3" y="11" width="5.2" height="16.6" fill={ink} />
 
-        {/* K — mayúscula industrial con corte vertical limpio */}
-        <rect x="94.5" y="5" width="5.6" height="22.6" fill={ink} />
+        {/* K — asta vertical en tinta + trazos diagonales `<` en Lima Ácido #B6FF00 */}
+        <rect x="78" y="5" width="5.6" height="22.6" fill={ink} />
         <path
-          d="M103.5 16.3L114.8 5H122L110.3 16.3L122.6 27.6H115.2L103.5 16.3Z"
-          fill={ink}
+          d="M87 16.3L98.3 5H105.5L93.8 16.3L106.1 27.6H98.7L87 16.3Z"
+          fill="#B6FF00"
+          stroke={kAccentStroke}
+          strokeWidth={theme === "light" ? "0.75" : "0"}
+          strokeLinejoin="miter"
         />
       </svg>
 
       {showAccentRule && (
         <span
           aria-hidden="true"
-          className="mt-1.5 block h-[2px] w-full bg-[#FF4500]"
+          className="mt-1.5 block h-[2px] w-full bg-[#B6FF00]"
         />
       )}
     </span>
@@ -103,9 +101,8 @@ const isoDimensions = {
 };
 
 /**
- * Isotipo cuadrado 1:1 oficial LogiK:
- * Corchete técnico grueso `[` en #FF4500 abrazando una "L" robusta
- * (#141414 sobre #F4F4F0 en modo claro, o #FFFFFF sobre #141414 en modo oscuro).
+ * Isotipo cuadrado 1:1 oficial LogiK — Laboratorio de Precisión:
+ * Monograma geométrico "K" con asta sólida y diagonales `<` en Lima Ácido #B6FF00.
  */
 export function LogikIsotipo({
   theme = "dark",
@@ -113,9 +110,9 @@ export function LogikIsotipo({
   className,
 }: LogikIsotipoProps) {
   const px = isoDimensions[size];
-  const bg = theme === "dark" ? "#141414" : "#F4F4F0";
-  const ink = theme === "dark" ? "#FFFFFF" : "#141414";
-  const stroke = theme === "dark" ? "#2E2E2B" : "#D6D6CE";
+  const bg = theme === "dark" ? "#090D0B" : "#F7F8F7";
+  const ink = theme === "dark" ? "#FFFFFF" : "#090D0B";
+  const stroke = theme === "dark" ? "#222B26" : "#DCE1DD";
 
   return (
     <svg
@@ -137,10 +134,15 @@ export function LogikIsotipo({
         fill={bg}
         stroke={stroke}
       />
-      {/* Corchete grueso `[` en Naranja Señal #FF4500 */}
-      <path d="M12 11H26V17.5H19V46.5H26V53H12V11Z" fill="#FF4500" />
-      {/* "L" robusta */}
-      <path d="M29 15H37.5V41H52V49H29V15Z" fill={ink} />
+      {/* Asta vertical K */}
+      <rect x="15" y="13" width="9.5" height="38" fill={ink} />
+      {/* Trazos diagonales `<` de la K en Lima Ácido #B6FF00 */}
+      <path
+        d="M27.5 32L44.5 13H54L36.5 32L54.5 51H44.5L27.5 32Z"
+        fill="#B6FF00"
+        stroke={theme === "light" ? "#090D0B" : "none"}
+        strokeWidth={theme === "light" ? "1" : "0"}
+      />
     </svg>
   );
 }

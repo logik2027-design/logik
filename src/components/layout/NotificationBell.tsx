@@ -128,35 +128,35 @@ export function NotificationBell() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Notificaciones y alertas operativas"
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6D6CE] bg-white text-[#141414] hover:border-[#FF4500]/40 hover:text-[#FF4500] transition-colors"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DCE1DD] bg-white text-[#090D0B] hover:border-[#B6FF00]/40 hover:text-[#2D5A00] transition-colors"
       >
         <Bell className="h-4 w-4" />
         {alerts.length > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FF4500] px-1 font-mono text-[10px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#B6FF00] px-1 font-mono text-[10px] font-bold text-[#090D0B] font-bold">
             {alerts.length}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-2xl border border-[#D6D6CE] bg-white shadow-2xl overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#E5E5E0] px-4 py-3">
-            <span className="font-display text-xs font-bold uppercase tracking-wider text-[#141414]">
+        <div className="absolute right-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-2xl border border-[#DCE1DD] bg-white shadow-2xl overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[#ECEFED] px-4 py-3">
+            <span className="font-display text-xs font-bold uppercase tracking-wider text-[#090D0B]">
               Alertas Operativas · LogiK
             </span>
-            <span className="font-mono text-[11px] font-semibold text-[#FF4500]">
+            <span className="font-mono text-[11px] font-semibold text-[#2D5A00]">
               {alerts.length} activas
             </span>
           </div>
 
-          <div className="max-h-80 divide-y divide-[#E5E5E0] overflow-y-auto">
+          <div className="max-h-80 divide-y divide-[#ECEFED] overflow-y-auto">
             {alerts.length === 0 ? (
               <div className="p-6 text-center space-y-1.5">
                 <CheckCircle2 className="mx-auto h-5 w-5 text-[#047857]" />
-                <p className="text-xs font-semibold text-[#141414]">
+                <p className="text-xs font-semibold text-[#090D0B]">
                   Operación al día
                 </p>
-                <p className="text-[11px] text-[#52524E]">
+                <p className="text-[11px] text-[#4B5550]">
                   No hay alertas críticas pendientes.
                 </p>
               </div>
@@ -166,14 +166,14 @@ export function NotificationBell() {
                   key={al.id}
                   href={al.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-start gap-3 px-4 py-3 hover:bg-[#F4F4F0] transition-colors"
+                  className="flex items-start gap-3 px-4 py-3 hover:bg-[#F7F8F7] transition-colors"
                 >
                   <span
                     className={cn(
                       "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg",
                       al.tone === "danger" && "bg-[#FFF1F2] text-[#BE123C]",
                       al.tone === "warning" && "bg-[#FFFBEB] text-[#B45309]",
-                      al.tone === "info" && "bg-[#FFF0EB] text-[#FF4500]"
+                      al.tone === "info" && "bg-[#F2FFD6] text-[#2D5A00]"
                     )}
                   >
                     {al.id.startsWith("taller") ? (
@@ -185,10 +185,10 @@ export function NotificationBell() {
                     )}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#141414]">
+                    <p className="text-xs font-semibold text-[#090D0B]">
                       {al.title}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#52524E] line-clamp-2">
+                    <p className="mt-0.5 text-[11px] text-[#4B5550] line-clamp-2">
                       {al.detail}
                     </p>
                   </div>

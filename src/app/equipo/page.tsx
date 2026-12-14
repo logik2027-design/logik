@@ -151,7 +151,7 @@ export default function EquipoPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Personal y Accesos · LogiK</h1>
-          <p className="mt-1 text-sm text-[#52524E]">
+          <p className="mt-1 text-sm text-[#4B5550]">
             Gestión de equipo con acceso <strong>Passwordless</strong> (sin
             contraseña) y registro de <strong>personal sin acceso al ERP</strong>{" "}
             para nómina y operación.
@@ -170,36 +170,36 @@ export default function EquipoPage() {
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Total Equipo Activo</span>
-            <UserCheck className="h-4 w-4 text-[#FF4500]" />
+            <UserCheck className="h-4 w-4 text-[#2D5A00]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {staff.length} personas
           </p>
-          <p className="mt-1 text-xs text-[#52524E]">
+          <p className="mt-1 text-xs text-[#4B5550]">
             Sincronizado con Nómina (/finanzas/nomina)
           </p>
         </Card>
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Con Acceso Passwordless</span>
-            <Sparkles className="h-4 w-4 text-[#FF4500]" />
+            <Sparkles className="h-4 w-4 text-[#2D5A00]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#FF4500]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#2D5A00]">
             {withAccessCount}
           </p>
-          <p className="mt-1 text-xs text-[#52524E]">
+          <p className="mt-1 text-xs text-[#4B5550]">
             Asesores, técnicos, cajeros y administradores
           </p>
         </Card>
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Sin Acceso al Sistema</span>
-            <UserX className="h-4 w-4 text-[#52524E]" />
+            <UserX className="h-4 w-4 text-[#4B5550]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {withoutAccessCount}
           </p>
-          <p className="mt-1 text-xs text-[#52524E]">
+          <p className="mt-1 text-xs text-[#4B5550]">
             Mensajeros, apoyo operativo y mantenimiento
           </p>
         </Card>
@@ -215,12 +215,12 @@ export default function EquipoPage() {
       <Card padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2>Registrar Colaborador</h2>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#141414]">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-1.5 text-xs font-semibold text-[#090D0B]">
             <input
               type="checkbox"
               checked={hasSystemAccess}
               onChange={(e) => setHasSystemAccess(e.target.checked)}
-              className="h-4 w-4 accent-[#FF4500]"
+              className="h-4 w-4 accent-[#B6FF00]"
             />
             Habilitar acceso Passwordless al sistema
           </label>
@@ -298,7 +298,7 @@ export default function EquipoPage() {
 
       {/* Filtros + Tabla */}
       <div className="space-y-3">
-        <div className="inline-flex rounded-xl border border-[#D6D6CE] bg-white p-1">
+        <div className="inline-flex rounded-xl border border-[#DCE1DD] bg-white p-1">
           {(
             [
               ["todos", "Todo el Equipo"],
@@ -313,8 +313,8 @@ export default function EquipoPage() {
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                 filter === id
-                  ? "bg-[#141414] text-white"
-                  : "text-[#52524E] hover:text-[#141414]"
+                  ? "bg-[#090D0B] text-white"
+                  : "text-[#4B5550] hover:text-[#090D0B]"
               )}
             >
               {label}
@@ -338,13 +338,13 @@ export default function EquipoPage() {
               {filtered.map((m) => (
                 <TableRow key={m.id}>
                   <TableCell>
-                    <p className="font-semibold text-[#141414]">{m.fullName}</p>
+                    <p className="font-semibold text-[#090D0B]">{m.fullName}</p>
                     <p className="font-mono text-[10px] text-[#64748B]">
                       {m.idNumber} {m.email ? `· ${m.email}` : ""}
                     </p>
                   </TableCell>
                   <TableCell>
-                    <p className="text-xs font-semibold text-[#141414]">
+                    <p className="text-xs font-semibold text-[#090D0B]">
                       {m.roleTitle}
                     </p>
                     <p className="text-[11px] text-[#64748B]">{m.department}</p>
@@ -372,11 +372,11 @@ export default function EquipoPage() {
                         size="sm"
                         onClick={() => void handleSendMagicLink(m)}
                       >
-                        <Mail className="h-3.5 w-3.5 text-[#FF4500]" />
+                        <Mail className="h-3.5 w-3.5 text-[#2D5A00]" />
                         Enviar Enlace Mágico
                       </Button>
                     ) : (
-                      <span className="text-[11px] text-[#8A8A84]">
+                      <span className="text-[11px] text-[#828D87]">
                         Solo nómina
                       </span>
                     )}

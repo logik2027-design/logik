@@ -42,7 +42,7 @@ export function PrintDocumentHeader({
         <LogikLogo theme="light" size="sm" showAccentRule />
         <p
           className={cn(
-            "text-[#52524E] font-medium",
+            "text-[#4B5550] font-medium",
             compact ? "text-[8.5px]" : "text-[10px]"
           )}
         >
@@ -52,13 +52,13 @@ export function PrintDocumentHeader({
 
       <div className="text-right space-y-0.5">
         {copyLabel && (
-          <span className="inline-block rounded border border-[#141414] px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-wider text-[#141414] mb-0.5">
+          <span className="inline-block rounded border border-[#090D0B] px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-wider text-[#090D0B] mb-0.5">
             {copyLabel}
           </span>
         )}
         <h1
           className={cn(
-            "font-display font-bold uppercase tracking-wider text-[#141414]",
+            "font-display font-bold uppercase tracking-wider text-[#090D0B]",
             compact ? "text-[11px]" : "text-sm"
           )}
         >
@@ -66,7 +66,7 @@ export function PrintDocumentHeader({
         </h1>
         <p
           className={cn(
-            "font-mono font-semibold tabular-nums text-[#FF4500]",
+            "font-mono font-semibold tabular-nums text-[#2D5A00]",
             compact ? "text-[10.5px]" : "text-xs"
           )}
         >
@@ -74,7 +74,7 @@ export function PrintDocumentHeader({
         </p>
         <p
           className={cn(
-            "font-mono tabular-nums text-[#52524E]",
+            "font-mono tabular-nums text-[#4B5550]",
             compact ? "text-[8.5px]" : "text-[10px]"
           )}
         >
@@ -107,7 +107,7 @@ export function PrintLayout({
       <style dangerouslySetInnerHTML={{ __html: pageCss }} />
       <article
         className={cn(
-          "print-sheet relative mx-auto bg-white text-[#141414] border border-[#CBD5E1] shadow-[0_8px_30px_rgba(10,10,10,0.08)] overflow-hidden",
+          "print-sheet relative mx-auto bg-white text-[#090D0B] border border-[#CBD5E1] shadow-[0_8px_30px_rgba(10,10,10,0.08)] overflow-hidden",
           isHalfLetter
             ? "w-[140mm] min-h-[216mm] text-[10px] leading-[1.35]"
             : "w-[210mm] min-h-[297mm] text-[11.5px] leading-[1.45]",
@@ -117,7 +117,7 @@ export function PrintLayout({
         {topAccentBand && (
           <div
             aria-hidden="true"
-            className="h-[3px] w-full bg-[#FF4500]"
+            className="h-[3px] w-full bg-[#B6FF00]"
           />
         )}
 
@@ -146,7 +146,7 @@ export function PrintLayout({
 
           <footer
             className={cn(
-              "mt-auto flex items-center justify-between border-t border-[#D6D6CE] text-[#52524E]",
+              "mt-auto flex items-center justify-between border-t border-[#DCE1DD] text-[#4B5550]",
               isHalfLetter ? "pt-2 text-[8px]" : "pt-3 text-[9.5px]"
             )}
           >

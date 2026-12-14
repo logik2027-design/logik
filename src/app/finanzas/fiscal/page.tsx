@@ -177,7 +177,7 @@ export default function GestionFiscalPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Gestión Fiscal Venezuela · LogiK</h1>
-          <p className="mt-1 text-sm text-[#52524E]">
+          <p className="mt-1 text-sm text-[#4B5550]">
             Débito/Crédito Fiscal IVA 16%, IGTF 3% en divisas, comprobantes de
             retención IVA/ISLR y exportación de Libro de Ventas (SENIAT).
           </p>
@@ -197,10 +197,10 @@ export default function GestionFiscalPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card padding="md">
           <span className="field-label">Débito Fiscal IVA (16%)</span>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {formatCurrency(ivaDebitoUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
             {formatCurrency(ivaDebitoUsd * exchangeRate, "VES")}
           </p>
         </Card>
@@ -210,17 +210,17 @@ export default function GestionFiscalPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#047857]">
             {formatCurrency(fiscalCreditUsd)}
           </p>
-          <p className="mt-1 text-xs text-[#52524E]">
+          <p className="mt-1 text-xs text-[#4B5550]">
             Calculado de lotes con factura fiscal
           </p>
         </Card>
 
         <Card padding="md">
           <span className="field-label">Cuota Tributaria IVA Neta</span>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#FF4500]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#2D5A00]">
             {formatCurrency(netVatPayableUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
             {formatCurrency(netVatPayableUsd * exchangeRate, "VES")} a BCV
           </p>
         </Card>
@@ -233,7 +233,7 @@ export default function GestionFiscalPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#B45309]">
             {formatCurrency(igtfUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
             {formatCurrency(igtfUsd * exchangeRate, "VES")}
           </p>
         </Card>
@@ -322,7 +322,7 @@ export default function GestionFiscalPage() {
           <TableBody>
             {retentions.map((r) => (
               <TableRow key={r.id}>
-                <TableCell className="font-mono text-xs font-bold text-[#FF4500]">
+                <TableCell className="font-mono text-xs font-bold text-[#2D5A00]">
                   {r.voucherNumber}
                 </TableCell>
                 <TableCell>
@@ -334,21 +334,21 @@ export default function GestionFiscalPage() {
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  <p className="text-xs font-semibold text-[#141414]">
+                  <p className="text-xs font-semibold text-[#090D0B]">
                     {r.counterparty}
                   </p>
                   <p className="font-mono text-[10px] text-[#64748B]">
                     {r.rif}
                   </p>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-[#52524E]">
+                <TableCell className="font-mono text-xs text-[#4B5550]">
                   {r.periodMonth}
                 </TableCell>
                 <TableCell numeric className="font-mono tabular-nums">
                   {formatCurrency(r.baseUsd)}
                 </TableCell>
                 <TableCell numeric>
-                  <p className="font-mono text-xs font-bold tabular-nums text-[#141414]">
+                  <p className="font-mono text-xs font-bold tabular-nums text-[#090D0B]">
                     {formatCurrency(r.retainedUsd)}
                   </p>
                   <p className="font-mono text-[10px] tabular-nums text-[#64748B]">

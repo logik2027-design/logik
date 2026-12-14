@@ -107,7 +107,7 @@ export default function InventarioPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Inventario · LogiK</h1>
-          <p className="mt-1 text-sm text-[#52524E]">
+          <p className="mt-1 text-sm text-[#4B5550]">
             Laptops empresariales certificadas, repuestos de taller y precios en
             divisas.
           </p>
@@ -155,8 +155,8 @@ export default function InventarioPage() {
                   className={cn(
                     "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all",
                     stockFilter === filter
-                      ? "bg-[#FFF0EB] text-[#FF4500] border border-[#FFCCBA]"
-                      : "bg-[#E5E5E0] text-[#52524E] border border-transparent hover:bg-slate-200/70"
+                      ? "bg-[#F2FFD6] text-[#2D5A00] border border-[#C6EB73]"
+                      : "bg-[#ECEFED] text-[#4B5550] border border-transparent hover:bg-slate-200/70"
                   )}
                 >
                   {filter}
@@ -191,24 +191,24 @@ export default function InventarioPage() {
               return (
                 <TableRow key={product.id}>
                   <TableCell>
-                    <p className="sku-code font-semibold text-[#141414]">
+                    <p className="sku-code font-semibold text-[#090D0B]">
                       {product.sku}
                     </p>
                     {product.serial && (
-                      <p className="font-mono text-[10px] text-[#8A8A84]">
+                      <p className="font-mono text-[10px] text-[#828D87]">
                         S/N {product.serial}
                       </p>
                     )}
                   </TableCell>
                   <TableCell className="font-semibold max-w-[280px]">
-                    <p className="truncate text-[#141414]">{product.name}</p>
+                    <p className="truncate text-[#090D0B]">{product.name}</p>
                     {product.grade && (
-                      <span className="font-mono text-[10px] font-semibold text-[#FF4500]">
+                      <span className="font-mono text-[10px] font-semibold text-[#2D5A00]">
                         {product.grade} · Certificado LogiK
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-xs text-[#52524E]">
+                  <TableCell className="text-xs text-[#4B5550]">
                     {product.category}
                   </TableCell>
                   <TableCell>
@@ -219,7 +219,7 @@ export default function InventarioPage() {
                       <button
                         type="button"
                         onClick={() => adjustStock(product.id, -1)}
-                        className="flex h-6 w-6 items-center justify-center rounded border border-[#D6D6CE] bg-white text-[#52524E] hover:border-[#FF4500]/40"
+                        className="flex h-6 w-6 items-center justify-center rounded border border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#B6FF00]/40"
                         aria-label="Restar stock"
                       >
                         <Minus className="h-3 w-3" />
@@ -230,7 +230,7 @@ export default function InventarioPage() {
                       <button
                         type="button"
                         onClick={() => adjustStock(product.id, 1)}
-                        className="flex h-6 w-6 items-center justify-center rounded border border-[#D6D6CE] bg-white text-[#52524E] hover:border-[#FF4500]/40"
+                        className="flex h-6 w-6 items-center justify-center rounded border border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#B6FF00]/40"
                         aria-label="Sumar stock"
                       >
                         <Plus className="h-3 w-3" />
@@ -238,7 +238,7 @@ export default function InventarioPage() {
                     </div>
                   </TableCell>
                   <TableCell numeric>{formatCurrency(product.priceUsd)}</TableCell>
-                  <TableCell numeric className="text-[#52524E]">
+                  <TableCell numeric className="text-[#4B5550]">
                     {formatCurrency(product.priceUsd * exchangeRate, "VES")}
                   </TableCell>
                   <TableCell align="right">
@@ -253,7 +253,7 @@ export default function InventarioPage() {
                         </Button>
                       </Link>
                     ) : (
-                      <span className="text-xs text-[#8A8A84]">—</span>
+                      <span className="text-xs text-[#828D87]">—</span>
                     )}
                   </TableCell>
                 </TableRow>
@@ -266,13 +266,13 @@ export default function InventarioPage() {
       {/* Modal Nuevo Producto */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-lg rounded-2xl border border-[#D6D6CE] bg-white shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#D6D6CE] px-6 py-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#DCE1DD] bg-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#DCE1DD] px-6 py-4">
               <h2>Nuevo Producto en Inventario</h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#52524E] hover:bg-[#E5E5E0]"
+                className="rounded-lg p-1.5 text-[#4B5550] hover:bg-[#ECEFED]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -305,7 +305,7 @@ export default function InventarioPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#52524E]">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#4B5550]">
                     Categoría
                   </label>
                   <select
@@ -313,7 +313,7 @@ export default function InventarioPage() {
                     onChange={(e) =>
                       setCategory(e.target.value as Product["category"])
                     }
-                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#141414] focus:border-[#FF4500] focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
                   >
                     <option value="Laptops">Laptops</option>
                     <option value="Almacenamiento">Almacenamiento</option>
@@ -341,7 +341,7 @@ export default function InventarioPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-2.5 border-t border-[#E5E5E0] pt-4">
+              <div className="flex justify-end gap-2.5 border-t border-[#ECEFED] pt-4">
                 <Button
                   variant="secondary"
                   shape="pill"

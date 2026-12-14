@@ -18,7 +18,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-2xl border border-[#D6D6CE] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.06)] transition-all duration-150 hover:border-[#FF4500]/35 hover:shadow-[0_2px_6px_rgba(10,10,10,0.05),0_8px_22px_-6px_rgba(255, 69, 0,0.08)]",
+          "rounded-2xl border border-[#DCE1DD] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.06)] transition-all duration-150 hover:border-[#B6FF00]/35 hover:shadow-[0_2px_6px_rgba(10,10,10,0.05),0_8px_22px_-6px_rgba(182, 255, 0,0.08)]",
           paddingClasses[padding],
           interactive && "cursor-pointer active:scale-[0.99]",
           className
@@ -60,7 +60,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-xs text-[#52524E] mt-0.5", className)}
+    className={cn("text-xs text-[#4B5550] mt-0.5", className)}
     {...props}
   />
 ));

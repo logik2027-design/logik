@@ -35,19 +35,19 @@ export function RefurbishedChecklist({
         return (
           <li
             key={item.label}
-            className="flex items-center gap-2 text-xs font-medium text-[#141414]"
+            className="flex items-center gap-2 text-xs font-medium text-[#090D0B]"
           >
             <span
               className={cn(
                 "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
                 verified
-                  ? "border-[#FFCCBA] bg-[#FFF0EB] text-[#FF4500]"
-                  : "border-[#D6D6CE] bg-[#E5E5E0] text-[#8A8A84]"
+                  ? "border-[#C6EB73] bg-[#F2FFD6] text-[#2D5A00]"
+                  : "border-[#DCE1DD] bg-[#ECEFED] text-[#828D87]"
               )}
             >
               <Check className="h-2.5 w-2.5 stroke-[2.75]" />
             </span>
-            <span className={cn(!verified && "text-[#8A8A84]")}>
+            <span className={cn(!verified && "text-[#828D87]")}>
               {item.label}
             </span>
           </li>
