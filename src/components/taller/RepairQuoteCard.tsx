@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { CheckCircle2, Clock, Plus, Trash2 } from "lucide-react";
@@ -62,7 +62,7 @@ export function RepairQuoteCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2>Presupuesto y Repuestos</h2>
-          <p className="text-xs text-[#475569] mt-0.5">
+          <p className="text-xs text-[#52524E] mt-0.5">
             Desglose transparente de mano de obra y componentes.
           </p>
         </div>
@@ -102,10 +102,10 @@ export function RepairQuoteCard({
       {adding && onAddLine && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-12 items-end"
+          className="rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-12 items-end"
         >
           <div className="sm:col-span-6 space-y-1">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#52524E]">
               Concepto / Repuesto
             </label>
             <input
@@ -114,11 +114,11 @@ export function RepairQuoteCard({
               value={concept}
               onChange={(e) => setConcept(e.target.value)}
               placeholder="Ej. SSD NVMe 512GB o Mano de obra"
-              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#141414] focus:border-[#FF4500] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2 space-y-1">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#52524E]">
               Cant.
             </label>
             <input
@@ -126,11 +126,11 @@ export function RepairQuoteCard({
               min="1"
               value={qty}
               onChange={(e) => setQty(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#141414] focus:border-[#FF4500] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2 space-y-1">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#52524E]">
               Precio USD
             </label>
             <input
@@ -141,7 +141,7 @@ export function RepairQuoteCard({
               value={unitPrice}
               onChange={(e) => setUnitPrice(e.target.value)}
               placeholder="45.00"
-              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#141414] focus:border-[#FF4500] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2">
@@ -154,16 +154,16 @@ export function RepairQuoteCard({
 
       {lines.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center">
-          <p className="text-sm font-semibold text-[#0A0A0A]">
+          <p className="text-sm font-semibold text-[#141414]">
             Sin presupuesto cargado aún
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Haz clic en <strong>Agregar ítem</strong> para cotizar mano de obra
             y repuestos.
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#E2E8F0]">
+        <div className="overflow-hidden rounded-xl border border-[#D6D6CE]">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -178,7 +178,7 @@ export function RepairQuoteCard({
               <TableBody>
                 {lines.map((line) => (
                   <TableRow key={line.id}>
-                    <TableCell className="font-medium text-[#0A0A0A]">
+                    <TableCell className="font-medium text-[#141414]">
                       {line.concept}
                     </TableCell>
                     <TableCell numeric>{line.qty}</TableCell>
@@ -193,7 +193,7 @@ export function RepairQuoteCard({
                         <button
                           type="button"
                           onClick={() => onRemoveLine(line.id)}
-                          className="rounded-lg p-1 text-[#94A3B8] hover:bg-[#FFF1F2] hover:text-[#BE123C]"
+                          className="rounded-lg p-1 text-[#8A8A84] hover:bg-[#FFF1F2] hover:text-[#BE123C]"
                           title="Eliminar línea"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -206,9 +206,9 @@ export function RepairQuoteCard({
             </Table>
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#F6F8FB] px-4 py-3.5">
+          <div className="flex items-center justify-between border-t border-[#D6D6CE] bg-[#F4F4F0] px-4 py-3.5">
             <span className="field-label">Total Presupuesto</span>
-            <span className="font-mono text-xl font-semibold tabular-nums text-[#0A0A0A]">
+            <span className="font-mono text-xl font-semibold tabular-nums text-[#141414]">
               {formatCurrency(total)}
             </span>
           </div>

@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant =
@@ -20,12 +20,12 @@ export interface ButtonProps
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#0052FF] text-white hover:bg-[#003ECC] border border-transparent",
-  dark: "bg-[#0A0A0A] text-white hover:bg-[#1E293B] border border-transparent",
+    "bg-[#FF4500] text-white hover:bg-[#E03D00] border border-transparent",
+  dark: "bg-[#141414] text-white hover:bg-[#2E2E2B] border border-transparent",
   secondary:
-    "bg-white text-[#0A0A0A] border border-[#E2E8F0] hover:bg-[#F6F8FB] hover:border-[#0052FF]/40",
+    "bg-white text-[#141414] border border-[#D6D6CE] hover:bg-[#F4F4F0] hover:border-[#FF4500]/40",
   ghost:
-    "bg-transparent text-[#475569] border border-transparent hover:bg-[#F1F5F9] hover:text-[#0A0A0A]",
+    "bg-transparent text-[#52524E] border border-transparent hover:bg-[#E5E5E0] hover:text-[#141414]",
   danger:
     "bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3] hover:bg-[#FFE4E6]",
 };
@@ -58,7 +58,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled}
         className={cn(
           "inline-flex items-center justify-center whitespace-nowrap font-semibold transition-all duration-150 select-none",
-          "active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052FF]/20 focus-visible:border-[#0052FF]",
+          "active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4500]/20 focus-visible:border-[#FF4500]",
           "disabled:pointer-events-none disabled:opacity-50",
           shape === "pill" ? "rounded-full" : "rounded-xl",
           variantClasses[variant],

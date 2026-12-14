@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -170,7 +170,7 @@ export default function ClientesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Clientes · LogiK</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Directorio consolidado de compras, equipos registrados por S/N y
             órdenes de servicio técnico.
           </p>
@@ -213,31 +213,31 @@ export default function ClientesPage() {
                 className={cn(
                   "w-full text-left rounded-2xl border p-4 transition-all",
                   isSelected
-                    ? "border-[#0052FF] bg-white shadow-[0_2px_12px_rgba(0,82,255,0.08)]"
-                    : "border-[#E2E8F0] bg-white hover:border-[#0052FF]/40"
+                    ? "border-[#FF4500] bg-white shadow-[0_2px_12px_rgba(255, 69, 0,0.08)]"
+                    : "border-[#D6D6CE] bg-white hover:border-[#FF4500]/40"
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-display text-sm font-bold text-[#0A0A0A] truncate">
+                    <p className="font-display text-sm font-bold text-[#141414] truncate">
                       {customer.name}
                     </p>
-                    <p className="font-mono text-[11px] text-[#475569] mt-0.5">
+                    <p className="font-mono text-[11px] text-[#52524E] mt-0.5">
                       {customer.idNumber} · {customer.phone}
                     </p>
                   </div>
-                  <span className="font-mono text-xs font-semibold tabular-nums text-[#0A0A0A] shrink-0">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[#141414] shrink-0">
                     {formatCurrency(customer.totalSpentUsd)}
                   </span>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#475569]">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#F1F5F9] px-2 py-0.5 font-mono">
-                    <ShoppingBag className="h-3 w-3 text-[#0052FF]" />
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#52524E]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#E5E5E0] px-2 py-0.5 font-mono">
+                    <ShoppingBag className="h-3 w-3 text-[#FF4500]" />
                     {customer.purchases.length} compras
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#F1F5F9] px-2 py-0.5 font-mono">
-                    <Wrench className="h-3 w-3 text-[#0A0A0A]" />
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#E5E5E0] px-2 py-0.5 font-mono">
+                    <Wrench className="h-3 w-3 text-[#141414]" />
                     {customer.workshopOrders.length} taller
                   </span>
                 </div>
@@ -250,10 +250,10 @@ export default function ClientesPage() {
         <div className="lg:col-span-7">
           {activeCustomer ? (
             <Card padding="lg" className="space-y-6">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[#F1F5F9] pb-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[#E5E5E0] pb-4">
                 <div>
                   <h2 className="text-xl">{activeCustomer.name}</h2>
-                  <p className="font-mono text-xs text-[#475569] mt-1">
+                  <p className="font-mono text-xs text-[#52524E] mt-1">
                     {activeCustomer.idNumber} · {activeCustomer.email}
                   </p>
                 </div>
@@ -275,7 +275,7 @@ export default function ClientesPage() {
                   Equipos Registrados por Serial (S/N)
                 </span>
                 {activeCustomer.devices.length === 0 ? (
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[#8A8A84]">
                     Sin equipos vinculados en taller todavía.
                   </p>
                 ) : (
@@ -283,17 +283,17 @@ export default function ClientesPage() {
                     {activeCustomer.devices.map((dev) => (
                       <div
                         key={dev.serial}
-                        className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3"
+                        className="flex items-center justify-between rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-3"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-[#0A0A0A] truncate">
+                          <p className="text-xs font-semibold text-[#141414] truncate">
                             {dev.model}
                           </p>
-                          <p className="font-mono text-[11px] text-[#0052FF]">
+                          <p className="font-mono text-[11px] text-[#FF4500]">
                             S/N {dev.serial}
                           </p>
                         </div>
-                        <Laptop className="h-4 w-4 text-[#475569] shrink-0" />
+                        <Laptop className="h-4 w-4 text-[#52524E] shrink-0" />
                       </div>
                     ))}
                   </div>
@@ -306,7 +306,7 @@ export default function ClientesPage() {
                   Historial de Servicio Técnico
                 </span>
                 {activeCustomer.workshopOrders.length === 0 ? (
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[#8A8A84]">
                     No registra órdenes de taller.
                   </p>
                 ) : (
@@ -315,19 +315,19 @@ export default function ClientesPage() {
                       <Link
                         key={ord.id}
                         href={`/taller/${ord.id}`}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] p-3 hover:border-[#0052FF]/40 transition-colors"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#D6D6CE] p-3 hover:border-[#FF4500]/40 transition-colors"
                       >
                         <div>
-                          <span className="font-mono text-xs font-semibold text-[#0052FF]">
+                          <span className="font-mono text-xs font-semibold text-[#FF4500]">
                             {ord.folio}
                           </span>
-                          <p className="text-xs font-semibold text-[#0A0A0A]">
+                          <p className="text-xs font-semibold text-[#141414]">
                             {ord.model}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
                           <ServiceOrderStatusBadge status={ord.status} />
-                          <ExternalLink className="h-3.5 w-3.5 text-[#94A3B8]" />
+                          <ExternalLink className="h-3.5 w-3.5 text-[#8A8A84]" />
                         </div>
                       </Link>
                     ))}
@@ -337,7 +337,7 @@ export default function ClientesPage() {
 
               {/* Equipos entregados como Parte de Pago (Trade-in) */}
               {activeCustomer.tradeIns.length > 0 && (
-                <div className="space-y-2.5 border-t border-[#F1F5F9] pt-4">
+                <div className="space-y-2.5 border-t border-[#E5E5E0] pt-4">
                   <div className="flex items-center justify-between">
                     <span className="field-label">
                       Equipos Recibidos en Parte de Pago (Trade-in)
@@ -350,17 +350,17 @@ export default function ClientesPage() {
                     {activeCustomer.tradeIns.map((ti, idx) => (
                       <div
                         key={`${ti.invoice}-${idx}`}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#0052FF]/20 bg-[#EBF2FF]/40 px-3.5 py-2.5 text-xs"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#FF4500]/20 bg-[#FFF0EB]/40 px-3.5 py-2.5 text-xs"
                       >
                         <div>
-                          <p className="font-semibold text-[#0A0A0A]">
+                          <p className="font-semibold text-[#141414]">
                             {ti.model}
                           </p>
-                          <p className="font-mono text-[10.5px] text-[#475569]">
+                          <p className="font-mono text-[10.5px] text-[#52524E]">
                             S/N {ti.serial} · Aplicado en {ti.invoice} ({ti.date})
                           </p>
                         </div>
-                        <span className="font-mono font-bold tabular-nums text-[#0052FF]">
+                        <span className="font-mono font-bold tabular-nums text-[#FF4500]">
                           -{formatCurrency(ti.amountUsd)}
                         </span>
                       </div>
@@ -370,33 +370,33 @@ export default function ClientesPage() {
               )}
 
               {/* Compras */}
-              <div className="space-y-2.5 border-t border-[#F1F5F9] pt-4">
+              <div className="space-y-2.5 border-t border-[#E5E5E0] pt-4">
                 <div className="flex items-center justify-between">
                   <span className="field-label">Historial de Compras</span>
-                  <span className="font-mono text-sm font-semibold tabular-nums text-[#0A0A0A]">
+                  <span className="font-mono text-sm font-semibold tabular-nums text-[#141414]">
                     Total: {formatCurrency(activeCustomer.totalSpentUsd)}
                   </span>
                 </div>
                 {activeCustomer.purchases.length === 0 ? (
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[#8A8A84]">
                     Sin compras facturadas aún.
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#F1F5F9] rounded-xl border border-[#E2E8F0] overflow-hidden">
+                  <div className="divide-y divide-[#E5E5E0] rounded-xl border border-[#D6D6CE] overflow-hidden">
                     {activeCustomer.purchases.map((p) => (
                       <div
                         key={p.invoice}
                         className="flex items-center justify-between px-3.5 py-2.5 text-xs bg-white"
                       >
                         <div>
-                          <span className="font-mono font-semibold text-[#0A0A0A]">
+                          <span className="font-mono font-semibold text-[#141414]">
                             {p.invoice}
                           </span>
-                          <span className="text-[#94A3B8] ml-2">
+                          <span className="text-[#8A8A84] ml-2">
                             {p.date} · {p.method}
                           </span>
                         </div>
-                        <span className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
+                        <span className="font-mono font-semibold tabular-nums text-[#141414]">
                           {formatCurrency(p.totalUsd)}
                         </span>
                       </div>

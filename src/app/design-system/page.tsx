@@ -1,4 +1,4 @@
-import { Search, CreditCard, Trash2, Check } from "lucide-react";
+﻿import { Search, CreditCard, Trash2, Check } from "lucide-react";
 import {
   Badge,
   Button,
@@ -18,14 +18,14 @@ import {
 } from "@/components/ui";
 
 const COLOR_TOKENS = [
-  { name: "--bg-app", hex: "#F6F8FB", role: "Fondo principal de la app" },
+  { name: "--bg-app", hex: "#F4F4F0", role: "Fondo principal de la app" },
   { name: "--bg-surface", hex: "#FFFFFF", role: "Tarjetas y modales" },
-  { name: "--bg-subtle", hex: "#F1F5F9", role: "Totales y áreas secundarias" },
+  { name: "--bg-subtle", hex: "#E5E5E0", role: "Totales y áreas secundarias" },
   { name: "--bg-sidebar", hex: "#0F172A", role: "Sidebar de navegación" },
   { name: "--brand-primary", hex: "#4F46E5", role: "Acento Índigo Eléctrico" },
   { name: "--brand-hover", hex: "#4338CA", role: "Hover primario" },
   { name: "--brand-soft", hex: "#EEF2FF", role: "Selección activa y chips" },
-  { name: "--border-default", hex: "#E2E8F0", role: "Borde estándar" },
+  { name: "--border-default", hex: "#D6D6CE", role: "Borde estándar" },
 ];
 
 export default function DesignSystemPage() {
@@ -33,7 +33,7 @@ export default function DesignSystemPage() {
     <div className="space-y-6">
       <div>
         <h1>Sistema de Diseño — Retail Dinámico</h1>
-        <p className="mt-1 text-sm text-[#475569]">
+        <p className="mt-1 text-sm text-[#52524E]">
           Tokens visuales, jerarquía tipográfica y biblioteca base de componentes
           para operación POS y administrativa.
         </p>
@@ -53,7 +53,7 @@ export default function DesignSystemPage() {
           {COLOR_TOKENS.map((token) => (
             <div
               key={token.name}
-              className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] p-3"
+              className="flex items-center gap-3 rounded-xl border border-[#D6D6CE] p-3"
             >
               <div
                 className="h-10 w-10 shrink-0 rounded-xl border border-slate-200/80"
@@ -63,10 +63,10 @@ export default function DesignSystemPage() {
                 <p className="truncate font-mono text-xs font-semibold text-[#0F172A]">
                   {token.name}
                 </p>
-                <p className="font-mono text-[11px] text-[#475569]">
+                <p className="font-mono text-[11px] text-[#52524E]">
                   {token.hex}
                 </p>
-                <p className="truncate text-[11px] text-[#94A3B8]">
+                <p className="truncate text-[11px] text-[#8A8A84]">
                   {token.role}
                 </p>
               </div>
@@ -179,7 +179,7 @@ export default function DesignSystemPage() {
         <div className="space-y-3 min-w-0">
           <div>
             <h2>5. Tabla de Datos (Alineación Numérica)</h2>
-            <p className="text-xs text-[#475569]">
+            <p className="text-xs text-[#52524E]">
               Columnas de dinero alineadas a la derecha con tabular-nums.
             </p>
           </div>

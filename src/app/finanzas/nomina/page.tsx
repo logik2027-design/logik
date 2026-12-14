@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { BadgeDollarSign, CheckCircle2, Download } from "lucide-react";
@@ -138,7 +138,7 @@ export default function NominaPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Nómina y Liquidaciones · LogiK</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Cálculo quincenal para personal con acceso y sin acceso al sistema,
             comisiones, deducciones y pago multi-moneda (USD / Bs. a BCV).
           </p>
@@ -147,7 +147,7 @@ export default function NominaPage() {
           <input
             value={periodLabel}
             onChange={(e) => setPeriodLabel(e.target.value)}
-            className="h-9 rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0A0A0A]"
+            className="h-9 rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#141414]"
           />
           <Button
             variant="primary"
@@ -166,22 +166,22 @@ export default function NominaPage() {
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Total Nómina ({periodLabel})</span>
-            <BadgeDollarSign className="h-4 w-4 text-[#0052FF]" />
+            <BadgeDollarSign className="h-4 w-4 text-[#FF4500]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
             {formatCurrency(totalPayrollUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
             {formatCurrency(totalPayrollUsd * exchangeRate, "VES")} a BCV
           </p>
         </Card>
 
         <Card padding="md">
           <span className="field-label">Personal Activo en Nómina</span>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0052FF]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#FF4500]">
             {staff.length} personas
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             {staff.length - noAccessCount} con acceso ERP · {noAccessCount} sin
             acceso al sistema
           </p>
@@ -192,7 +192,7 @@ export default function NominaPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#047857]">
             {formatCurrency(totalSalesUsd)}
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Ventas efectivas POS sincronizadas
           </p>
         </Card>
@@ -223,7 +223,7 @@ export default function NominaPage() {
               return (
                 <TableRow key={row.member.id}>
                   <TableCell>
-                    <p className="font-semibold text-[#0A0A0A]">
+                    <p className="font-semibold text-[#141414]">
                       {row.member.fullName}
                     </p>
                     <p className="font-mono text-[10px] text-[#64748B]">
@@ -268,7 +268,7 @@ export default function NominaPage() {
                     />
                   </TableCell>
                   <TableCell numeric>
-                    <p className="font-mono text-xs font-bold tabular-nums text-[#0A0A0A]">
+                    <p className="font-mono text-xs font-bold tabular-nums text-[#141414]">
                       {formatCurrency(row.netUsd)}
                     </p>
                     <p className="font-mono text-[10px] tabular-nums text-[#64748B]">
@@ -284,7 +284,7 @@ export default function NominaPage() {
                         size="sm"
                         onClick={() => void handlePayMember(row)}
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#0052FF]" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#FF4500]" />
                         Registrar Pago
                       </Button>
                     )}

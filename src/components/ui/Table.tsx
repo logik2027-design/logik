@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export const TableContainer = React.forwardRef<
@@ -8,7 +8,7 @@ export const TableContainer = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.07)]",
+      "rounded-2xl border border-[#D6D6CE] bg-white overflow-hidden shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.07)]",
       className
     )}
     {...props}
@@ -37,7 +37,7 @@ export const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wider text-[#475569]",
+      "bg-[#F8FAFC] border-b border-[#D6D6CE] text-[11px] font-semibold uppercase tracking-wider text-[#52524E]",
       className
     )}
     {...props}
@@ -101,7 +101,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
       ref={ref}
       align={align}
       className={cn(
-        "px-4 py-3.5 align-middle text-[#0A0A0A] [&_button]:whitespace-nowrap [&_a]:whitespace-nowrap",
+        "px-4 py-3.5 align-middle text-[#141414] [&_button]:whitespace-nowrap [&_a]:whitespace-nowrap",
         numeric && "text-right font-mono tabular-nums font-medium whitespace-nowrap",
         !numeric && align === "right" && "text-right whitespace-nowrap",
         align === "center" && "text-center",

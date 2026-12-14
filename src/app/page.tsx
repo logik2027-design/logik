@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -99,7 +99,7 @@ const PERIOD_DATASETS: Record<PeriodKey, PeriodDataset> = {
       {
         key: "pos",
         label: "Punto de Venta",
-        color: "#0052FF",
+        color: "#FF4500",
         txCount: 2,
         amountUsd: 620.0,
         showVes: true,
@@ -158,7 +158,7 @@ const PERIOD_DATASETS: Record<PeriodKey, PeriodDataset> = {
       {
         key: "pos",
         label: "Punto de Venta",
-        color: "#0052FF",
+        color: "#FF4500",
         txCount: 11,
         amountUsd: 3940.0,
         showVes: true,
@@ -215,7 +215,7 @@ const PERIOD_DATASETS: Record<PeriodKey, PeriodDataset> = {
       {
         key: "pos",
         label: "Punto de Venta",
-        color: "#0052FF",
+        color: "#FF4500",
         txCount: 39,
         amountUsd: 14180.0,
         showVes: true,
@@ -253,9 +253,9 @@ function getPaymentPillStyle(method: string): string {
     return "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]";
   }
   if (m.includes("punto")) {
-    return "bg-[#EBF2FF] text-[#0052FF] border-[#BFDBFE]";
+    return "bg-[#FFF0EB] text-[#FF4500] border-[#FFCCBA]";
   }
-  return "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]";
+  return "bg-[#E5E5E0] text-[#334155] border-[#CBD5E1]";
 }
 
 export default function DashboardPage() {
@@ -462,13 +462,13 @@ export default function DashboardPage() {
         {/* Izquierda: Título + fecha + selector de periodo */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 min-w-0">
           <div className="min-w-0">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A]">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#141414]">
               Resumen Operativo
             </h1>
-            <p className="text-xs capitalize text-[#475569] mt-0.5 flex flex-wrap items-center gap-2">
+            <p className="text-xs capitalize text-[#52524E] mt-0.5 flex flex-wrap items-center gap-2">
               <span>{todayFormatted}</span>
               <span className="text-[#CBD5E1]">·</span>
-              <span className="font-mono text-[11px] font-semibold normal-case text-[#0052FF]">
+              <span className="font-mono text-[11px] font-semibold normal-case text-[#FF4500]">
                 {activeBranch === "Consolidada" ? "Todas las Sedes" : activeBranch}
               </span>
             </p>
@@ -476,7 +476,7 @@ export default function DashboardPage() {
 
           {/* Selector de periodo segmentado */}
           <div
-            className="inline-flex w-fit items-center rounded-xl border border-[#E2E8F0] bg-white p-1"
+            className="inline-flex w-fit items-center rounded-xl border border-[#D6D6CE] bg-white p-1"
             role="tablist"
             aria-label="Periodo del dashboard"
           >
@@ -499,8 +499,8 @@ export default function DashboardPage() {
                 className={cn(
                   "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                   period === key
-                    ? "bg-[#0A0A0A] text-white"
-                    : "text-[#475569] hover:text-[#0A0A0A]"
+                    ? "bg-[#141414] text-white"
+                    : "text-[#52524E] hover:text-[#141414]"
                 )}
               >
                 {label}
@@ -517,7 +517,7 @@ export default function DashboardPage() {
               type="button"
               onClick={() => setRatePopoverOpen((v) => !v)}
               title="Haz clic para editar la Tasa BCV y recalcular los montos en Bs."
-              className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-[#0A0A0A] hover:border-[#0052FF]/50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D6D6CE] bg-white px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-[#141414] hover:border-[#FF4500]/50 transition-colors"
             >
               <span className="h-2 w-2 rounded-full bg-[#10B981]" />
               <span>BCV: Bs. {exchangeRate.toFixed(2)}</span>
@@ -525,15 +525,15 @@ export default function DashboardPage() {
             </button>
 
             {ratePopoverOpen && (
-              <div className="absolute right-0 z-40 mt-2 w-72 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xl">
+              <div className="absolute right-0 z-40 mt-2 w-72 rounded-2xl border border-[#D6D6CE] bg-white p-4 shadow-xl">
                 <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-xs font-bold text-[#0A0A0A]">
+                  <span className="text-xs font-bold text-[#141414]">
                     Actualizar Tasa BCV (Bs./USD)
                   </span>
                   <button
                     type="button"
                     onClick={() => setRatePopoverOpen(false)}
-                    className="text-[#94A3B8] hover:text-[#0A0A0A]"
+                    className="text-[#8A8A84] hover:text-[#141414]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -545,7 +545,7 @@ export default function DashboardPage() {
                     min="1"
                     value={rateInput}
                     onChange={(e) => setRateInput(e.target.value)}
-                    className="h-9 w-full rounded-xl border border-[#CBD5E1] px-3 font-mono text-sm font-semibold tabular-nums text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                    className="h-9 w-full rounded-xl border border-[#CBD5E1] px-3 font-mono text-sm font-semibold tabular-nums text-[#141414] focus:border-[#FF4500] focus:outline-none"
                     autoFocus
                   />
                   <div className="flex items-center justify-between gap-2">
@@ -553,7 +553,7 @@ export default function DashboardPage() {
                       type="button"
                       onClick={() => void refreshRates()}
                       disabled={isSyncingRates}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052FF] hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FF4500] hover:underline"
                     >
                       <RefreshCw
                         className={cn(
@@ -565,7 +565,7 @@ export default function DashboardPage() {
                     </button>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1 rounded-full bg-[#0052FF] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#003ECC]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#FF4500] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#E03D00]"
                     >
                       <Check className="h-3.5 w-3.5" />
                       Aplicar
@@ -590,7 +590,7 @@ export default function DashboardPage() {
               variant="primary"
               size="sm"
               shape="pill"
-              className="bg-[#0052FF] hover:bg-[#003ECC]"
+              className="bg-[#FF4500] hover:bg-[#E03D00]"
             >
               <Plus className="h-3.5 w-3.5" />
               Nueva Venta
@@ -602,7 +602,7 @@ export default function DashboardPage() {
             href="/tv-estadio"
             title="Abrir TV Estadio"
             aria-label="Abrir TV Estadio"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0A0A0A] hover:border-[#0052FF] hover:text-[#0052FF] transition-colors"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6D6CE] bg-white text-[#141414] hover:border-[#FF4500] hover:text-[#FF4500] transition-colors"
           >
             <Tv className="h-4 w-4" />
           </Link>
@@ -612,18 +612,18 @@ export default function DashboardPage() {
       {/* 2. FRANJA DE KPIS PRINCIPALES (GRID 4 TARJETAS) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* KPI 1: Ventas del Periodo (Multi-Moneda) */}
-        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+        <Card padding="md" className="rounded-2xl border border-[#D6D6CE] bg-white">
           <div className="flex items-center justify-between gap-2">
             <span className="field-label">Ventas · {dataset.label}</span>
             <span className="inline-flex items-center rounded-full bg-[#ECFDF5] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[#047857]">
               {dataset.deltaPct}
             </span>
           </div>
-          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#141414]">
             {formatCurrency(effectiveSalesUsd)}
           </p>
           <div className="mt-1.5 flex items-baseline justify-between gap-2">
-            <span className="font-mono text-xs tabular-nums text-[#475569]">
+            <span className="font-mono text-xs tabular-nums text-[#52524E]">
               {formatCurrency(effectiveSalesVes, "VES")}
             </span>
             <span className="font-mono text-[11px] tabular-nums text-[#64748B]">
@@ -633,24 +633,24 @@ export default function DashboardPage() {
         </Card>
 
         {/* KPI 2: Meta Diaria / Semanal / Mensual */}
-        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+        <Card padding="md" className="rounded-2xl border border-[#D6D6CE] bg-white">
           <div className="flex items-center justify-between gap-2">
             <span className="field-label">{dataset.goalLabel}</span>
-            <span className="font-mono text-[11px] font-semibold tabular-nums text-[#475569]">
+            <span className="font-mono text-[11px] font-semibold tabular-nums text-[#52524E]">
               Obj. {formatCurrency(dataset.goalUsd)}
             </span>
           </div>
-          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#141414]">
             {goalPct.toFixed(1)}%
           </p>
           <div className="mt-2.5 space-y-1.5">
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5E5E0]">
               <div
-                className="h-full rounded-full bg-[#0052FF] transition-all duration-300"
+                className="h-full rounded-full bg-[#FF4500] transition-all duration-300"
                 style={{ width: `${goalPct}%` }}
               />
             </div>
-            <p className="font-mono text-[11px] tabular-nums text-[#475569]">
+            <p className="font-mono text-[11px] tabular-nums text-[#52524E]">
               {remainingToGoalUsd > 0
                 ? `Restan ${formatCurrency(remainingToGoalUsd)} para la meta`
                 : "Meta superada ✓"}
@@ -659,24 +659,24 @@ export default function DashboardPage() {
         </Card>
 
         {/* KPI 3: Órdenes de Taller Activas */}
-        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+        <Card padding="md" className="rounded-2xl border border-[#D6D6CE] bg-white">
           <div className="flex items-center justify-between gap-2">
             <span className="field-label">Órdenes de Taller Activas</span>
-            <Wrench className="h-4 w-4 text-[#475569]" />
+            <Wrench className="h-4 w-4 text-[#52524E]" />
           </div>
-          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#141414]">
             {activeWorkshopOrders.length}{" "}
-            <span className="font-sans text-sm font-semibold text-[#475569]">
+            <span className="font-sans text-sm font-semibold text-[#52524E]">
               equipos
             </span>
           </p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#475569]">
+          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#52524E]">
             <span className="inline-flex items-center gap-1 font-mono tabular-nums">
               <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
               {diagCount} diag.
             </span>
             <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-              <span className="h-2 w-2 rounded-full bg-[#0052FF]" />
+              <span className="h-2 w-2 rounded-full bg-[#FF4500]" />
               {repairCount} rep.
             </span>
             <span className="inline-flex items-center gap-1 font-mono tabular-nums">
@@ -687,27 +687,27 @@ export default function DashboardPage() {
         </Card>
 
         {/* KPI 4: Stock Refurbished Certificado */}
-        <Card padding="md" className="rounded-2xl border border-[#E2E8F0] bg-white">
+        <Card padding="md" className="rounded-2xl border border-[#D6D6CE] bg-white">
           <div className="flex items-center justify-between gap-2">
             <span className="field-label">Stock Refurbished Cert.</span>
             {pendingCertifyCount > 0 && (
               <Link
                 href="/taller"
-                className="rounded-full bg-[#EBF2FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0052FF] hover:underline"
+                className="rounded-full bg-[#FFF0EB] px-2 py-0.5 font-mono text-[10px] font-bold text-[#FF4500] hover:underline"
               >
                 +{pendingCertifyCount} por certificar
               </Link>
             )}
           </div>
-          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#0A0A0A]">
+          <p className="mt-2.5 font-mono text-3xl font-extrabold tabular-nums tracking-tight text-[#141414]">
             {certifiedLaptopUnits}{" "}
-            <span className="font-sans text-sm font-semibold text-[#475569]">
+            <span className="font-sans text-sm font-semibold text-[#52524E]">
               unidades
             </span>
           </p>
-          <p className="mt-1.5 font-mono text-xs tabular-nums text-[#475569]">
+          <p className="mt-1.5 font-mono text-xs tabular-nums text-[#52524E]">
             Valorizado en{" "}
-            <strong className="text-[#0A0A0A]">
+            <strong className="text-[#141414]">
               {formatCurrency(certifiedStockValueUsd)}
             </strong>
           </p>
@@ -719,17 +719,17 @@ export default function DashboardPage() {
         {/* COLUMNA IZQUIERDA (7 cols): Métodos de Pago + Tendencia */}
         <div className="space-y-6 xl:col-span-7 min-w-0">
           {/* 3.1 Desglose por Método de Pago (Caja en Tiempo Real) */}
-          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+          <Card padding="lg" className="rounded-2xl border border-[#D6D6CE] bg-white space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+                <h2 className="text-base font-bold text-[#141414]">
                   Desglose por Método de Pago
                 </h2>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-[#52524E]">
                   Caja en tiempo real · Periodo {dataset.label}
                 </p>
               </div>
-              <span className="font-mono text-xs font-semibold tabular-nums text-[#475569]">
+              <span className="font-mono text-xs font-semibold tabular-nums text-[#52524E]">
                 Total: {formatCurrency(totalChannelsUsd)}
               </span>
             </div>
@@ -755,7 +755,7 @@ export default function DashboardPage() {
                           className="h-2.5 w-2.5 rounded-full shrink-0"
                           style={{ backgroundColor: ch.color }}
                         />
-                        <span className="font-semibold text-[#0A0A0A]">
+                        <span className="font-semibold text-[#141414]">
                           {ch.label}
                         </span>
                         <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
@@ -765,7 +765,7 @@ export default function DashboardPage() {
 
                       <div className="flex flex-wrap items-baseline gap-2.5 font-mono tabular-nums">
                         {ch.showVes && (
-                          <span className="text-[11px] text-[#475569]">
+                          <span className="text-[11px] text-[#52524E]">
                             {formatCurrency(vesEq, "VES")}
                           </span>
                         )}
@@ -775,7 +775,7 @@ export default function DashboardPage() {
                             {formatCurrency(casheaFin)}
                           </span>
                         )}
-                        <strong className="text-[#0A0A0A]">
+                        <strong className="text-[#141414]">
                           {formatCurrency(ch.amountUsd)}
                         </strong>
                         <span className="w-11 text-right text-[11px] text-[#64748B]">
@@ -784,7 +784,7 @@ export default function DashboardPage() {
                       </div>
                     </div>
 
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5E5E0]">
                       <div
                         className="h-full rounded-full transition-all duration-300"
                         style={{
@@ -798,16 +798,16 @@ export default function DashboardPage() {
               })}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#F1F5F9] pt-3.5 text-xs">
+            <div className="flex items-center justify-between border-t border-[#E5E5E0] pt-3.5 text-xs">
               <span className="text-[#64748B]">
                 Equivalente en Bs. calculado a BCV{" "}
-                <span className="font-mono font-semibold text-[#0A0A0A] tabular-nums">
+                <span className="font-mono font-semibold text-[#141414] tabular-nums">
                   {exchangeRate.toFixed(2)}
                 </span>
               </span>
               <Link
                 href="/ventas"
-                className="inline-flex items-center gap-1 font-semibold text-[#0052FF] hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-[#FF4500] hover:underline"
               >
                 Ir a Caja y Arqueo
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -816,13 +816,13 @@ export default function DashboardPage() {
           </Card>
 
           {/* 3.2 Tendencia de Ingresos (Gráfico Minimalista) */}
-          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+          <Card padding="lg" className="rounded-2xl border border-[#D6D6CE] bg-white space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+                <h2 className="text-base font-bold text-[#141414]">
                   Tendencia de Ingresos
                 </h2>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-[#52524E]">
                   {period === "hoy"
                     ? "Distribución por hora"
                     : period === "7d"
@@ -830,21 +830,21 @@ export default function DashboardPage() {
                       : "Distribución semanal del mes"}
                 </p>
               </div>
-              <div className="flex items-center gap-4 text-[11px] font-medium text-[#475569]">
+              <div className="flex items-center gap-4 text-[11px] font-medium text-[#52524E]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0052FF]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#FF4500]" />
                   Laptops Refurbished
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0A0A0A]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#141414]" />
                   Taller y Upgrades
                 </span>
               </div>
             </div>
 
-            {/* Gráfico de barras apiladas con tooltip #0A0A0A */}
+            {/* Gráfico de barras apiladas con tooltip #141414 */}
             <div className="relative pt-8">
-              <div className="flex h-48 items-end justify-between gap-2 sm:gap-3 border-b border-[#E2E8F0] pb-2">
+              <div className="flex h-48 items-end justify-between gap-2 sm:gap-3 border-b border-[#D6D6CE] pb-2">
                 {dataset.trend.map((pt, idx) => {
                   const total = pt.refurbishedUsd + pt.workshopUsd;
                   const refPct = (pt.refurbishedUsd / maxTrendTotal) * 100;
@@ -861,9 +861,9 @@ export default function DashboardPage() {
                       tabIndex={0}
                       className="relative flex h-full flex-1 flex-col items-center justify-end outline-none group cursor-pointer"
                     >
-                      {/* Tooltip #0A0A0A */}
+                      {/* Tooltip #141414 */}
                       {isHovered && (
-                        <div className="pointer-events-none absolute -top-12 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-xl bg-[#0A0A0A] px-3 py-2 text-white shadow-lg">
+                        <div className="pointer-events-none absolute -top-12 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-xl bg-[#141414] px-3 py-2 text-white shadow-lg">
                           <p className="font-mono text-[10px] text-slate-300">
                             {pt.label} · Total {formatCurrency(total)}
                           </p>
@@ -883,7 +883,7 @@ export default function DashboardPage() {
                         {pt.workshopUsd > 0 && (
                           <div
                             className={cn(
-                              "w-full rounded-t-md bg-[#0A0A0A] transition-opacity",
+                              "w-full rounded-t-md bg-[#141414] transition-opacity",
                               hoveredBarIdx !== null && !isHovered && "opacity-40"
                             )}
                             style={{ height: `${Math.max(4, workPct)}%` }}
@@ -892,7 +892,7 @@ export default function DashboardPage() {
                         {pt.refurbishedUsd > 0 && (
                           <div
                             className={cn(
-                              "w-full bg-[#0052FF] transition-opacity",
+                              "w-full bg-[#FF4500] transition-opacity",
                               pt.workshopUsd === 0 ? "rounded-t-md" : "rounded-t-[2px]",
                               "rounded-b-sm",
                               hoveredBarIdx !== null && !isHovered && "opacity-40"
@@ -923,19 +923,19 @@ export default function DashboardPage() {
         {/* COLUMNA DERECHA (5 cols): Pulso de Taller + Stock Refurbished */}
         <div className="space-y-6 xl:col-span-5 min-w-0">
           {/* 3.3 Estado del Servicio Técnico */}
-          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+          <Card padding="lg" className="rounded-2xl border border-[#D6D6CE] bg-white space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+                <h2 className="text-base font-bold text-[#141414]">
                   Estado del Servicio Técnico
                 </h2>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-[#52524E]">
                   Priorizando órdenes por aprobar y urgentes.
                 </p>
               </div>
               <Link
                 href="/taller"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052FF] hover:underline shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF4500] hover:underline shrink-0"
               >
                 Ver Tablero
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -951,14 +951,14 @@ export default function DashboardPage() {
                 return (
                   <div
                     key={order.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3 hover:border-[#0052FF]/40 hover:bg-white transition-colors"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-3 hover:border-[#FF4500]/40 hover:bg-white transition-colors"
                   >
                     <Link
                       href={`/taller/${order.id}`}
                       className="min-w-0 flex-1 space-y-0.5"
                     >
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono text-xs font-bold text-[#0052FF]">
+                        <span className="font-mono text-xs font-bold text-[#FF4500]">
                           {order.folio}
                         </span>
                         {order.priority === "Urgente" && (
@@ -970,10 +970,10 @@ export default function DashboardPage() {
                           · {order.elapsedLabel}
                         </span>
                       </div>
-                      <p className="truncate text-sm font-semibold text-[#0A0A0A]">
+                      <p className="truncate text-sm font-semibold text-[#141414]">
                         {order.device.brand} {order.device.model}
                       </p>
-                      <p className="truncate text-xs text-[#475569]">
+                      <p className="truncate text-xs text-[#52524E]">
                         {order.customer.fullName}
                       </p>
                     </Link>
@@ -985,14 +985,14 @@ export default function DashboardPage() {
                         target="_blank"
                         rel="noreferrer"
                         title="Contactar cliente por WhatsApp"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#047857] hover:border-[#047857]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#D6D6CE] bg-white text-[#047857] hover:border-[#047857]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
                       </a>
                       <Link
                         href={`/taller/${order.id}`}
                         title="Abrir ficha de taller"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0A0A0A] hover:border-[#0052FF] hover:text-[#0052FF]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#D6D6CE] bg-white text-[#141414] hover:border-[#FF4500] hover:text-[#FF4500]"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
@@ -1004,19 +1004,19 @@ export default function DashboardPage() {
           </Card>
 
           {/* 3.4 Distribución de Stock Refurbished */}
-          <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+          <Card padding="lg" className="rounded-2xl border border-[#D6D6CE] bg-white space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+                <h2 className="text-base font-bold text-[#141414]">
                   Distribución de Stock Refurbished
                 </h2>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-[#52524E]">
                   Clasificación estética y alertas de reposición.
                 </p>
               </div>
               <Link
                 href="/inventario"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052FF] hover:underline shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF4500] hover:underline shrink-0"
               >
                 Ver Inventario
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -1025,11 +1025,11 @@ export default function DashboardPage() {
 
             {/* 3 mini-bloques por grado estético */}
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-xl border border-[#E2E8F0] border-t-2 border-t-[#0052FF] bg-[#F6F8FB] p-3">
-                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#475569]">
+              <div className="rounded-xl border border-[#D6D6CE] border-t-2 border-t-[#FF4500] bg-[#F4F4F0] p-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#52524E]">
                   Grado A+
                 </p>
-                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#0A0A0A]">
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#141414]">
                   {gradeCounts.aPlus}
                   <span className="ml-1 font-sans text-xs font-medium text-[#64748B]">
                     uds
@@ -1037,11 +1037,11 @@ export default function DashboardPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E2E8F0] border-t-2 border-t-[#0A0A0A] bg-[#F6F8FB] p-3">
-                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#475569]">
+              <div className="rounded-xl border border-[#D6D6CE] border-t-2 border-t-[#141414] bg-[#F4F4F0] p-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#52524E]">
                   Grado A
                 </p>
-                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#0A0A0A]">
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#141414]">
                   {gradeCounts.a}
                   <span className="ml-1 font-sans text-xs font-medium text-[#64748B]">
                     uds
@@ -1049,11 +1049,11 @@ export default function DashboardPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E2E8F0] border-t-2 border-t-[#94A3B8] bg-[#F6F8FB] p-3">
-                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#475569]">
+              <div className="rounded-xl border border-[#D6D6CE] border-t-2 border-t-[#8A8A84] bg-[#F4F4F0] p-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#52524E]">
                   Grado B
                 </p>
-                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#0A0A0A]">
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-[#141414]">
                   {gradeCounts.b}
                   <span className="ml-1 font-sans text-xs font-medium text-[#64748B]">
                     uds
@@ -1063,15 +1063,15 @@ export default function DashboardPage() {
             </div>
 
             {/* Alertas de Reposición (Stock Bajo) */}
-            <div className="space-y-2 border-t border-[#F1F5F9] pt-3">
+            <div className="space-y-2 border-t border-[#E5E5E0] pt-3">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0A]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141414]">
                   <AlertTriangle className="h-3.5 w-3.5 text-[#B45309]" />
                   Alertas de Reposición (Stock Bajo)
                 </span>
                 <Link
                   href="/inventario/cobertura"
-                  className="font-mono text-[11px] font-semibold text-[#0052FF] hover:underline"
+                  className="font-mono text-[11px] font-semibold text-[#FF4500] hover:underline"
                 >
                   Cobertura →
                 </Link>
@@ -1082,14 +1082,14 @@ export default function DashboardPage() {
                   Todo el inventario se encuentra por encima del mínimo.
                 </p>
               ) : (
-                <div className="divide-y divide-[#F1F5F9]">
+                <div className="divide-y divide-[#E5E5E0]">
                   {lowStockItems.map((item) => (
                     <div
                       key={item.id}
                       className="flex items-center justify-between gap-2 py-2 text-xs"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-[#0A0A0A]">
+                        <p className="truncate font-semibold text-[#141414]">
                           {item.name}
                         </p>
                         <p className="font-mono text-[10px] text-[#64748B]">
@@ -1114,18 +1114,18 @@ export default function DashboardPage() {
       </div>
 
       {/* 4. FILA INFERIOR — ACTIVIDAD RECIENTE (TABLA LIMPIA A TODO LO ANCHO) */}
-      <Card padding="lg" className="rounded-2xl border border-[#E2E8F0] bg-white space-y-4">
+      <Card padding="lg" className="rounded-2xl border border-[#D6D6CE] bg-white space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-base font-bold text-[#0A0A0A]">
+            <h2 className="text-base font-bold text-[#141414]">
               Últimas Operaciones
             </h2>
-            <p className="text-xs text-[#475569]">
+            <p className="text-xs text-[#52524E]">
               Actividad consolidada de mostrador POS y Laboratorio Técnico.
             </p>
           </div>
 
-          <div className="inline-flex w-fit rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1">
+          <div className="inline-flex w-fit rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-1">
             {(
               [
                 ["todas", "Todas"],
@@ -1140,8 +1140,8 @@ export default function DashboardPage() {
                 className={cn(
                   "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                   activityTab === tabKey
-                    ? "bg-[#0A0A0A] text-white"
-                    : "text-[#475569] hover:text-[#0A0A0A]"
+                    ? "bg-[#141414] text-white"
+                    : "text-[#52524E] hover:text-[#141414]"
                 )}
               >
                 {label}
@@ -1170,7 +1170,7 @@ export default function DashboardPage() {
                   <TableCell className="font-mono text-xs text-[#64748B] whitespace-nowrap">
                     {row.time}
                   </TableCell>
-                  <TableCell className="font-mono text-xs font-bold text-[#0052FF] whitespace-nowrap">
+                  <TableCell className="font-mono text-xs font-bold text-[#FF4500] whitespace-nowrap">
                     {row.folio}
                   </TableCell>
                   <TableCell>
@@ -1181,10 +1181,10 @@ export default function DashboardPage() {
                       {row.type}
                     </Badge>
                   </TableCell>
-                  <TableCell className="font-semibold text-[#0A0A0A] max-w-[170px] truncate">
+                  <TableCell className="font-semibold text-[#141414] max-w-[170px] truncate">
                     {row.customer}
                   </TableCell>
-                  <TableCell className="font-mono text-[11px] text-[#475569] max-w-[230px] truncate">
+                  <TableCell className="font-mono text-[11px] text-[#52524E] max-w-[230px] truncate">
                     {row.detail}
                   </TableCell>
                   <TableCell>
@@ -1198,7 +1198,7 @@ export default function DashboardPage() {
                     </span>
                   </TableCell>
                   <TableCell numeric>
-                    <p className="font-mono text-xs font-bold tabular-nums text-[#0A0A0A]">
+                    <p className="font-mono text-xs font-bold tabular-nums text-[#141414]">
                       {formatCurrency(row.amountUsd)}
                     </p>
                     <p className="font-mono text-[10px] tabular-nums text-[#64748B]">
@@ -1208,7 +1208,7 @@ export default function DashboardPage() {
                   <TableCell align="right">
                     <Link
                       href={row.href}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-semibold text-[#0A0A0A] hover:border-[#0052FF] hover:text-[#0052FF] transition-colors"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#D6D6CE] bg-white px-2.5 py-1 text-xs font-semibold text-[#141414] hover:border-[#FF4500] hover:text-[#FF4500] transition-colors"
                     >
                       {row.type === "Venta" ? (
                         <>

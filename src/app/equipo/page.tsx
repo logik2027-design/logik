@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -151,7 +151,7 @@ export default function EquipoPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Personal y Accesos · LogiK</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Gestión de equipo con acceso <strong>Passwordless</strong> (sin
             contraseña) y registro de <strong>personal sin acceso al ERP</strong>{" "}
             para nómina y operación.
@@ -170,36 +170,36 @@ export default function EquipoPage() {
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Total Equipo Activo</span>
-            <UserCheck className="h-4 w-4 text-[#0052FF]" />
+            <UserCheck className="h-4 w-4 text-[#FF4500]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
             {staff.length} personas
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Sincronizado con Nómina (/finanzas/nomina)
           </p>
         </Card>
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Con Acceso Passwordless</span>
-            <Sparkles className="h-4 w-4 text-[#0052FF]" />
+            <Sparkles className="h-4 w-4 text-[#FF4500]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0052FF]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#FF4500]">
             {withAccessCount}
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Asesores, técnicos, cajeros y administradores
           </p>
         </Card>
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Sin Acceso al Sistema</span>
-            <UserX className="h-4 w-4 text-[#475569]" />
+            <UserX className="h-4 w-4 text-[#52524E]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
             {withoutAccessCount}
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Mensajeros, apoyo operativo y mantenimiento
           </p>
         </Card>
@@ -215,12 +215,12 @@ export default function EquipoPage() {
       <Card padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2>Registrar Colaborador</h2>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-1.5 text-xs font-semibold text-[#0A0A0A]">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#141414]">
             <input
               type="checkbox"
               checked={hasSystemAccess}
               onChange={(e) => setHasSystemAccess(e.target.checked)}
-              className="h-4 w-4 accent-[#0052FF]"
+              className="h-4 w-4 accent-[#FF4500]"
             />
             Habilitar acceso Passwordless al sistema
           </label>
@@ -298,7 +298,7 @@ export default function EquipoPage() {
 
       {/* Filtros + Tabla */}
       <div className="space-y-3">
-        <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-white p-1">
+        <div className="inline-flex rounded-xl border border-[#D6D6CE] bg-white p-1">
           {(
             [
               ["todos", "Todo el Equipo"],
@@ -313,8 +313,8 @@ export default function EquipoPage() {
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                 filter === id
-                  ? "bg-[#0A0A0A] text-white"
-                  : "text-[#475569] hover:text-[#0A0A0A]"
+                  ? "bg-[#141414] text-white"
+                  : "text-[#52524E] hover:text-[#141414]"
               )}
             >
               {label}
@@ -338,13 +338,13 @@ export default function EquipoPage() {
               {filtered.map((m) => (
                 <TableRow key={m.id}>
                   <TableCell>
-                    <p className="font-semibold text-[#0A0A0A]">{m.fullName}</p>
+                    <p className="font-semibold text-[#141414]">{m.fullName}</p>
                     <p className="font-mono text-[10px] text-[#64748B]">
                       {m.idNumber} {m.email ? `· ${m.email}` : ""}
                     </p>
                   </TableCell>
                   <TableCell>
-                    <p className="text-xs font-semibold text-[#0A0A0A]">
+                    <p className="text-xs font-semibold text-[#141414]">
                       {m.roleTitle}
                     </p>
                     <p className="text-[11px] text-[#64748B]">{m.department}</p>
@@ -372,11 +372,11 @@ export default function EquipoPage() {
                         size="sm"
                         onClick={() => void handleSendMagicLink(m)}
                       >
-                        <Mail className="h-3.5 w-3.5 text-[#0052FF]" />
+                        <Mail className="h-3.5 w-3.5 text-[#FF4500]" />
                         Enviar Enlace Mágico
                       </Button>
                     ) : (
-                      <span className="text-[11px] text-[#94A3B8]">
+                      <span className="text-[11px] text-[#8A8A84]">
                         Solo nómina
                       </span>
                     )}

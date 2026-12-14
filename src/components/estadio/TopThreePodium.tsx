@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import type { EstadioAdvisor } from "@/config/logikEstadioConfig";
 import { cn } from "@/lib/utils";
 
@@ -46,12 +46,12 @@ export function TopThreePodium({ topThree }: TopThreePodiumProps) {
   ];
 
   return (
-    <section className="rounded-2xl border border-[#1E293B] bg-[#14161A] p-4 xl:p-5 flex flex-col justify-between min-h-0">
+    <section className="rounded-2xl border border-[#2E2E2B] bg-[#1C1C1A] p-4 xl:p-5 flex flex-col justify-between min-h-0">
       <div className="flex items-center justify-between gap-2 mb-3">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#8A8A84]">
           Podio Top 3
         </span>
-        <span className="font-mono text-[11px] text-[#0052FF] font-semibold">
+        <span className="font-mono text-[11px] text-[#FF4500] font-semibold">
           Líderes del Día
         </span>
       </div>
@@ -66,8 +66,8 @@ export function TopThreePodium({ topThree }: TopThreePodiumProps) {
                 "flex flex-col items-center justify-between rounded-xl border p-3 text-center transition-all duration-500",
                 slot.heightClass,
                 slot.highlight
-                  ? "border-[#0052FF] bg-[#0052FF]/10 shadow-[0_0_24px_rgba(0,82,255,0.16)]"
-                  : "border-[#1E293B] bg-[#0A0A0A]/80"
+                  ? "border-[#FF4500] bg-[#FF4500]/10 shadow-[0_0_24px_rgba(255, 69, 0,0.16)]"
+                  : "border-[#2E2E2B] bg-[#141414]/80"
               )}
             >
               <div className="flex flex-col items-center gap-1.5">
@@ -82,8 +82,8 @@ export function TopThreePodium({ topThree }: TopThreePodiumProps) {
                   className={cn(
                     "flex items-center justify-center rounded-full font-mono font-bold",
                     slot.highlight
-                      ? "h-11 w-11 bg-[#0052FF] text-white text-sm"
-                      : "h-9 w-9 bg-[#1E293B] text-white text-xs"
+                      ? "h-11 w-11 bg-[#FF4500] text-white text-sm"
+                      : "h-9 w-9 bg-[#2E2E2B] text-white text-xs"
                   )}
                 >
                   {slot.advisor.initials}
@@ -98,7 +98,7 @@ export function TopThreePodium({ topThree }: TopThreePodiumProps) {
                 <p className="font-mono text-sm xl:text-base font-extrabold tabular-nums text-white">
                   {fmt(slot.advisor.totalUsd)}
                 </p>
-                <p className="font-mono text-[10px] tabular-nums text-[#94A3B8]">
+                <p className="font-mono text-[10px] tabular-nums text-[#8A8A84]">
                   {slot.advisor.dealsCount} cierres
                 </p>
               </div>

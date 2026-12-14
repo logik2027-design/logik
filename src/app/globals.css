@@ -3,35 +3,48 @@
 @tailwind utilities;
 
 :root {
-  /* Base y Superficies — Minimalismo Industrial Suizo (LogiK) */
-  --logik-white: #FFFFFF;
-  --logik-ice: #F6F8FB;
-  --logik-subtle: #F1F5F9;
-  --logik-black: #0A0A0A;
-  --logik-surface-dark: #14161A;
+  /* ========================================================================
+     SISTEMA INDUSTRIAL SUIZO LOGIK — REGLA 60-30-10
+     ======================================================================== */
 
-  /* Textos y Bordes */
-  --text-primary: #0A0A0A;
-  --text-secondary: #475569;
-  --text-muted: #94A3B8;
-  --border-light: #E2E8F0;
-  --border-dark: #1E293B;
+  /* 60% Base Clara y Aireada */
+  --logik-bg: #F4F4F0;
+  --logik-surface: #FFFFFF;
+  --logik-subtle: #E5E5E0;
+  --logik-border: #D6D6CE;
 
-  /* Acento de Marca (Azul Eléctrico LogiK) */
-  --logik-blue: #0052FF;
-  --logik-blue-hover: #003ECC;
-  --logik-blue-soft: #EBF2FF;
+  /* 30% Autoridad y Contraste (Sidebar, Textos y Modo TV) */
+  --logik-ink: #141414;
+  --logik-surface-dark: #1C1C1A;
+  --logik-border-dark: #2E2E2B;
+  --text-primary: #141414;
+  --text-secondary: #52524E;
+  --text-muted: #8A8A84;
 
-  /* Alias semánticos de layout */
-  --bg-app: var(--logik-ice);
-  --bg-surface: var(--logik-white);
+  /* 10% Acento Oficial (Naranja Señal LogiK) */
+  --logik-accent: #FF4500;
+  --logik-accent-hover: #E03D00;
+  --logik-accent-soft: #FFF0EB;
+
+  /* Aliases de compatibilidad semántica */
+  --logik-white: var(--logik-surface);
+  --logik-ice: var(--logik-bg);
+  --logik-black: var(--logik-ink);
+  --border-light: var(--logik-border);
+  --border-dark: var(--logik-border-dark);
+  --logik-blue: var(--logik-accent);
+  --logik-blue-hover: var(--logik-accent-hover);
+  --logik-blue-soft: var(--logik-accent-soft);
+
+  --bg-app: var(--logik-bg);
+  --bg-surface: var(--logik-surface);
   --bg-subtle: var(--logik-subtle);
-  --bg-sidebar: var(--logik-black);
-  --brand-primary: var(--logik-blue);
-  --brand-hover: var(--logik-blue-hover);
-  --brand-soft: var(--logik-blue-soft);
-  --border-default: var(--border-light);
-  --border-focus: var(--logik-blue);
+  --bg-sidebar: var(--logik-ink);
+  --brand-primary: var(--logik-accent);
+  --brand-hover: var(--logik-accent-hover);
+  --brand-soft: var(--logik-accent-soft);
+  --border-default: var(--logik-border);
+  --border-focus: var(--logik-accent);
 
   /* Estados Semánticos (Taller e Inventario) */
   --status-success-text: #047857;
@@ -42,43 +55,43 @@
   --status-warning-bg: #FFFBEB;
   --status-warning-border: #FDE68A;
 
-  --status-process-text: #0052FF;
-  --status-process-bg: #EBF2FF;
-  --status-process-border: #BFDBFE;
+  --status-process-text: #FF4500;
+  --status-process-bg: #FFF0EB;
+  --status-process-border: #FFCCBA;
 
   --status-danger-text: #BE123C;
   --status-danger-bg: #FFF1F2;
   --status-danger-border: #FECDD3;
 
-  --status-archived-text: #334155;
-  --status-archived-bg: #F1F5F9;
-  --status-archived-border: #CBD5E1;
+  --status-archived-text: #52524E;
+  --status-archived-bg: #E5E5E0;
+  --status-archived-border: #D6D6CE;
 }
 
 @layer base {
   html {
-    background-color: var(--logik-ice);
-    color: var(--text-primary);
+    background-color: var(--logik-bg);
+    color: var(--logik-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--logik-ice);
-    color: var(--text-primary);
+    background-color: var(--logik-bg);
+    color: var(--logik-ink);
     overflow-x: hidden;
   }
 
   h1 {
-    @apply font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A];
+    @apply font-display text-2xl font-bold tracking-tight text-[#141414];
   }
 
   h2 {
-    @apply font-display text-base font-bold tracking-tight text-[#0A0A0A];
+    @apply font-display text-base font-bold tracking-tight text-[#141414];
   }
 
   h3 {
-    @apply font-display text-sm font-semibold tracking-tight text-[#0A0A0A];
+    @apply font-display text-sm font-semibold tracking-tight text-[#141414];
   }
 }
 
@@ -88,24 +101,23 @@
   }
 
   .kpi-amount {
-    @apply font-mono text-3xl font-semibold tracking-tight tabular-nums text-[#0A0A0A];
+    @apply font-mono text-3xl font-semibold tracking-tight tabular-nums text-[#141414];
   }
 
   .field-label {
-    @apply text-xs font-semibold uppercase tracking-wider text-[#475569];
+    @apply text-xs font-semibold uppercase tracking-wider text-[#52524E];
   }
 
   .sku-code {
-    @apply font-mono text-xs tabular-nums text-[#475569];
+    @apply font-mono text-xs tabular-nums text-[#52524E];
   }
 
   .panel-surface {
-    @apply rounded-2xl border border-[#E2E8F0] bg-white;
-    box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+    @apply rounded-2xl border border-[#D6D6CE] bg-white;
+    box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 4px 16px -4px rgba(20, 20, 20, 0.06);
   }
 }
 
-/* Tablas legibles, cifras alineadas y botones siempre visibles sin cortes */
 table {
   font-variant-numeric: tabular-nums;
 }
@@ -115,7 +127,6 @@ table a {
   white-space: nowrap;
 }
 
-/* Scrollbar sutil y discreto */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -126,12 +137,12 @@ table a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(138, 138, 132, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.7);
+  background: rgba(82, 82, 78, 0.7);
 }
 
 /* ==========================================================================
@@ -151,7 +162,7 @@ table a {
   html,
   body {
     background: #FFFFFF !important;
-    color: #0A0A0A !important;
+    color: #141414 !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
@@ -200,41 +211,34 @@ table a {
 @keyframes logik-float-badge {
   0% {
     opacity: 0;
-    transform: translateY(6px) scale(0.95);
+    transform: translateY(10px) scale(0.95);
   }
-  15% {
+  20% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
   80% {
     opacity: 1;
-    transform: translateY(-2px) scale(1);
+    transform: translateY(-4px) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translateY(-10px) scale(0.98);
+    transform: translateY(-12px) scale(0.96);
   }
 }
 
 .animate-logik-shimmer {
-  animation: logik-shimmer 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: logik-shimmer 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .animate-logik-marquee {
-  display: flex;
-  width: max-content;
-  animation: logik-marquee 32s linear infinite;
-  will-change: transform;
+  animation: logik-marquee 26s linear infinite;
 }
 
-.animate-logik-marquee:hover {
-  animation-play-state: paused;
-}
-
-.animate-logik-feed-in {
-  animation: logik-feed-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.animate-logik-feed-enter {
+  animation: logik-feed-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-logik-float-badge {
-  animation: logik-float-badge 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: logik-float-badge 4.2s ease-out forwards;
 }

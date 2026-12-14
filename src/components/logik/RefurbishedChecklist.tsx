@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -35,19 +35,19 @@ export function RefurbishedChecklist({
         return (
           <li
             key={item.label}
-            className="flex items-center gap-2 text-xs font-medium text-[#0A0A0A]"
+            className="flex items-center gap-2 text-xs font-medium text-[#141414]"
           >
             <span
               className={cn(
                 "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
                 verified
-                  ? "border-[#BFDBFE] bg-[#EBF2FF] text-[#0052FF]"
-                  : "border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8]"
+                  ? "border-[#FFCCBA] bg-[#FFF0EB] text-[#FF4500]"
+                  : "border-[#D6D6CE] bg-[#E5E5E0] text-[#8A8A84]"
               )}
             >
               <Check className="h-2.5 w-2.5 stroke-[2.75]" />
             </span>
-            <span className={cn(!verified && "text-[#94A3B8]")}>
+            <span className={cn(!verified && "text-[#8A8A84]")}>
               {item.label}
             </span>
           </li>

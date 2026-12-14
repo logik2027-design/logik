@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Zap, Play, Pause, EyeOff, Eye } from "lucide-react";
@@ -277,7 +277,7 @@ export default function TvEstadioPage() {
   const tallerDeals = tallerAdvisors.reduce((s, a) => s + a.dealsCount, 0);
 
   return (
-    <div className="min-h-screen lg:h-screen lg:w-screen lg:overflow-hidden bg-[#0A0A0A] text-white p-3 xl:p-4 flex flex-col gap-3 select-none">
+    <div className="min-h-screen lg:h-screen lg:w-screen lg:overflow-hidden bg-[#141414] text-white p-3 xl:p-4 flex flex-col gap-3 select-none">
       {/* ZONA A — CABECERA, META GLOBAL Y MARQUEE */}
       <EstadioHeader
         totalUsd={totalGlobalUsd}
@@ -319,17 +319,17 @@ export default function TvEstadioPage() {
           type="button"
           onClick={() => setCleanTvMode(false)}
           title="Presiona H para mostrar controles"
-          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#1E293B] bg-[#14161A]/60 px-2.5 py-1 font-mono text-[10px] text-[#64748B] opacity-40 hover:opacity-100 hover:text-white transition-all backdrop-blur"
+          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#2E2E2B] bg-[#1C1C1A]/60 px-2.5 py-1 font-mono text-[10px] text-[#64748B] opacity-40 hover:opacity-100 hover:text-white transition-all backdrop-blur"
         >
           <Eye className="h-3 w-3" />
           H
         </button>
       ) : (
-        <div className="fixed bottom-4 right-4 z-40 flex flex-wrap items-center gap-2 rounded-full border border-[#1E293B] bg-[#14161A]/90 px-3 py-1.5 shadow-2xl backdrop-blur-md">
+        <div className="fixed bottom-4 right-4 z-40 flex flex-wrap items-center gap-2 rounded-full border border-[#2E2E2B] bg-[#1C1C1A]/90 px-3 py-1.5 shadow-2xl backdrop-blur-md">
           <button
             type="button"
             onClick={simulateSale}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0052FF] px-3.5 py-1.5 text-xs font-semibold text-white transition-all hover:bg-[#003ECC] active:scale-[0.97]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF4500] px-3.5 py-1.5 text-xs font-semibold text-white transition-all hover:bg-[#E03D00] active:scale-[0.97]"
           >
             <Zap className="h-3.5 w-3.5" />
             Simular Nueva Venta
@@ -342,7 +342,7 @@ export default function TvEstadioPage() {
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all",
               autoSimulate
                 ? "border-[#10B981]/50 bg-[#10B981]/15 text-[#10B981]"
-                : "border-[#1E293B] bg-[#0A0A0A] text-[#94A3B8] hover:text-white"
+                : "border-[#2E2E2B] bg-[#141414] text-[#8A8A84] hover:text-white"
             )}
           >
             {autoSimulate ? (
@@ -357,7 +357,7 @@ export default function TvEstadioPage() {
             type="button"
             onClick={() => setCleanTvMode(true)}
             title="Ocultar barra (Atajo: tecla H)"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#1E293B] bg-[#0A0A0A] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#94A3B8] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#2E2E2B] bg-[#141414] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#8A8A84] hover:text-white transition-colors"
           >
             <EyeOff className="h-3.5 w-3.5" />
             [H] TV Limpio

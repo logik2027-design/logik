@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import type { EstadioHourlyBucket } from "@/config/logikEstadioConfig";
 import { cn } from "@/lib/utils";
 
@@ -25,12 +25,12 @@ export function HourlySalesChart({
   )?.hour;
 
   return (
-    <section className="rounded-2xl border border-[#1E293B] bg-[#14161A] p-4 xl:p-5 flex flex-col justify-between min-h-0">
+    <section className="rounded-2xl border border-[#2E2E2B] bg-[#1C1C1A] p-4 xl:p-5 flex flex-col justify-between min-h-0">
       <div className="flex items-center justify-between gap-2 mb-3">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#8A8A84]">
           Ritmo por Hora (9AM – 7PM)
         </span>
-        <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+        <span className="font-mono text-[11px] text-[#8A8A84] tabular-nums">
           Pico: <strong className="text-white">{fmtShort(maxVal)}</strong>
         </span>
       </div>
@@ -56,7 +56,7 @@ export function HourlySalesChart({
                   bucket.totalUsd > 0
                     ? isHighlighted
                       ? "text-white font-semibold"
-                      : "text-[#94A3B8]"
+                      : "text-[#8A8A84]"
                     : "opacity-0"
                 )}
               >
@@ -68,12 +68,12 @@ export function HourlySalesChart({
                   className={cn(
                     "w-full max-w-[26px] rounded-t-md transition-all duration-500 ease-out",
                     bucket.totalUsd === 0
-                      ? "bg-[#1E293B]/60"
+                      ? "bg-[#2E2E2B]/60"
                       : isHighlighted
-                      ? "bg-[#0052FF]"
-                      : "bg-[#1E293B] hover:bg-[#334155]",
+                      ? "bg-[#FF4500]"
+                      : "bg-[#2E2E2B] hover:bg-[#334155]",
                     isPulsing &&
-                      "shadow-[0_0_20px_rgba(0,82,255,0.85)] ring-1 ring-white/50"
+                      "shadow-[0_0_20px_rgba(255, 69, 0,0.85)] ring-1 ring-white/50"
                   )}
                   style={{ height: `${heightPct}%` }}
                 />
@@ -82,7 +82,7 @@ export function HourlySalesChart({
               <span
                 className={cn(
                   "font-mono text-[10px] tabular-nums",
-                  isHighlighted ? "text-[#0052FF] font-bold" : "text-[#94A3B8]"
+                  isHighlighted ? "text-[#FF4500] font-bold" : "text-[#8A8A84]"
                 )}
               >
                 {bucket.label}

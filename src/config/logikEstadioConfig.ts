@@ -1,4 +1,4 @@
-export type EstadioPaymentMethod =
+﻿export type EstadioPaymentMethod =
   | "Efectivo $"
   | "Zelle"
   | "Pago Móvil"
@@ -50,7 +50,7 @@ export const LOGIK_ESTADIO_CONFIG = {
       id: "refurbished",
       name: "Refurbished & Mostrador",
       shortTag: "Refurbished",
-      accentColor: "#0052FF",
+      accentColor: "#FF4500",
     },
     taller: {
       id: "taller",
@@ -81,9 +81,9 @@ export const PAYMENT_METHOD_META: Record<
     border: "rgba(6, 182, 212, 0.55)",
   },
   "Punto de Venta": {
-    color: "#0052FF",
-    bgSoft: "rgba(0, 82, 255, 0.18)",
-    border: "rgba(0, 82, 255, 0.65)",
+    color: "#FF4500",
+    bgSoft: "rgba(255, 69, 0, 0.18)",
+    border: "rgba(255, 69, 0, 0.65)",
   },
   Cashea: {
     color: "#F59E0B",

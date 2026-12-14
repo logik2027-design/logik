@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Activity, Download, Search, ShieldCheck } from "lucide-react";
@@ -124,7 +124,7 @@ export default function AuditoriaPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Motor de Auditoría · LogiK</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Registro inmutable (solo lectura / inserción en PostgreSQL) de
             cambios de tasas, anulaciones, trade-ins, cierres diarios y stock.
           </p>
@@ -140,12 +140,12 @@ export default function AuditoriaPage() {
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Eventos Registrados</span>
-            <Activity className="h-4 w-4 text-[#0052FF]" />
+            <Activity className="h-4 w-4 text-[#FF4500]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
             {logs.length}
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Trazabilidad inmutable RLS (sin DELETE/UPDATE)
           </p>
         </Card>
@@ -154,7 +154,7 @@ export default function AuditoriaPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#BE123C]">
             {criticalCount} críticos · {warnCount} advert.
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Anulaciones, cambios de precios y alertas fiscales
           </p>
         </Card>
@@ -166,7 +166,7 @@ export default function AuditoriaPage() {
           <p className="mt-2 font-mono text-lg font-bold text-[#047857]">
             APPEND-ONLY ✓
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Protegido por política RLS en Supabase
           </p>
         </Card>
@@ -174,7 +174,7 @@ export default function AuditoriaPage() {
 
       {/* Filtros + Búsqueda */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex flex-wrap rounded-xl border border-[#E2E8F0] bg-white p-1">
+        <div className="inline-flex flex-wrap rounded-xl border border-[#D6D6CE] bg-white p-1">
           {MODULES.map((m) => (
             <button
               key={m}
@@ -183,8 +183,8 @@ export default function AuditoriaPage() {
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                 moduleFilter === m
-                  ? "bg-[#0A0A0A] text-white"
-                  : "text-[#475569] hover:text-[#0A0A0A]"
+                  ? "bg-[#141414] text-white"
+                  : "text-[#52524E] hover:text-[#141414]"
               )}
             >
               {m}
@@ -193,12 +193,12 @@ export default function AuditoriaPage() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#94A3B8]" />
+          <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A8A84]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar actor, folio, S/N..."
-            className="h-9 w-full rounded-xl border border-[#E2E8F0] bg-white pl-8 pr-3 text-xs focus:border-[#0052FF] focus:outline-none"
+            className="h-9 w-full rounded-xl border border-[#D6D6CE] bg-white pl-8 pr-3 text-xs focus:border-[#FF4500] focus:outline-none"
           />
         </div>
       </div>
@@ -222,7 +222,7 @@ export default function AuditoriaPage() {
                   {row.createdAt}
                 </TableCell>
                 <TableCell>
-                  <p className="text-xs font-semibold text-[#0A0A0A]">
+                  <p className="text-xs font-semibold text-[#141414]">
                     {row.actorName}
                   </p>
                   <p className="font-mono text-[10px] text-[#64748B]">
@@ -233,18 +233,18 @@ export default function AuditoriaPage() {
                   <Badge variant="neutral" dot={false}>
                     {row.module}
                   </Badge>
-                  <p className="mt-0.5 font-mono text-[10.5px] font-bold text-[#0052FF]">
+                  <p className="mt-0.5 font-mono text-[10.5px] font-bold text-[#FF4500]">
                     {row.entityRef}
                   </p>
                 </TableCell>
-                <TableCell className="text-xs font-semibold text-[#0A0A0A]">
+                <TableCell className="text-xs font-semibold text-[#141414]">
                   {row.action}
                 </TableCell>
-                <TableCell className="font-mono text-[10.5px] text-[#475569] max-w-[260px]">
+                <TableCell className="font-mono text-[10.5px] text-[#52524E] max-w-[260px]">
                   <span className="line-through opacity-70">
                     {row.beforeVal || "—"}
                   </span>{" "}
-                  → <strong className="text-[#0A0A0A]">{row.afterVal || "—"}</strong>
+                  → <strong className="text-[#141414]">{row.afterVal || "—"}</strong>
                 </TableCell>
                 <TableCell align="right">
                   <Badge

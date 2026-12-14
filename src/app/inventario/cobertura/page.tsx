@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -314,18 +314,18 @@ export default function CoberturaInventarioPage() {
           padding="lg"
           className="border-[#E5E7EB] bg-white text-center space-y-4"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] text-[#0A0A0A]">
-            <Lock className="h-5 w-5 text-[#0052FF]" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] text-[#141414]">
+            <Lock className="h-5 w-5 text-[#FF4500]" />
           </div>
           <div className="space-y-1">
-            <h1 className="text-lg font-bold text-[#0A0A0A]">
+            <h1 className="text-lg font-bold text-[#141414]">
               Acceso Restringido · Control de Cobertura
             </h1>
-            <p className="text-sm text-[#475569]">
+            <p className="text-sm text-[#52524E]">
               Este módulo financiero y fiscal está habilitado únicamente para
               los roles <strong>Administrador</strong> y{" "}
               <strong>Encargado</strong>. Tu perfil actual es{" "}
-              <span className="font-mono font-semibold text-[#0A0A0A]">
+              <span className="font-mono font-semibold text-[#141414]">
                 {currentUser.role}
               </span>
               .
@@ -351,14 +351,14 @@ export default function CoberturaInventarioPage() {
           <div className="flex items-center gap-3">
             <LogikLogo theme="light" size="sm" />
             <span className="h-4 w-px bg-[#E5E7EB]" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0052FF]">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FF4500]">
               Control Fiscal &amp; Compras
             </span>
           </div>
-          <h1 className="text-[#0A0A0A]">
+          <h1 className="text-[#141414]">
             Cobertura de Inventario y Compras
           </h1>
-          <p className="text-sm text-[#475569]">
+          <p className="text-sm text-[#52524E]">
             Trazabilidad por origen (Factura Nacional vs. Importación Miami),
             cobertura fiscal contra ventas bancarizadas/Cashea y margen neto
             real ajustado a brecha BCV/USDT.
@@ -368,12 +368,12 @@ export default function CoberturaInventarioPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Selector de sede */}
           <div className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-xs">
-            <Building2 className="h-3.5 w-3.5 text-[#0052FF]" />
+            <Building2 className="h-3.5 w-3.5 text-[#FF4500]" />
             <select
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
               aria-label="Seleccionar sede"
-              className="bg-transparent font-semibold text-[#0A0A0A] focus:outline-none"
+              className="bg-transparent font-semibold text-[#141414] focus:outline-none"
             >
               {(data?.branches ?? [
                 "Consolidada",
@@ -441,12 +441,12 @@ export default function CoberturaInventarioPage() {
         <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-5">
           <div className="flex items-center justify-between">
             <span className="field-label">Valor Stock Nacional</span>
-            <FileCheck2 className="h-4 w-4 text-[#0052FF]" />
+            <FileCheck2 className="h-4 w-4 text-[#FF4500]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
             {data ? formatCurrency(data.kpis.nationalStockValueUsd) : "—"}
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Respaldado con factura fiscal y crédito IVA
           </p>
         </div>
@@ -454,12 +454,12 @@ export default function CoberturaInventarioPage() {
         <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-5">
           <div className="flex items-center justify-between">
             <span className="field-label">Valor Stock Importado</span>
-            <Plane className="h-4 w-4 text-[#0A0A0A]" />
+            <Plane className="h-4 w-4 text-[#141414]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
             {data ? formatCurrency(data.kpis.importedStockValueUsd) : "—"}
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Costo aterrizado Miami-Venezuela + preparación
           </p>
         </div>
@@ -467,14 +467,14 @@ export default function CoberturaInventarioPage() {
         <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-5">
           <div className="flex items-center justify-between">
             <span className="field-label">Índice Cobertura Fiscal</span>
-            <span className="font-mono text-[10px] font-semibold text-[#0052FF]">
+            <span className="font-mono text-[10px] font-semibold text-[#FF4500]">
               BCV/USDT {data ? `+${data.spreadPct}%` : ""}
             </span>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0052FF]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#FF4500]">
             {data ? `${data.kpis.fiscalCoverageIndexPct}%` : "—"}
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Proporción del stock disponible con respaldo fiscal
           </p>
         </div>
@@ -484,7 +484,7 @@ export default function CoberturaInventarioPage() {
             <span className="field-label">Total Alertas Activas</span>
             <ShieldAlert className="h-4 w-4 text-[#BE123C]" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#141414]">
             {data ? data.kpis.activeAlertsCount : "—"}
           </p>
           <div className="mt-1 flex items-center gap-2 font-mono text-[11px] tabular-nums">
@@ -503,8 +503,8 @@ export default function CoberturaInventarioPage() {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-[#0A0A0A]">Alertas Accionables de Reposición</h2>
-            <p className="text-xs text-[#475569]">
+            <h2 className="text-[#141414]">Alertas Accionables de Reposición</h2>
+            <p className="text-xs text-[#52524E]">
               Roja: cobertura fiscal &lt; 10 días frente a ritmo bancarizado /
               Cashea · Ámbar: stock total + tránsito &lt; 21 días (lead time
               Miami).
@@ -556,20 +556,20 @@ export default function CoberturaInventarioPage() {
                         <AlertTriangle className="h-3 w-3" />
                         {alert.type}
                       </span>
-                      <span className="font-mono text-[11px] font-semibold tabular-nums text-[#0A0A0A]">
+                      <span className="font-mono text-[11px] font-semibold tabular-nums text-[#141414]">
                         {alert.daysRemaining} días restantes
                       </span>
                     </div>
-                    <p className="text-sm font-bold text-[#0A0A0A] truncate">
+                    <p className="text-sm font-bold text-[#141414] truncate">
                       {alert.modelName}
                     </p>
-                    <p className="text-xs text-[#475569]">{alert.message}</p>
+                    <p className="text-xs text-[#52524E]">{alert.message}</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => openSimulatorFromAlert(alert)}
-                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#0052FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#003ECC] transition-colors"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#FF4500] px-4 py-2 text-xs font-semibold text-white hover:bg-[#E03D00] transition-colors"
                   >
                     Simular / Generar Orden
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -585,8 +585,8 @@ export default function CoberturaInventarioPage() {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-[#0A0A0A]">Trazabilidad de Cobertura por SKU</h2>
-            <p className="text-xs text-[#475569]">
+            <h2 className="text-[#141414]">Trazabilidad de Cobertura por SKU</h2>
+            <p className="text-xs text-[#52524E]">
               Haz clic en cualquier fila para inspeccionar sus seriales,{" "}
               <code className="font-mono">document_reference</code> y desglose
               de <code className="font-mono">landed_cost_usd</code>.
@@ -624,7 +624,7 @@ export default function CoberturaInventarioPage() {
                   <TableCell>
                     <div className="flex items-center gap-2">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#0A0A0A] truncate max-w-[260px]">
+                        <p className="font-semibold text-[#141414] truncate max-w-[260px]">
                           {row.modelName}
                         </p>
                         <p className="font-mono text-[10.5px] text-[#64748B]">
@@ -632,11 +632,11 @@ export default function CoberturaInventarioPage() {
                           {formatCurrency(row.avgLandedCostUsd)}
                         </p>
                       </div>
-                      <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8] shrink-0" />
+                      <ChevronRight className="h-3.5 w-3.5 text-[#8A8A84] shrink-0" />
                     </div>
                   </TableCell>
                   <TableCell numeric>
-                    <span className="font-mono font-bold tabular-nums text-[#0052FF]">
+                    <span className="font-mono font-bold tabular-nums text-[#FF4500]">
                       {row.nationalAvailable}
                     </span>
                     <span className="block font-mono text-[10px] text-[#64748B] tabular-nums">
@@ -644,7 +644,7 @@ export default function CoberturaInventarioPage() {
                     </span>
                   </TableCell>
                   <TableCell numeric>
-                    <span className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
+                    <span className="font-mono font-semibold tabular-nums text-[#141414]">
                       {row.importedAvailable}
                     </span>
                     <span className="block font-mono text-[10px] text-[#64748B] tabular-nums">
@@ -652,12 +652,12 @@ export default function CoberturaInventarioPage() {
                     </span>
                   </TableCell>
                   <TableCell numeric>
-                    <span className="font-mono text-xs tabular-nums text-[#475569]">
+                    <span className="font-mono text-xs tabular-nums text-[#52524E]">
                       {row.inWorkshop} taller · {row.inTransit} tráns.
                     </span>
                   </TableCell>
                   <TableCell numeric>
-                    <span className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
+                    <span className="font-mono font-semibold tabular-nums text-[#141414]">
                       {row.dailySalesTotal.toFixed(2)}/d
                     </span>
                     <span className="block font-mono text-[10px] text-[#64748B] tabular-nums">
@@ -670,7 +670,7 @@ export default function CoberturaInventarioPage() {
                         "font-mono font-bold tabular-nums",
                         row.fiscalCoverageDays < 10
                           ? "text-[#BE123C]"
-                          : "text-[#0A0A0A]"
+                          : "text-[#141414]"
                       )}
                     >
                       {row.fiscalCoverageDays}d fiscal
@@ -719,7 +719,7 @@ export default function CoberturaInventarioPage() {
       {/* Órdenes / Lotes recientes */}
       {data && data.recentBatches.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-[#0A0A0A]">
+          <h2 className="text-[#141414]">
             Lotes de Compra y Órdenes Sugeridas Recientes
           </h2>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -729,7 +729,7 @@ export default function CoberturaInventarioPage() {
                 className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-4 space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-bold text-[#0A0A0A]">
+                  <span className="font-mono font-bold text-[#141414]">
                     {b.batchCode}
                   </span>
                   <Badge
@@ -745,10 +745,10 @@ export default function CoberturaInventarioPage() {
                     {b.status}
                   </Badge>
                 </div>
-                <p className="font-mono text-[11px] text-[#0052FF] font-semibold">
+                <p className="font-mono text-[11px] text-[#FF4500] font-semibold">
                   {b.sku} · {b.quantity} uds · {b.branch}
                 </p>
-                <p className="text-[#475569] truncate">
+                <p className="text-[#52524E] truncate">
                   {b.originType === "NACIONAL_FACTURA"
                     ? "Nacional (Factura)"
                     : "Importación Miami"}{" "}
@@ -756,7 +756,7 @@ export default function CoberturaInventarioPage() {
                 </p>
                 <div className="flex items-center justify-between border-t border-[#E5E7EB] pt-2 font-mono tabular-nums">
                   <span className="text-[#64748B]">Landed / ud</span>
-                  <strong className="text-[#0A0A0A]">
+                  <strong className="text-[#141414]">
                     {formatCurrency(b.landedCostUsd)}
                   </strong>
                 </div>
@@ -772,17 +772,17 @@ export default function CoberturaInventarioPage() {
           <div className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl border-l border-[#E5E7EB]">
             <div className="flex items-start justify-between gap-3 border-b border-[#E5E7EB] px-6 py-4">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-[#0052FF]">
+                <p className="font-mono text-[11px] font-semibold text-[#FF4500]">
                   {drawerRow.sku} · Trazabilidad de Seriales
                 </p>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+                <h2 className="text-base font-bold text-[#141414]">
                   {drawerRow.modelName}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerRow(null)}
-                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F8F9FA] hover:text-[#0A0A0A]"
+                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F8F9FA] hover:text-[#141414]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -795,7 +795,7 @@ export default function CoberturaInventarioPage() {
                   <span className="text-[10px] uppercase font-semibold text-[#64748B]">
                     Precio Venta
                   </span>
-                  <p className="font-mono text-sm font-bold tabular-nums text-[#0A0A0A]">
+                  <p className="font-mono text-sm font-bold tabular-nums text-[#141414]">
                     {formatCurrency(drawerRow.salePriceUsd)}
                   </p>
                 </div>
@@ -803,7 +803,7 @@ export default function CoberturaInventarioPage() {
                   <span className="text-[10px] uppercase font-semibold text-[#64748B]">
                     Landed Prom.
                   </span>
-                  <p className="font-mono text-sm font-bold tabular-nums text-[#0052FF]">
+                  <p className="font-mono text-sm font-bold tabular-nums text-[#FF4500]">
                     {formatCurrency(drawerRow.avgLandedCostUsd)}
                   </p>
                 </div>
@@ -834,7 +834,7 @@ export default function CoberturaInventarioPage() {
                       className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-3.5 space-y-2 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono font-bold text-[#0A0A0A]">
+                        <span className="font-mono font-bold text-[#141414]">
                           S/N {unit.serialNumber}
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -871,10 +871,10 @@ export default function CoberturaInventarioPage() {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#52524E]">
                         <span>
                           Doc:{" "}
-                          <strong className="font-mono text-[#0A0A0A]">
+                          <strong className="font-mono text-[#141414]">
                             {unit.documentReference}
                           </strong>
                         </span>
@@ -903,8 +903,8 @@ export default function CoberturaInventarioPage() {
                           <strong>{formatCurrency(unit.prepCostUsd)}</strong>
                         </div>
                         <div className="text-right">
-                          <span className="block text-[#0052FF]">Landed</span>
-                          <strong className="text-[#0052FF]">
+                          <span className="block text-[#FF4500]">Landed</span>
+                          <strong className="text-[#FF4500]">
                             {formatCurrency(unit.landedCostUsd)}
                           </strong>
                         </div>
@@ -948,10 +948,10 @@ export default function CoberturaInventarioPage() {
           <div className="w-full max-w-2xl rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
               <div>
-                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-widest text-[#0052FF]">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-widest text-[#FF4500]">
                   Simulador Financiero y Fiscal
                 </p>
-                <h2 className="text-base font-bold text-[#0A0A0A]">
+                <h2 className="text-base font-bold text-[#141414]">
                   Simulador de Compra y Cobertura
                 </h2>
               </div>
@@ -986,7 +986,7 @@ export default function CoberturaInventarioPage() {
                           : prev.baseCostUsd,
                       }));
                     }}
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
                   >
                     {data.rows.map((r) => (
                       <option key={r.sku} value={r.sku}>
@@ -1003,7 +1003,7 @@ export default function CoberturaInventarioPage() {
                     onChange={(e) =>
                       setSim((prev) => ({ ...prev, branch: e.target.value }))
                     }
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
                   >
                     {data.branches
                       .filter((b) => b !== "Consolidada")
@@ -1031,14 +1031,14 @@ export default function CoberturaInventarioPage() {
                   className={cn(
                     "rounded-xl border p-3 text-left transition-all",
                     sim.originType === "NACIONAL_FACTURA"
-                      ? "border-[#0052FF] bg-[#EBF2FF]/60"
+                      ? "border-[#FF4500] bg-[#FFF0EB]/60"
                       : "border-[#E5E7EB] bg-[#F8F9FA]"
                   )}
                 >
-                  <p className="text-xs font-bold text-[#0A0A0A]">
+                  <p className="text-xs font-bold text-[#141414]">
                     NACIONAL_FACTURA (Con IVA)
                   </p>
-                  <p className="text-[11px] text-[#475569] mt-0.5">
+                  <p className="text-[11px] text-[#52524E] mt-0.5">
                     Suma días de cobertura fiscal y crédito fiscal 16%.
                   </p>
                 </button>
@@ -1056,14 +1056,14 @@ export default function CoberturaInventarioPage() {
                   className={cn(
                     "rounded-xl border p-3 text-left transition-all",
                     sim.originType === "IMPORTACION_DIRECTA"
-                      ? "border-[#0052FF] bg-[#EBF2FF]/60"
+                      ? "border-[#FF4500] bg-[#FFF0EB]/60"
                       : "border-[#E5E7EB] bg-[#F8F9FA]"
                   )}
                 >
-                  <p className="text-xs font-bold text-[#0A0A0A]">
+                  <p className="text-xs font-bold text-[#141414]">
                     IMPORTACION_DIRECTA (Miami)
                   </p>
-                  <p className="text-[11px] text-[#475569] mt-0.5">
+                  <p className="text-[11px] text-[#52524E] mt-0.5">
                     Mejor margen unitario; incluye flete Miami–Venezuela.
                   </p>
                 </button>
@@ -1155,7 +1155,7 @@ export default function CoberturaInventarioPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-5 text-xs text-[#475569]">
+              <div className="flex flex-wrap items-center gap-5 text-xs text-[#52524E]">
                 {sim.originType === "NACIONAL_FACTURA" && (
                   <label className="inline-flex cursor-pointer items-center gap-2">
                     <input
@@ -1167,7 +1167,7 @@ export default function CoberturaInventarioPage() {
                           applyIva16: e.target.checked,
                         }))
                       }
-                      className="h-4 w-4 accent-[#0052FF]"
+                      className="h-4 w-4 accent-[#FF4500]"
                     />
                     Incluir IVA 16% (Crédito Fiscal) en desembolso
                   </label>
@@ -1182,7 +1182,7 @@ export default function CoberturaInventarioPage() {
                         createTransitUnits: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 accent-[#0052FF]"
+                    className="h-4 w-4 accent-[#FF4500]"
                   />
                   Registrar unidades como EN_TRANSITO de inmediato
                 </label>
@@ -1190,12 +1190,12 @@ export default function CoberturaInventarioPage() {
 
               {/* Proyección en tiempo real */}
               {simProjection && simRow && (
-                <div className="rounded-2xl border border-[#0052FF]/25 bg-[#F8F9FA] p-4 space-y-3">
+                <div className="rounded-2xl border border-[#FF4500]/25 bg-[#F8F9FA] p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0052FF]">
+                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#FF4500]">
                       Proyección en Tiempo Real · {simRow.sku}
                     </span>
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#0A0A0A]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[#141414]">
                       Inversión Lote:{" "}
                       {formatCurrency(simProjection.totalOrderInvestmentUsd)}
                     </span>
@@ -1206,7 +1206,7 @@ export default function CoberturaInventarioPage() {
                       <span className="block text-[10px] uppercase text-[#64748B]">
                         Nuevo Costo Aterrizado
                       </span>
-                      <p className="mt-1 text-base font-bold text-[#0A0A0A]">
+                      <p className="mt-1 text-base font-bold text-[#141414]">
                         {formatCurrency(simProjection.newAvgLandedCostUsd)}
                       </p>
                       <span className="text-[10px] text-[#64748B]">
@@ -1234,7 +1234,7 @@ export default function CoberturaInventarioPage() {
                       <span className="block text-[10px] uppercase text-[#64748B]">
                         Cobertura Fiscal Sumada
                       </span>
-                      <p className="mt-1 text-base font-bold text-[#0052FF]">
+                      <p className="mt-1 text-base font-bold text-[#FF4500]">
                         +{simProjection.addedFiscalDays} días
                       </p>
                       <span className="text-[10px] text-[#64748B]">

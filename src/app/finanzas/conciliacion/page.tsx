@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { CheckCircle2, Download, Scale } from "lucide-react";
@@ -148,7 +148,7 @@ export default function ConciliacionBancariaPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Conciliación Bancaria · LogiK</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Cruce sin duplicados de Zelle, Pago Móvil, Punto de Venta,
             Transferencias y liquidaciones Cashea contra extracto bancario.
           </p>
@@ -166,7 +166,7 @@ export default function ConciliacionBancariaPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#047857]">
             {formatCurrency(reconciledUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs text-[#475569]">
+          <p className="mt-1 font-mono text-xs text-[#52524E]">
             {reconciledCount} de {bankableSales.length} operaciones cruzadas
           </p>
         </Card>
@@ -175,26 +175,26 @@ export default function ConciliacionBancariaPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#B45309]">
             {formatCurrency(pendingUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#52524E]">
             {formatCurrency(pendingUsd * exchangeRate, "VES")} a BCV
           </p>
         </Card>
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Protección Duplicados</span>
-            <Scale className="h-4 w-4 text-[#0052FF]" />
+            <Scale className="h-4 w-4 text-[#FF4500]" />
           </div>
-          <p className="mt-2 font-mono text-lg font-bold text-[#0A0A0A]">
+          <p className="mt-2 font-mono text-lg font-bold text-[#141414]">
             UNIQUE(invoice)
           </p>
-          <p className="mt-1 text-xs text-[#475569]">
+          <p className="mt-1 text-xs text-[#52524E]">
             Garantía PostgreSQL contra doble conciliación
           </p>
         </Card>
       </div>
 
       {/* Filtro por canal */}
-      <div className="inline-flex flex-wrap rounded-xl border border-[#E2E8F0] bg-white p-1">
+      <div className="inline-flex flex-wrap rounded-xl border border-[#D6D6CE] bg-white p-1">
         {BANK_CHANNELS.map((ch) => (
           <button
             key={ch}
@@ -203,8 +203,8 @@ export default function ConciliacionBancariaPage() {
             className={cn(
               "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
               channelFilter === ch
-                ? "bg-[#0A0A0A] text-white"
-                : "text-[#475569] hover:text-[#0A0A0A]"
+                ? "bg-[#141414] text-white"
+                : "text-[#52524E] hover:text-[#141414]"
             )}
           >
             {ch}
@@ -230,17 +230,17 @@ export default function ConciliacionBancariaPage() {
               const isDone = rec?.status === "CONCILIADO";
               return (
                 <TableRow key={s.id}>
-                  <TableCell className="font-mono text-xs font-bold text-[#0052FF]">
+                  <TableCell className="font-mono text-xs font-bold text-[#FF4500]">
                     {s.invoice}
                   </TableCell>
-                  <TableCell className="font-semibold text-[#0A0A0A]">
+                  <TableCell className="font-semibold text-[#141414]">
                     {s.customer}
                   </TableCell>
-                  <TableCell className="text-xs text-[#475569]">
+                  <TableCell className="text-xs text-[#52524E]">
                     {s.paymentMethod}
                   </TableCell>
                   <TableCell numeric>
-                    <p className="font-mono text-xs font-bold tabular-nums text-[#0A0A0A]">
+                    <p className="font-mono text-xs font-bold tabular-nums text-[#141414]">
                       {formatCurrency(s.totalUsd)}
                     </p>
                     <p className="font-mono text-[10px] tabular-nums text-[#64748B]">
@@ -249,7 +249,7 @@ export default function ConciliacionBancariaPage() {
                   </TableCell>
                   <TableCell>
                     {isDone ? (
-                      <span className="font-mono text-xs font-semibold text-[#0A0A0A]">
+                      <span className="font-mono text-xs font-semibold text-[#141414]">
                         {rec.bankReference}
                       </span>
                     ) : (
@@ -282,7 +282,7 @@ export default function ConciliacionBancariaPage() {
                           )
                         }
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#0052FF]" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#FF4500]" />
                         Conciliar
                       </Button>
                     )}

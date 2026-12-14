@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export type BadgeVariant =
@@ -19,8 +19,8 @@ const variantClasses: Record<BadgeVariant, string> = {
   warning: "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]",
   danger: "bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]",
   info: "bg-[#F0F9FF] text-[#0369A1] border-[#BAE6FD]",
-  brand: "bg-[#EBF2FF] text-[#0052FF] border-[#BFDBFE]",
-  neutral: "bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]",
+  brand: "bg-[#FFF0EB] text-[#FF4500] border-[#FFCCBA]",
+  neutral: "bg-[#E5E5E0] text-[#52524E] border-[#D6D6CE]",
 };
 
 const dotClasses: Record<BadgeVariant, string> = {

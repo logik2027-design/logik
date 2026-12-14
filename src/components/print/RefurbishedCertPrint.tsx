@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { PrintLayout, type PaperSize } from "./PrintLayout";
 import { cn } from "@/lib/utils";
 
@@ -68,35 +68,35 @@ export function RefurbishedCertPrint({
           )}
         >
           <div className="min-w-0 space-y-1">
-            <p className="font-display font-bold uppercase tracking-wider text-[#475569] text-[8.5px]">
+            <p className="font-display font-bold uppercase tracking-wider text-[#52524E] text-[8.5px]">
               Equipo Certificado
             </p>
             <h2
               className={cn(
-                "font-display font-extrabold tracking-tight text-[#0A0A0A]",
+                "font-display font-extrabold tracking-tight text-[#141414]",
                 compact ? "text-xs" : "text-base"
               )}
             >
               {data.model}
             </h2>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 font-mono text-[#475569] tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 font-mono text-[#52524E] tabular-nums">
               <span>
-                S/N: <strong className="text-[#0A0A0A]">{data.serial}</strong>
+                S/N: <strong className="text-[#141414]">{data.serial}</strong>
               </span>
               <span>
-                SKU: <strong className="text-[#0A0A0A]">{data.sku}</strong>
+                SKU: <strong className="text-[#141414]">{data.sku}</strong>
               </span>
             </div>
           </div>
 
           <div className="shrink-0 text-right">
-            <div className="inline-flex flex-col items-end rounded-lg border border-[#0052FF] bg-white px-3 py-1.5">
-              <span className="text-[7.5px] font-semibold uppercase tracking-widest text-[#475569]">
+            <div className="inline-flex flex-col items-end rounded-lg border border-[#FF4500] bg-white px-3 py-1.5">
+              <span className="text-[7.5px] font-semibold uppercase tracking-widest text-[#52524E]">
                 Grado Estético
               </span>
               <span
                 className={cn(
-                  "font-mono font-bold tracking-wider text-[#0052FF]",
+                  "font-mono font-bold tracking-wider text-[#FF4500]",
                   compact ? "text-[11px]" : "text-sm"
                 )}
               >
@@ -110,24 +110,24 @@ export function RefurbishedCertPrint({
         <section className="print-avoid-break rounded-lg border border-[#CBD5E1] overflow-hidden">
           <div
             className={cn(
-              "bg-[#F8FAFC] border-b border-[#CBD5E1] font-display font-bold uppercase tracking-wider text-[#0A0A0A] text-[8.5px]",
+              "bg-[#F8FAFC] border-b border-[#CBD5E1] font-display font-bold uppercase tracking-wider text-[#141414] text-[8.5px]",
               compact ? "px-2.5 py-1" : "px-3.5 py-1.5"
             )}
           >
             Especificaciones de Hardware Verificadas
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#E2E8F0]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#D6D6CE]">
             {specCells.map((cell) => (
               <div
                 key={cell.label}
                 className={cn(compact ? "p-2" : "p-2.5")}
               >
-                <p className="text-[8px] font-semibold uppercase tracking-wider text-[#475569]">
+                <p className="text-[8px] font-semibold uppercase tracking-wider text-[#52524E]">
                   {cell.label}
                 </p>
                 <p
                   className={cn(
-                    "font-mono font-semibold tabular-nums text-[#0A0A0A] mt-0.5",
+                    "font-mono font-semibold tabular-nums text-[#141414] mt-0.5",
                     compact ? "text-[9px]" : "text-[10.5px]"
                   )}
                 >
@@ -146,17 +146,17 @@ export function RefurbishedCertPrint({
               compact ? "px-2.5 py-1" : "px-3.5 py-1.5"
             )}
           >
-            <span className="font-display font-bold uppercase tracking-wider text-[#0A0A0A] text-[8.5px]">
+            <span className="font-display font-bold uppercase tracking-wider text-[#141414] text-[8.5px]">
               Protocolo de Certificación en Taller (10 Puntos)
             </span>
-            <span className="font-mono text-[8.5px] font-semibold text-[#0052FF]">
+            <span className="font-mono text-[8.5px] font-semibold text-[#FF4500]">
               10/10 APROBADO
             </span>
           </div>
 
           <div className="grid grid-cols-2 divide-x divide-[#CBD5E1]">
             {[leftColumn, rightColumn].map((col, colIdx) => (
-              <div key={colIdx} className="divide-y divide-[#E2E8F0]">
+              <div key={colIdx} className="divide-y divide-[#D6D6CE]">
                 {col.map((item) => (
                   <div
                     key={item.number}
@@ -166,15 +166,15 @@ export function RefurbishedCertPrint({
                     )}
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#0A0A0A] leading-snug">
-                        <span className="font-mono text-[#475569] mr-1">
+                      <p className="font-semibold text-[#141414] leading-snug">
+                        <span className="font-mono text-[#52524E] mr-1">
                           {String(item.number).padStart(2, "0")}.
                         </span>
                         {item.label}
                       </p>
                       <p
                         className={cn(
-                          "text-[#475569] mt-0.5",
+                          "text-[#52524E] mt-0.5",
                           compact ? "text-[8px]" : "text-[9.5px]"
                         )}
                       >
@@ -183,7 +183,7 @@ export function RefurbishedCertPrint({
                     </div>
                     <span
                       className={cn(
-                        "shrink-0 whitespace-nowrap rounded border border-[#0052FF]/40 bg-[#F8FAFC] px-1.5 py-0.5 font-mono font-semibold text-[#0052FF]",
+                        "shrink-0 whitespace-nowrap rounded border border-[#FF4500]/40 bg-[#F8FAFC] px-1.5 py-0.5 font-mono font-semibold text-[#FF4500]",
                         compact ? "text-[7.5px]" : "text-[8.5px]"
                       )}
                     >
@@ -204,10 +204,10 @@ export function RefurbishedCertPrint({
           )}
         >
           {/* Sello rectangular minimalista */}
-          <div className="rounded-md border-[1.5px] border-[#0052FF] bg-white px-3.5 py-2">
+          <div className="rounded-md border-[1.5px] border-[#FF4500] bg-white px-3.5 py-2">
             <p
               className={cn(
-                "font-mono font-bold uppercase tracking-wider text-[#0052FF]",
+                "font-mono font-bold uppercase tracking-wider text-[#FF4500]",
                 compact ? "text-[8.5px]" : "text-[10px]"
               )}
             >
@@ -215,7 +215,7 @@ export function RefurbishedCertPrint({
             </p>
             <p
               className={cn(
-                "font-mono text-[#475569] mt-0.5 tabular-nums",
+                "font-mono text-[#52524E] mt-0.5 tabular-nums",
                 compact ? "text-[7.5px]" : "text-[9px]"
               )}
             >
@@ -225,11 +225,11 @@ export function RefurbishedCertPrint({
 
           {/* Firma Técnico Certificador */}
           <div className="w-56 text-center">
-            <div className="border-t border-[#0A0A0A] pt-1.5">
-              <p className="font-semibold text-[#0A0A0A]">
+            <div className="border-t border-[#141414] pt-1.5">
+              <p className="font-semibold text-[#141414]">
                 {data.certifierName}
               </p>
-              <p className="text-[8.5px] text-[#475569]">
+              <p className="text-[8.5px] text-[#52524E]">
                 Técnico Certificador · Taller LogiK
               </p>
             </div>

@@ -10,34 +10,43 @@ const config: Config = {
     extend: {
       colors: {
         logik: {
-          white: "var(--logik-white)",
-          ice: "var(--logik-ice)",
+          bg: "var(--logik-bg)",
+          surface: "var(--logik-surface)",
           subtle: "var(--logik-subtle)",
-          black: "var(--logik-black)",
+          border: "var(--logik-border)",
+          ink: "var(--logik-ink)",
           "surface-dark": "var(--logik-surface-dark)",
-          blue: "var(--logik-blue)",
-          "blue-hover": "var(--logik-blue-hover)",
-          "blue-soft": "var(--logik-blue-soft)",
+          "border-dark": "var(--logik-border-dark)",
+          accent: "var(--logik-accent)",
+          "accent-hover": "var(--logik-accent-hover)",
+          "accent-soft": "var(--logik-accent-soft)",
+          // Aliases compatibles
+          white: "var(--logik-surface)",
+          ice: "var(--logik-bg)",
+          black: "var(--logik-ink)",
+          blue: "var(--logik-accent)",
+          "blue-hover": "var(--logik-accent-hover)",
+          "blue-soft": "var(--logik-accent-soft)",
         },
-        app: "var(--bg-app)",
-        surface: "var(--bg-surface)",
-        subtle: "var(--bg-subtle)",
-        sidebar: "var(--bg-sidebar)",
+        app: "var(--logik-bg)",
+        surface: "var(--logik-surface)",
+        subtle: "var(--logik-subtle)",
+        sidebar: "var(--logik-ink)",
         ink: {
-          primary: "var(--text-primary)",
+          primary: "var(--logik-ink)",
           secondary: "var(--text-secondary)",
           muted: "var(--text-muted)",
         },
         brand: {
-          primary: "var(--logik-blue)",
-          hover: "var(--logik-blue-hover)",
-          soft: "var(--logik-blue-soft)",
+          primary: "var(--logik-accent)",
+          hover: "var(--logik-accent-hover)",
+          soft: "var(--logik-accent-soft)",
         },
         border: {
-          light: "var(--border-light)",
-          dark: "var(--border-dark)",
-          default: "var(--border-light)",
-          focus: "var(--logik-blue)",
+          light: "var(--logik-border)",
+          dark: "var(--logik-border-dark)",
+          default: "var(--logik-border)",
+          focus: "var(--logik-accent)",
         },
         semantic: {
           success: {
@@ -73,11 +82,11 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        card: "0 1px 3px rgba(10, 10, 10, 0.04)",
+        card: "0 1px 3px rgba(20, 20, 20, 0.05)",
       },
       borderRadius: {
-        card: "1rem", // 16px (rounded-2xl)
-        control: "0.75rem", // 12px (rounded-xl)
+        card: "1rem",
+        control: "0.75rem",
       },
     },
   },

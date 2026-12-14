@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { X } from "lucide-react";
@@ -63,18 +63,18 @@ export function NewOrderModal({ open, onClose, onCreate }: NewOrderModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-      <div className="w-full max-w-xl rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4">
+      <div className="w-full max-w-xl rounded-2xl border border-[#D6D6CE] bg-white shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#D6D6CE] px-6 py-4">
           <div>
             <h2>Nueva Orden de Servicio Técnico</h2>
-            <p className="text-xs text-[#475569]">
+            <p className="text-xs text-[#52524E]">
               Registra el ingreso de un equipo al tablero de Taller LogiK.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0A0A0A]"
+            className="rounded-lg p-1.5 text-[#52524E] hover:bg-[#E5E5E0] hover:text-[#141414]"
             aria-label="Cerrar modal"
           >
             <X className="h-5 w-5" />
@@ -116,14 +116,14 @@ export function NewOrderModal({ open, onClose, onCreate }: NewOrderModalProps) {
               onChange={(e) => setSerial(e.target.value)}
             />
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#52524E]">
                 Prioridad &amp; Técnico
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as OrderPriority)}
-                  className="h-11 rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                  className="h-11 rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#141414] focus:border-[#FF4500] focus:outline-none"
                 >
                   <option value="Normal">Normal</option>
                   <option value="Urgente">Urgente</option>
@@ -131,7 +131,7 @@ export function NewOrderModal({ open, onClose, onCreate }: NewOrderModalProps) {
                 <select
                   value={technicianName}
                   onChange={(e) => setTechnicianName(e.target.value)}
-                  className="h-11 rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                  className="h-11 rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#141414] focus:border-[#FF4500] focus:outline-none"
                 >
                   <option value="Marco Rojas">Marco Rojas</option>
                   <option value="Camila Duarte">Camila Duarte</option>
@@ -142,7 +142,7 @@ export function NewOrderModal({ open, onClose, onCreate }: NewOrderModalProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#52524E]">
               Falla Reportada *
             </label>
             <textarea
@@ -151,11 +151,11 @@ export function NewOrderModal({ open, onClose, onCreate }: NewOrderModalProps) {
               value={reportedIssue}
               onChange={(e) => setReportedIssue(e.target.value)}
               placeholder="Describe el problema reportado por el cliente..."
-              className="w-full resize-none rounded-xl border border-[#CBD5E1] bg-white p-3 text-sm text-[#0A0A0A] placeholder:text-[#94A3B8] focus:border-[#0052FF] focus:outline-none focus:ring-2 focus:ring-[#0052FF]/15"
+              className="w-full resize-none rounded-xl border border-[#CBD5E1] bg-white p-3 text-sm text-[#141414] placeholder:text-[#8A8A84] focus:border-[#FF4500] focus:outline-none focus:ring-2 focus:ring-[#FF4500]/15"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-[#F1F5F9] pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-[#E5E5E0] pt-4">
             <Button variant="secondary" shape="pill" onClick={onClose}>
               Cancelar
             </Button>

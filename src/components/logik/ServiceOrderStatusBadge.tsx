@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export type ServiceOrderStatus =
@@ -20,8 +20,8 @@ const statusStyles: Record<
   { container: string; dot: string }
 > = {
   Recibido: {
-    container: "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]",
-    dot: "bg-[#475569]",
+    container: "bg-[#E5E5E0] text-[#334155] border-[#CBD5E1]",
+    dot: "bg-[#52524E]",
   },
   "En Diagnóstico": {
     container: "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]",
@@ -32,19 +32,19 @@ const statusStyles: Record<
     dot: "bg-[#B45309]",
   },
   "En Reparación": {
-    container: "bg-[#EBF2FF] text-[#0052FF] border-[#BFDBFE]",
-    dot: "bg-[#0052FF]",
+    container: "bg-[#FFF0EB] text-[#FF4500] border-[#FFCCBA]",
+    dot: "bg-[#FF4500]",
   },
   "Control de Calidad": {
-    container: "bg-[#EBF2FF] text-[#0052FF] border-[#BFDBFE]",
-    dot: "bg-[#0052FF]",
+    container: "bg-[#FFF0EB] text-[#FF4500] border-[#FFCCBA]",
+    dot: "bg-[#FF4500]",
   },
   "Listo para Entrega": {
     container: "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]",
     dot: "bg-[#047857]",
   },
   Entregado: {
-    container: "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]",
+    container: "bg-[#E5E5E0] text-[#334155] border-[#CBD5E1]",
     dot: "bg-[#334155]",
   },
 };

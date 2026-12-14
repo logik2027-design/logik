@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Scissors } from "lucide-react";
 import {
   PrintLayout,
@@ -50,8 +50,8 @@ function CheckboxMark({ checked }: { checked: boolean }) {
       className={cn(
         "inline-flex h-2.5 w-2.5 items-center justify-center rounded-[2px] border font-mono text-[8px] leading-none",
         checked
-          ? "border-[#0052FF] text-[#0052FF] font-bold"
-          : "border-[#94A3B8] text-transparent"
+          ? "border-[#FF4500] text-[#FF4500] font-bold"
+          : "border-[#8A8A84] text-transparent"
       )}
     >
       ✓
@@ -86,48 +86,48 @@ function ServiceIntakeBody({
       {/* 1. Datos del Cliente y Equipo */}
       <section className="print-avoid-break grid grid-cols-2 rounded-lg border border-[#CBD5E1] divide-x divide-[#CBD5E1] overflow-hidden">
         <div className={cn(ultraCompact ? "p-2 space-y-0.5" : compact ? "p-2.5 space-y-1" : "p-3.5 space-y-1.5")}>
-          <p className="font-display font-bold uppercase tracking-wider text-[#0052FF] text-[8.5px]">
+          <p className="font-display font-bold uppercase tracking-wider text-[#FF4500] text-[8.5px]">
             Datos del Cliente
           </p>
           <div className="space-y-0.5">
-            <p className="font-semibold text-[#0A0A0A]">{data.customer.fullName}</p>
-            <p className="text-[#475569]">
+            <p className="font-semibold text-[#141414]">{data.customer.fullName}</p>
+            <p className="text-[#52524E]">
               C.I. / RIF:{" "}
-              <span className="font-mono text-[#0A0A0A] tabular-nums">
+              <span className="font-mono text-[#141414] tabular-nums">
                 {data.customer.idNumber}
               </span>
             </p>
-            <p className="text-[#475569]">
+            <p className="text-[#52524E]">
               WhatsApp:{" "}
-              <span className="font-mono text-[#0A0A0A] tabular-nums">
+              <span className="font-mono text-[#141414] tabular-nums">
                 {data.customer.phone}
               </span>
             </p>
             {!ultraCompact && (
-              <p className="text-[#475569] truncate">
-                Correo: <span className="text-[#0A0A0A]">{data.customer.email}</span>
+              <p className="text-[#52524E] truncate">
+                Correo: <span className="text-[#141414]">{data.customer.email}</span>
               </p>
             )}
           </div>
         </div>
 
         <div className={cn(ultraCompact ? "p-2 space-y-0.5" : compact ? "p-2.5 space-y-1" : "p-3.5 space-y-1.5")}>
-          <p className="font-display font-bold uppercase tracking-wider text-[#0052FF] text-[8.5px]">
+          <p className="font-display font-bold uppercase tracking-wider text-[#FF4500] text-[8.5px]">
             Datos del Equipo
           </p>
           <div className="space-y-0.5">
-            <p className="font-semibold text-[#0A0A0A]">
+            <p className="font-semibold text-[#141414]">
               {data.device.type} · {data.device.brandModel}
             </p>
-            <p className="text-[#475569]">
+            <p className="text-[#52524E]">
               Serial (S/N):{" "}
-              <span className="font-mono font-semibold text-[#0A0A0A] tabular-nums">
+              <span className="font-mono font-semibold text-[#141414] tabular-nums">
                 {data.device.serial}
               </span>
             </p>
-            <p className="text-[#475569]">
+            <p className="text-[#52524E]">
               Clave de acceso:{" "}
-              <span className="font-mono text-[#0A0A0A]">
+              <span className="font-mono text-[#141414]">
                 {data.device.passwordNote}
               </span>
             </p>
@@ -139,7 +139,7 @@ function ServiceIntakeBody({
       <section className="print-avoid-break rounded-lg border border-[#CBD5E1] overflow-hidden">
         <div
           className={cn(
-            "bg-[#F8FAFC] border-b border-[#CBD5E1] font-display font-bold uppercase tracking-wider text-[#0A0A0A] text-[8.5px]",
+            "bg-[#F8FAFC] border-b border-[#CBD5E1] font-display font-bold uppercase tracking-wider text-[#141414] text-[8.5px]",
             ultraCompact ? "px-2 py-1" : "px-3 py-1.5"
           )}
         >
@@ -147,7 +147,7 @@ function ServiceIntakeBody({
         </div>
         <div
           className={cn(
-            "grid grid-cols-5 border-b border-[#E2E8F0] divide-x divide-[#E2E8F0]",
+            "grid grid-cols-5 border-b border-[#D6D6CE] divide-x divide-[#D6D6CE]",
             ultraCompact ? "text-[8px]" : "text-[9.5px]"
           )}
         >
@@ -159,10 +159,10 @@ function ServiceIntakeBody({
                 ultraCompact ? "p-1.5" : "p-2"
               )}
             >
-              <span className="font-medium text-[#0A0A0A] leading-tight">
+              <span className="font-medium text-[#141414] leading-tight">
                 {item.label}
               </span>
-              <div className="flex items-center gap-2 text-[#475569]">
+              <div className="flex items-center gap-2 text-[#52524E]">
                 <span className="inline-flex items-center gap-1">
                   <CheckboxMark checked={item.value} /> Sí
                 </span>
@@ -174,10 +174,10 @@ function ServiceIntakeBody({
           ))}
         </div>
         <div className={cn(ultraCompact ? "px-2 py-1" : "px-3 py-2")}>
-          <span className="font-semibold text-[#475569]">
+          <span className="font-semibold text-[#52524E]">
             Observaciones estéticas (rayones, golpes, teclado, pantalla):{" "}
           </span>
-          <span className="text-[#0A0A0A]">{data.aestheticNotes}</span>
+          <span className="text-[#141414]">{data.aestheticNotes}</span>
         </div>
       </section>
 
@@ -185,7 +185,7 @@ function ServiceIntakeBody({
       <section className="print-avoid-break rounded-lg border border-[#CBD5E1] overflow-hidden">
         <div
           className={cn(
-            "bg-[#F8FAFC] border-b border-[#CBD5E1] font-display font-bold uppercase tracking-wider text-[#0A0A0A] text-[8.5px]",
+            "bg-[#F8FAFC] border-b border-[#CBD5E1] font-display font-bold uppercase tracking-wider text-[#141414] text-[8.5px]",
             ultraCompact ? "px-2 py-1" : "px-3 py-1.5"
           )}
         >
@@ -193,37 +193,37 @@ function ServiceIntakeBody({
         </div>
         <div className={cn(ultraCompact ? "p-2 space-y-1.5" : "p-3 space-y-2.5")}>
           <div className="border-b border-dashed border-[#CBD5E1] pb-1.5">
-            <span className="font-semibold text-[#475569]">Falla descrita por el cliente: </span>
-            <span className="text-[#0A0A0A]">{data.reportedIssue}</span>
+            <span className="font-semibold text-[#52524E]">Falla descrita por el cliente: </span>
+            <span className="text-[#141414]">{data.reportedIssue}</span>
           </div>
           <div className={cn("border-b border-dashed border-[#CBD5E1]", ultraCompact ? "pb-1" : "pb-2")}>
-            <span className="font-semibold text-[#475569]">Notas preliminares del técnico: </span>
-            <span className="text-[#0A0A0A]">{data.initialDiagnosis}</span>
+            <span className="font-semibold text-[#52524E]">Notas preliminares del técnico: </span>
+            <span className="text-[#141414]">{data.initialDiagnosis}</span>
           </div>
 
           {/* Bloque de Estimación */}
           <div className="grid grid-cols-3 gap-2 pt-0.5">
-            <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
-              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#475569]">
+            <div className="rounded border border-[#D6D6CE] bg-[#F8FAFC] px-2.5 py-1.5">
+              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#52524E]">
                 Costo Diagnóstico
               </p>
-              <p className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
+              <p className="font-mono font-semibold tabular-nums text-[#141414]">
                 {data.diagnosticCost}
               </p>
             </div>
-            <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
-              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#475569]">
+            <div className="rounded border border-[#D6D6CE] bg-[#F8FAFC] px-2.5 py-1.5">
+              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#52524E]">
                 Presupuesto Estimado
               </p>
-              <p className="font-mono font-semibold tabular-nums text-[#0052FF]">
+              <p className="font-mono font-semibold tabular-nums text-[#FF4500]">
                 {data.estimatedBudget}
               </p>
             </div>
-            <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
-              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#475569]">
+            <div className="rounded border border-[#D6D6CE] bg-[#F8FAFC] px-2.5 py-1.5">
+              <p className="text-[8px] font-semibold uppercase tracking-wider text-[#52524E]">
                 Fecha Est. Respuesta
               </p>
-              <p className="font-mono font-semibold tabular-nums text-[#0A0A0A]">
+              <p className="font-mono font-semibold tabular-nums text-[#141414]">
                 {data.estimatedResponseDate}
               </p>
             </div>
@@ -234,13 +234,13 @@ function ServiceIntakeBody({
       {/* 4. Condiciones de Taller */}
       <section
         className={cn(
-          "print-avoid-break rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]",
+          "print-avoid-break rounded-lg border border-[#D6D6CE] bg-[#F8FAFC] text-[#52524E]",
           ultraCompact
             ? "px-2 py-1.5 text-[7.5px] leading-[1.25]"
             : "px-3 py-2 text-[8.5px] leading-[1.35]"
         )}
       >
-        <p className="font-semibold uppercase tracking-wider text-[#0A0A0A] mb-0.5">
+        <p className="font-semibold uppercase tracking-wider text-[#141414] mb-0.5">
           Condiciones de Servicio en Taller LogiK
         </p>
         <ol className="list-decimal pl-3.5 space-y-0.5">
@@ -267,19 +267,19 @@ function ServiceIntakeBody({
         )}
       >
         <div className="text-center">
-          <div className="border-t border-[#0A0A0A] pt-1.5">
-            <p className="font-semibold text-[#0A0A0A]">Firma del Cliente</p>
-            <p className="text-[8.5px] text-[#475569]">
+          <div className="border-t border-[#141414] pt-1.5">
+            <p className="font-semibold text-[#141414]">Firma del Cliente</p>
+            <p className="text-[8.5px] text-[#52524E]">
               Conforme con el estado físico y condiciones de ingreso
             </p>
           </div>
         </div>
         <div className="text-center">
-          <div className="border-t border-[#0A0A0A] pt-1.5">
-            <p className="font-semibold text-[#0A0A0A]">
+          <div className="border-t border-[#141414] pt-1.5">
+            <p className="font-semibold text-[#141414]">
               Recibido por · {data.technicianName}
             </p>
-            <p className="text-[8.5px] text-[#475569]">Técnico Taller LogiK</p>
+            <p className="text-[8.5px] text-[#52524E]">Técnico Taller LogiK</p>
           </div>
         </div>
       </section>
@@ -317,13 +317,13 @@ export function ServiceIntakePrint({
           </div>
 
           {/* Línea punteada de corte */}
-          <div className="my-2.5 flex items-center gap-2 text-[#94A3B8]">
+          <div className="my-2.5 flex items-center gap-2 text-[#8A8A84]">
             <Scissors className="h-3.5 w-3.5 shrink-0" />
-            <div className="flex-1 border-t border-dashed border-[#94A3B8]" />
+            <div className="flex-1 border-t border-dashed border-[#8A8A84]" />
             <span className="font-mono text-[8px] uppercase tracking-widest">
               Línea de corte
             </span>
-            <div className="flex-1 border-t border-dashed border-[#94A3B8]" />
+            <div className="flex-1 border-t border-dashed border-[#8A8A84]" />
           </div>
 
           {/* Copia Inferior: Copia Cliente */}

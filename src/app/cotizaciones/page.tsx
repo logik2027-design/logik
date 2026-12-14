@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -174,7 +174,7 @@ export default function CotizacionesPage() {
   if (printingQuote) {
     return (
       <div className="space-y-4 print:space-y-0">
-        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3.5 shadow-sm">
+        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D6D6CE] bg-white px-5 py-3.5 shadow-sm">
           <div className="flex items-center gap-2">
             <Button
               variant="secondary"
@@ -184,13 +184,13 @@ export default function CotizacionesPage() {
               <X className="h-4 w-4" />
               Volver a Cotizaciones
             </Button>
-            <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F6F8FB] p-0.5 text-xs font-mono">
+            <div className="inline-flex rounded-lg border border-[#D6D6CE] bg-[#F4F4F0] p-0.5 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setPaperSize("A4")}
                 className={cn(
                   "rounded px-2.5 py-1 font-semibold",
-                  paperSize === "A4" ? "bg-[#0A0A0A] text-white" : "text-[#475569]"
+                  paperSize === "A4" ? "bg-[#141414] text-white" : "text-[#52524E]"
                 )}
               >
                 A4
@@ -201,8 +201,8 @@ export default function CotizacionesPage() {
                 className={cn(
                   "rounded px-2.5 py-1 font-semibold",
                   paperSize === "HALF_LETTER"
-                    ? "bg-[#0A0A0A] text-white"
-                    : "text-[#475569]"
+                    ? "bg-[#141414] text-white"
+                    : "text-[#52524E]"
                 )}
               >
                 Media Carta
@@ -219,7 +219,7 @@ export default function CotizacionesPage() {
           </Button>
         </div>
 
-        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
+        <div className="rounded-2xl border border-[#D6D6CE] bg-[#E5E5E0] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
           <div className="mx-auto w-fit print:w-auto">
             <DeliveryNotePrint
               paperSize={paperSize}
@@ -287,7 +287,7 @@ export default function CotizacionesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Cotizaciones · LogiK</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Crea presupuestos en modalidad Divisas, Regular o Cashea, compártelos
             por WhatsApp/PDF y conviértelos a Nota de Venta en un clic.
           </p>
@@ -307,7 +307,7 @@ export default function CotizacionesPage() {
       <Card padding="lg" className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2>Nueva Cotización</h2>
-          <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1">
+          <div className="inline-flex rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-1">
             {(["DIVISAS", "REGULAR", "CASHEA"] as PriceModality[]).map((m) => (
               <button
                 key={m}
@@ -316,8 +316,8 @@ export default function CotizacionesPage() {
                 className={cn(
                   "rounded-lg px-3 py-1 text-xs font-semibold transition-all",
                   modality === m
-                    ? "bg-[#0052FF] text-white"
-                    : "text-[#475569] hover:text-[#0A0A0A]"
+                    ? "bg-[#FF4500] text-white"
+                    : "text-[#52524E] hover:text-[#141414]"
                 )}
               >
                 {m === "REGULAR"
@@ -356,7 +356,7 @@ export default function CotizacionesPage() {
               <select
                 value={validityHours}
                 onChange={(e) => setValidityHours(e.target.value)}
-                className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#141414] focus:border-[#FF4500] focus:outline-none"
               >
                 <option value="24">24 horas</option>
                 <option value="48">48 horas</option>
@@ -371,7 +371,7 @@ export default function CotizacionesPage() {
             <select
               value={selectedProductId}
               onChange={(e) => setSelectedProductId(e.target.value)}
-              className="h-10 flex-1 rounded-xl border border-[#CBD5E1] bg-white px-3 text-sm text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+              className="h-10 flex-1 rounded-xl border border-[#CBD5E1] bg-white px-3 text-sm text-[#141414] focus:border-[#FF4500] focus:outline-none"
             >
               <option value="">
                 Seleccionar equipo o repuesto del catálogo LogiK...
@@ -394,17 +394,17 @@ export default function CotizacionesPage() {
           </div>
 
           {lines.length > 0 && (
-            <div className="rounded-xl border border-[#E2E8F0] divide-y divide-[#F1F5F9] overflow-hidden">
+            <div className="rounded-xl border border-[#D6D6CE] divide-y divide-[#E5E5E0] overflow-hidden">
               {lines.map((line) => (
                 <div
                   key={line.id}
-                  className="flex items-center justify-between gap-3 bg-[#F6F8FB] px-4 py-2.5 text-xs"
+                  className="flex items-center justify-between gap-3 bg-[#F4F4F0] px-4 py-2.5 text-xs"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#0A0A0A] truncate">
+                    <p className="font-semibold text-[#141414] truncate">
                       {line.description}
                     </p>
-                    <p className="font-mono text-[10px] text-[#475569]">
+                    <p className="font-mono text-[10px] text-[#52524E]">
                       {line.sku}
                     </p>
                   </div>
@@ -415,8 +415,8 @@ export default function CotizacionesPage() {
                       className={cn(
                         "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-semibold",
                         line.isGift
-                          ? "bg-[#EBF2FF] text-[#0052FF]"
-                          : "bg-white border border-[#E2E8F0] text-[#475569]"
+                          ? "bg-[#FFF0EB] text-[#FF4500]"
+                          : "bg-white border border-[#D6D6CE] text-[#52524E]"
                       )}
                     >
                       <Gift className="h-3 w-3" />
@@ -430,7 +430,7 @@ export default function CotizacionesPage() {
                     <button
                       type="button"
                       onClick={() => removeLine(line.id)}
-                      className="text-[#94A3B8] hover:text-[#BE123C]"
+                      className="text-[#8A8A84] hover:text-[#BE123C]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -439,7 +439,7 @@ export default function CotizacionesPage() {
               ))}
               <div className="flex items-center justify-between bg-white px-4 py-3">
                 <span className="field-label">Total Cotización ({modality})</span>
-                <span className="font-mono text-lg font-bold text-[#0A0A0A]">
+                <span className="font-mono text-lg font-bold text-[#141414]">
                   {formatCurrency(draftTotal)}
                 </span>
               </div>
@@ -451,7 +451,7 @@ export default function CotizacionesPage() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Nota comercial (ej. Garantía escrita 6 meses, funda de cortesía)..."
-              className="h-10 flex-1 rounded-xl border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0052FF] focus:outline-none"
+              className="h-10 flex-1 rounded-xl border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#FF4500] focus:outline-none"
             />
             <Button
               type="submit"
@@ -482,18 +482,18 @@ export default function CotizacionesPage() {
             {quotes.map((q) => (
               <TableRow key={q.id}>
                 <TableCell>
-                  <p className="font-mono text-xs font-semibold text-[#0052FF]">
+                  <p className="font-mono text-xs font-semibold text-[#FF4500]">
                     {q.quoteNumber}
                   </p>
-                  <p className="text-[10px] text-[#94A3B8]">
+                  <p className="text-[10px] text-[#8A8A84]">
                     Vigencia {q.validityHours}h
                   </p>
                 </TableCell>
                 <TableCell>
-                  <p className="font-semibold text-xs text-[#0A0A0A]">
+                  <p className="font-semibold text-xs text-[#141414]">
                     {q.customerName}
                   </p>
-                  <p className="font-mono text-[10px] text-[#475569]">
+                  <p className="font-mono text-[10px] text-[#52524E]">
                     {q.items.length} ítems · {q.advisorName}
                   </p>
                 </TableCell>

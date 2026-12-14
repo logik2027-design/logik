@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -91,7 +91,7 @@ export default function ComisionesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Asesores y Comisiones · Doble Escala</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Liquidación comercial con doble escala <strong>Pasillo vs Leads</strong>{" "}
             para mostrador y tasa técnica para taller.
           </p>
@@ -115,17 +115,17 @@ export default function ComisionesPage() {
         <Card padding="md" className="lg:col-span-3">
           <span className="field-label">Volumen Equipo</span>
           <p className="kpi-amount mt-2">{formatCurrency(totalSales)}</p>
-          <p className="text-xs text-[#475569] mt-1">
+          <p className="text-xs text-[#52524E] mt-1">
             Meta global: {formatCurrency(LOGIK_ESTADIO_CONFIG.dailyGoalUsd)}
           </p>
         </Card>
 
         <Card padding="md" className="lg:col-span-3">
           <span className="field-label">Comisiones a Liquidar</span>
-          <p className="kpi-amount mt-2 text-[#0052FF]">
+          <p className="kpi-amount mt-2 text-[#FF4500]">
             {formatCurrency(totalCommissions)}
           </p>
-          <p className="text-xs text-[#475569] mt-1">
+          <p className="text-xs text-[#52524E] mt-1">
             {rows.length} asesores y técnicos activos
           </p>
         </Card>
@@ -135,11 +135,11 @@ export default function ComisionesPage() {
             <span className="field-label">
               Parámetros Doble Escala (Pasillo / Leads / Taller)
             </span>
-            <Award className="h-4 w-4 text-[#0052FF]" />
+            <Award className="h-4 w-4 text-[#FF4500]" />
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className="space-y-1">
-              <label className="text-[11px] font-medium text-[#475569] block">
+              <label className="text-[11px] font-medium text-[#52524E] block">
                 % Pasillo
               </label>
               <input
@@ -149,11 +149,11 @@ export default function ComisionesPage() {
                 max="30"
                 value={pasilloRate}
                 onChange={(e) => setPasilloRate(Number(e.target.value) || 0)}
-                className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs font-semibold text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[11px] font-medium text-[#0052FF] block">
+              <label className="text-[11px] font-medium text-[#FF4500] block">
                 % Leads (WA/IG)
               </label>
               <input
@@ -163,11 +163,11 @@ export default function ComisionesPage() {
                 max="30"
                 value={leadRate}
                 onChange={(e) => setLeadRate(Number(e.target.value) || 0)}
-                className="h-9 w-full rounded-lg border border-[#0052FF]/40 bg-white px-2.5 font-mono text-xs font-semibold text-[#0052FF] focus:border-[#0052FF] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#FF4500]/40 bg-white px-2.5 font-mono text-xs font-semibold text-[#FF4500] focus:border-[#FF4500] focus:outline-none"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[11px] font-medium text-[#475569] block">
+              <label className="text-[11px] font-medium text-[#52524E] block">
                 % Taller
               </label>
               <input
@@ -177,11 +177,11 @@ export default function ComisionesPage() {
                 max="50"
                 value={tallerRate}
                 onChange={(e) => setTallerRate(Number(e.target.value) || 0)}
-                className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs font-semibold text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[11px] font-medium text-[#475569] block">
+              <label className="text-[11px] font-medium text-[#52524E] block">
                 Meta Indiv. USD
               </label>
               <input
@@ -192,7 +192,7 @@ export default function ComisionesPage() {
                 onChange={(e) =>
                   setIndividualGoal(Math.max(100, Number(e.target.value) || 500))
                 }
-                className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs font-semibold text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs font-semibold text-[#141414] focus:border-[#FF4500] focus:outline-none"
               />
             </div>
           </div>
@@ -217,10 +217,10 @@ export default function ComisionesPage() {
           <TableBody>
             {rows.map((row, idx) => (
               <TableRow key={row.id}>
-                <TableCell className="font-mono text-xs font-semibold text-[#475569]">
+                <TableCell className="font-mono text-xs font-semibold text-[#52524E]">
                   {String(idx + 1).padStart(2, "0")}
                 </TableCell>
-                <TableCell className="font-semibold text-[#0A0A0A]">
+                <TableCell className="font-semibold text-[#141414]">
                   {row.name}
                 </TableCell>
                 <TableCell>
@@ -232,23 +232,23 @@ export default function ComisionesPage() {
                 </TableCell>
                 <TableCell className="w-36">
                   <div className="flex items-center gap-2">
-                    <div className="h-2 flex-1 rounded-full bg-[#F1F5F9] overflow-hidden">
+                    <div className="h-2 flex-1 rounded-full bg-[#E5E5E0] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#0052FF]"
+                        className="h-full rounded-full bg-[#FF4500]"
                         style={{ width: `${row.goalPct}%` }}
                       />
                     </div>
-                    <span className="font-mono text-[11px] tabular-nums text-[#475569] w-9 text-right">
+                    <span className="font-mono text-[11px] tabular-nums text-[#52524E] w-9 text-right">
                       {row.goalPct.toFixed(0)}%
                     </span>
                   </div>
                 </TableCell>
-                <TableCell numeric className="text-[#475569]">
+                <TableCell numeric className="text-[#52524E]">
                   {row.teamId === "refurbished"
                     ? formatCurrency(row.pasilloUsd)
                     : "—"}
                 </TableCell>
-                <TableCell numeric className="text-[#0052FF]">
+                <TableCell numeric className="text-[#FF4500]">
                   {row.teamId === "refurbished"
                     ? formatCurrency(row.leadUsd)
                     : "—"}

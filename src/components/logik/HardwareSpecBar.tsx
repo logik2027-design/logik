@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Cpu, MemoryStick, HardDrive, BatteryCharging } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +34,9 @@ export function HardwareSpecBar({
         return (
           <span
             key={spec.label}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[#0A0A0A]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6D6CE] bg-[#E5E5E0] px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[#141414]"
           >
-            <Icon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
+            <Icon className="h-3.5 w-3.5 shrink-0 text-[#52524E]" />
             <span>{spec.value}</span>
           </span>
         );

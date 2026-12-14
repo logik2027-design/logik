@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -18,7 +18,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.06)] transition-all duration-150 hover:border-[#0052FF]/35 hover:shadow-[0_2px_6px_rgba(10,10,10,0.05),0_8px_22px_-6px_rgba(0,82,255,0.08)]",
+          "rounded-2xl border border-[#D6D6CE] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.06)] transition-all duration-150 hover:border-[#FF4500]/35 hover:shadow-[0_2px_6px_rgba(10,10,10,0.05),0_8px_22px_-6px_rgba(255, 69, 0,0.08)]",
           paddingClasses[padding],
           interactive && "cursor-pointer active:scale-[0.99]",
           className
@@ -60,7 +60,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-xs text-[#475569] mt-0.5", className)}
+    className={cn("text-xs text-[#52524E] mt-0.5", className)}
     {...props}
   />
 ));

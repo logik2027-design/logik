@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Search, Plus, Minus, Download, AlertTriangle, X } from "lucide-react";
@@ -106,7 +106,7 @@ export default function RepuestosPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Accesorios y Repuestos</h1>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-[#52524E]">
             Control de stock mínimo para SSD NVMe, RAM, cargadores, pantallas e
             insumos de taller.
           </p>
@@ -173,8 +173,8 @@ export default function RepuestosPage() {
                 className={cn(
                   "rounded-full px-3 py-1.5 text-xs font-semibold transition-colors",
                   catFilter === cat
-                    ? "bg-[#EBF2FF] text-[#0052FF] border border-[#BFDBFE]"
-                    : "bg-[#F1F5F9] text-[#475569] border border-transparent hover:bg-slate-200/70"
+                    ? "bg-[#FFF0EB] text-[#FF4500] border border-[#FFCCBA]"
+                    : "bg-[#E5E5E0] text-[#52524E] border border-transparent hover:bg-slate-200/70"
                 )}
               >
                 {cat}
@@ -204,19 +204,19 @@ export default function RepuestosPage() {
               const info = getStockBadgeInfo(item.stock, item.minStock);
               return (
                 <TableRow key={item.id}>
-                  <TableCell className="sku-code font-semibold text-[#0A0A0A]">
+                  <TableCell className="sku-code font-semibold text-[#141414]">
                     {item.sku}
                   </TableCell>
-                  <TableCell className="font-semibold text-[#0A0A0A]">
+                  <TableCell className="font-semibold text-[#141414]">
                     {item.name}
                   </TableCell>
-                  <TableCell className="text-xs text-[#475569]">
+                  <TableCell className="text-xs text-[#52524E]">
                     {item.category}
                   </TableCell>
                   <TableCell>
                     <Badge variant={info.variant}>{info.label}</Badge>
                   </TableCell>
-                  <TableCell numeric className="text-[#94A3B8]">
+                  <TableCell numeric className="text-[#8A8A84]">
                     {item.minStock}
                   </TableCell>
                   <TableCell numeric>
@@ -224,7 +224,7 @@ export default function RepuestosPage() {
                       <button
                         type="button"
                         onClick={() => adjustStock(item.id, -1)}
-                        className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0052FF]/40"
+                        className="flex h-6 w-6 items-center justify-center rounded border border-[#D6D6CE] bg-white text-[#52524E] hover:border-[#FF4500]/40"
                       >
                         <Minus className="h-3 w-3" />
                       </button>
@@ -234,14 +234,14 @@ export default function RepuestosPage() {
                       <button
                         type="button"
                         onClick={() => adjustStock(item.id, 1)}
-                        className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0052FF]/40"
+                        className="flex h-6 w-6 items-center justify-center rounded border border-[#D6D6CE] bg-white text-[#52524E] hover:border-[#FF4500]/40"
                       >
                         <Plus className="h-3 w-3" />
                       </button>
                     </div>
                   </TableCell>
                   <TableCell numeric>{formatCurrency(item.priceUsd)}</TableCell>
-                  <TableCell numeric className="text-[#475569]">
+                  <TableCell numeric className="text-[#52524E]">
                     {formatCurrency(item.priceUsd * exchangeRate, "VES")}
                   </TableCell>
                 </TableRow>
@@ -254,13 +254,13 @@ export default function RepuestosPage() {
       {/* Modal Nuevo Repuesto */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#D6D6CE] bg-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#D6D6CE] px-6 py-4">
               <h2>Nuevo Repuesto / Accesorio</h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#475569] hover:bg-[#F1F5F9]"
+                className="rounded-lg p-1.5 text-[#52524E] hover:bg-[#E5E5E0]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -281,7 +281,7 @@ export default function RepuestosPage() {
                     onChange={(e) =>
                       setCategory(e.target.value as Product["category"])
                     }
-                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#0A0A0A] focus:border-[#0052FF] focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#141414] focus:border-[#FF4500] focus:outline-none"
                   >
                     {SPARE_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -323,7 +323,7 @@ export default function RepuestosPage() {
                   onChange={(e) => setMinStock(e.target.value)}
                 />
               </div>
-              <div className="flex justify-end gap-2.5 border-t border-[#F1F5F9] pt-4">
+              <div className="flex justify-end gap-2.5 border-t border-[#E5E5E0] pt-4">
                 <Button
                   variant="secondary"
                   shape="pill"

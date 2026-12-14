@@ -41,16 +41,16 @@ export default function ClientTrackingPage() {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-[#F6F8FB] flex flex-col items-center justify-center p-6">
+      <div className="min-h-screen bg-[#F4F4F0] flex flex-col items-center justify-center p-6">
         <Card padding="lg" className="w-full max-w-md text-center space-y-5">
           <div className="flex justify-center">
             <LogikLogo theme="light" size="md" showAccentRule />
           </div>
           <div className="space-y-2">
             <h1>Orden no encontrada</h1>
-            <p className="text-sm text-[#475569]">
+            <p className="text-sm text-[#52524E]">
               No encontramos el código{" "}
-              <span className="font-mono font-semibold text-[#0A0A0A]">
+              <span className="font-mono font-semibold text-[#141414]">
                 {params.code}
               </span>
               . Verifica tu comprobante o escríbenos por WhatsApp.
@@ -81,13 +81,13 @@ export default function ClientTrackingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] flex flex-col">
-      {/* Bloque Superior Negro Mate (#0A0A0A) compacto y elegante */}
-      <header className="bg-[#0A0A0A] text-white border-b border-[#1E293B]">
+    <div className="min-h-screen bg-[#F4F4F0] flex flex-col">
+      {/* Bloque Superior Negro Mate (#141414) compacto y elegante */}
+      <header className="bg-[#141414] text-white border-b border-[#2E2E2B]">
         <div className="mx-auto max-w-2xl px-5 py-7 sm:px-6 sm:py-8 space-y-5">
           <div className="flex items-center justify-between gap-3">
             <LogikLogo theme="dark" size="sm" />
-            <span className="inline-flex items-center rounded-full border border-[#0052FF]/40 bg-[#0052FF]/15 px-3 py-1 font-mono text-xs font-semibold tabular-nums text-[#EBF2FF]">
+            <span className="inline-flex items-center rounded-full border border-[#FF4500]/40 bg-[#FF4500]/15 px-3 py-1 font-mono text-xs font-semibold tabular-nums text-[#FFF0EB]">
               {order.folio}
             </span>
           </div>
@@ -101,7 +101,7 @@ export default function ClientTrackingPage() {
             </h1>
           </div>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#14161A] p-4 space-y-2">
+          <div className="rounded-xl border border-[#2E2E2B] bg-[#1C1C1A] p-4 space-y-2">
             <ServiceOrderStatusBadge status={order.status} />
             <p className="text-sm sm:text-base font-medium leading-snug text-white">
               {getHumanStatusMessage(order.status)}
@@ -133,7 +133,7 @@ export default function ClientTrackingPage() {
         <Card padding="lg" className="space-y-4">
           <div className="flex items-center justify-between">
             <h2>Avance de tu Equipo</h2>
-            <span className="font-mono text-xs text-[#475569] tabular-nums">
+            <span className="font-mono text-xs text-[#52524E] tabular-nums">
               Paso 0{getStepIndexForStatus(order.status) + 1} / 05
             </span>
           </div>
@@ -148,39 +148,39 @@ export default function ClientTrackingPage() {
         {order.status === "Esperando Aprobación" && order.quoteLines.length > 0 && (
           <Card
             padding="lg"
-            className="border-[#0052FF]/40 space-y-5"
+            className="border-[#FF4500]/40 space-y-5"
           >
             <div className="space-y-1">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0052FF]">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FF4500]">
                 Acción Requerida
               </span>
               <h2 className="text-lg">Presupuesto Transparente</h2>
-              <p className="text-xs text-[#475569]">
+              <p className="text-xs text-[#52524E]">
                 Revisa el detalle del diagnóstico y los repuestos antes de
                 autorizar la reparación.
               </p>
             </div>
 
-            <div className="divide-y divide-[#F1F5F9] rounded-xl border border-[#E2E8F0] overflow-hidden">
+            <div className="divide-y divide-[#E5E5E0] rounded-xl border border-[#D6D6CE] overflow-hidden">
               {order.quoteLines.map((line) => (
                 <div
                   key={line.id}
                   className="flex items-center justify-between gap-3 bg-white px-4 py-3 text-sm"
                 >
                   <div className="min-w-0">
-                    <p className="font-medium text-[#0A0A0A]">{line.concept}</p>
-                    <p className="font-mono text-[11px] text-[#94A3B8]">
+                    <p className="font-medium text-[#141414]">{line.concept}</p>
+                    <p className="font-mono text-[11px] text-[#8A8A84]">
                       Cant. {line.qty} × {formatCurrency(line.unitPrice)}
                     </p>
                   </div>
-                  <span className="font-mono font-semibold tabular-nums text-[#0A0A0A] shrink-0">
+                  <span className="font-mono font-semibold tabular-nums text-[#141414] shrink-0">
                     {formatCurrency(line.qty * line.unitPrice)}
                   </span>
                 </div>
               ))}
-              <div className="flex items-center justify-between bg-[#F6F8FB] px-4 py-3.5">
+              <div className="flex items-center justify-between bg-[#F4F4F0] px-4 py-3.5">
                 <span className="field-label">Total a Aprobar</span>
-                <span className="font-mono text-xl font-semibold tabular-nums text-[#0A0A0A]">
+                <span className="font-mono text-xl font-semibold tabular-nums text-[#141414]">
                   {formatCurrency(quoteTotal)}
                 </span>
               </div>
@@ -217,29 +217,29 @@ export default function ClientTrackingPage() {
           <div className="flex items-center justify-between">
             <div>
               <h2>Actualizaciones del Taller</h2>
-              <p className="text-xs text-[#475569] mt-0.5">
+              <p className="text-xs text-[#52524E] mt-0.5">
                 Bitácora verificada por tu técnico asignado (
                 {order.technician.name}).
               </p>
             </div>
-            <ShieldCheck className="h-5 w-5 text-[#0052FF] shrink-0" />
+            <ShieldCheck className="h-5 w-5 text-[#FF4500] shrink-0" />
           </div>
 
           <div className="space-y-3">
             {publicUpdates.map((entry) => (
               <div
                 key={entry.id}
-                className="rounded-xl border border-[#E2E8F0] border-l-[3px] border-l-[#0052FF] bg-white p-4 space-y-2"
+                className="rounded-xl border border-[#D6D6CE] border-l-[3px] border-l-[#FF4500] bg-white p-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#0A0A0A]">
+                  <span className="text-xs font-semibold text-[#141414]">
                     {entry.author}
                   </span>
-                  <span className="font-mono text-[11px] tabular-nums text-[#94A3B8]">
+                  <span className="font-mono text-[11px] tabular-nums text-[#8A8A84]">
                     {entry.timestamp}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-[#475569]">
+                <p className="text-sm leading-relaxed text-[#52524E]">
                   {entry.message}
                 </p>
 
@@ -248,7 +248,7 @@ export default function ClientTrackingPage() {
                     {entry.photos.map((photo, idx) => (
                       <div
                         key={`${photo.label}-${idx}`}
-                        className="overflow-hidden rounded-lg border border-[#E2E8F0]"
+                        className="overflow-hidden rounded-lg border border-[#D6D6CE]"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -267,15 +267,15 @@ export default function ClientTrackingPage() {
       </main>
 
       {/* Pie fijo limpio */}
-      <footer className="mt-8 border-t border-[#E2E8F0] bg-white">
+      <footer className="mt-8 border-t border-[#D6D6CE] bg-white">
         <div className="mx-auto flex max-w-2xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="space-y-1 text-xs text-[#475569]">
-            <p className="inline-flex items-center gap-1.5 font-medium text-[#0A0A0A]">
-              <Clock className="h-3.5 w-3.5 text-[#0052FF]" />
+          <div className="space-y-1 text-xs text-[#52524E]">
+            <p className="inline-flex items-center gap-1.5 font-medium text-[#141414]">
+              <Clock className="h-3.5 w-3.5 text-[#FF4500]" />
               Lun–Vie 9:00 AM – 6:00 PM · Sáb 9:30 AM – 2:00 PM
             </p>
             <p className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#475569]" />
+              <MapPin className="h-3.5 w-3.5 text-[#52524E]" />
               Laboratorio LogiK · Centro Empresarial, Nivel PB
             </p>
           </div>

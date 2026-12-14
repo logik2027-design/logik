@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -36,7 +36,7 @@ function BarcodeSvg({ value }: { value: string }) {
       aria-label={`Código de barras ${value}`}
     >
       {bars.bars.map((b, i) => (
-        <rect key={i} x={b.x} y={0} width={b.w} height={26} fill="#0A0A0A" />
+        <rect key={i} x={b.x} y={0} width={b.w} height={26} fill="#141414" />
       ))}
     </svg>
   );
@@ -72,35 +72,35 @@ export default function EtiquetasPrintPage() {
   return (
     <div className="space-y-6 print:space-y-0">
       {/* Toolbar (oculta al imprimir) */}
-      <div className="print:hidden rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-4">
+      <div className="print:hidden rounded-2xl border border-[#D6D6CE] bg-white p-5 space-y-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <Link
                 href="/print-center"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052FF] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF4500] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Centro de Impresión
               </Link>
             </div>
             <h1>Etiquetas Térmicas y A4 · SKU / S/N</h1>
-            <p className="mt-0.5 text-sm text-[#475569]">
+            <p className="mt-0.5 text-sm text-[#52524E]">
               Imprime etiquetas oficiales LogiK con código de barras, serial,
               grado estético y precios Divisas / Regular.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1">
+            <div className="inline-flex rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] p-1">
               <button
                 type="button"
                 onClick={() => setLabelMode("A4_GRID")}
                 className={cn(
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold",
                   labelMode === "A4_GRID"
-                    ? "bg-[#0A0A0A] text-white"
-                    : "text-[#475569]"
+                    ? "bg-[#141414] text-white"
+                    : "text-[#52524E]"
                 )}
               >
                 Hoja A4 (Grilla 2×N)
@@ -111,20 +111,20 @@ export default function EtiquetasPrintPage() {
                 className={cn(
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold",
                   labelMode === "THERMAL_58x40"
-                    ? "bg-[#0A0A0A] text-white"
-                    : "text-[#475569]"
+                    ? "bg-[#141414] text-white"
+                    : "text-[#52524E]"
                 )}
               >
                 Térmica 58×40mm
               </button>
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-xs font-semibold text-[#0A0A0A]">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#D6D6CE] bg-[#F4F4F0] px-3 py-2 text-xs font-semibold text-[#141414]">
               <input
                 type="checkbox"
                 checked={showPrice}
                 onChange={(e) => setShowPrice(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#0052FF]"
+                className="h-3.5 w-3.5 accent-[#FF4500]"
               />
               Mostrar precios
             </label>
@@ -142,7 +142,7 @@ export default function EtiquetasPrintPage() {
         </div>
 
         {/* Selector rápido de productos */}
-        <div className="flex flex-wrap gap-2 border-t border-[#F1F5F9] pt-3">
+        <div className="flex flex-wrap gap-2 border-t border-[#E5E5E0] pt-3">
           {physicalProducts.map((p) => {
             const active = selectedIds.includes(p.id);
             return (
@@ -153,8 +153,8 @@ export default function EtiquetasPrintPage() {
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all",
                   active
-                    ? "border-[#0052FF] bg-[#EBF2FF] text-[#0052FF]"
-                    : "border-[#E2E8F0] bg-white text-[#475569]"
+                    ? "border-[#FF4500] bg-[#FFF0EB] text-[#FF4500]"
+                    : "border-[#D6D6CE] bg-white text-[#52524E]"
                 )}
               >
                 <Tag className="h-3 w-3" />
@@ -166,7 +166,7 @@ export default function EtiquetasPrintPage() {
       </div>
 
       {/* Lienzo imprimible */}
-      <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-6 print:rounded-none print:border-0 print:bg-white print:p-0">
+      <div className="rounded-2xl border border-[#D6D6CE] bg-[#E5E5E0] p-6 print:rounded-none print:border-0 print:bg-white print:p-0">
         <div
           className={cn(
             "mx-auto bg-white p-6 shadow-sm print:shadow-none print:p-0",
@@ -184,42 +184,42 @@ export default function EtiquetasPrintPage() {
             return (
               <div
                 key={p.id}
-                className="print-avoid-break rounded-xl border border-[#0A0A0A] bg-white p-3 space-y-1.5"
+                className="print-avoid-break rounded-xl border border-[#141414] bg-white p-3 space-y-1.5"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-1.5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#D6D6CE] pb-1.5">
                   <LogikLogo theme="light" size="sm" />
-                  <span className="rounded border border-[#0052FF] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#0052FF]">
+                  <span className="rounded border border-[#FF4500] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#FF4500]">
                     {p.grade || p.category}
                   </span>
                 </div>
 
-                <p className="text-xs font-bold text-[#0A0A0A] leading-tight line-clamp-2">
+                <p className="text-xs font-bold text-[#141414] leading-tight line-clamp-2">
                   {p.name}
                 </p>
 
                 <div className="pt-0.5">
                   <BarcodeSvg value={codeVal} />
-                  <div className="mt-0.5 flex items-center justify-between font-mono text-[9.5px] font-semibold text-[#0A0A0A]">
+                  <div className="mt-0.5 flex items-center justify-between font-mono text-[9.5px] font-semibold text-[#141414]">
                     <span>{p.sku}</span>
                     {p.serial && <span>S/N {p.serial}</span>}
                   </div>
                 </div>
 
                 {showPrice && (
-                  <div className="flex items-baseline justify-between border-t border-[#E2E8F0] pt-1.5 font-mono tabular-nums">
+                  <div className="flex items-baseline justify-between border-t border-[#D6D6CE] pt-1.5 font-mono tabular-nums">
                     <div>
                       <span className="block text-[8px] uppercase text-[#64748B]">
                         Divisas Promo
                       </span>
-                      <strong className="text-sm font-extrabold text-[#0A0A0A]">
+                      <strong className="text-sm font-extrabold text-[#141414]">
                         {formatCurrency(p.priceUsd)}
                       </strong>
                     </div>
                     <div className="text-right">
-                      <span className="block text-[8px] uppercase text-[#0052FF]">
+                      <span className="block text-[8px] uppercase text-[#FF4500]">
                         Regular (+{regularSurchargePct}%)
                       </span>
-                      <strong className="text-xs font-bold text-[#0052FF]">
+                      <strong className="text-xs font-bold text-[#FF4500]">
                         {formatCurrency(regularUsd)}
                       </strong>
                     </div>

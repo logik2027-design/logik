@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["600", "700"],
   variable: "--font-display",
   display: "swap",
 });
@@ -24,7 +24,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#141414",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "LogiK — Tecnología con Criterio",
   description:
-    "Plataforma ERP unificada de LogiK: laptops empresariales refurbished certificadas, POS multi-moneda, servicio técnico y finanzas.",
+    "Sistema Industrial Suizo LogiK: laptops empresariales refurbished certificadas, POS multi-moneda, servicio técnico y finanzas.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -53,9 +53,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${jetBrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="font-sans bg-logik-ice text-[#0A0A0A] antialiased">
+      <body className="font-sans bg-[#F4F4F0] text-[#141414] antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>
