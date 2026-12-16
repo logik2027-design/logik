@@ -17,9 +17,9 @@ const SIZE_MAP: Record<
   NonNullable<LogikLogoProps["size"]>,
   { imgClass: string; ruleWidth: string }
 > = {
-  sm: { imgClass: "h-7 w-auto", ruleWidth: "w-16" },
-  md: { imgClass: "h-10 w-auto", ruleWidth: "w-24" },
-  lg: { imgClass: "h-14 w-auto", ruleWidth: "w-32" },
+  sm: { imgClass: "h-10 w-auto", ruleWidth: "w-20" },
+  md: { imgClass: "h-14 w-auto", ruleWidth: "w-28" },
+  lg: { imgClass: "h-20 w-auto", ruleWidth: "w-36" },
 };
 
 /**

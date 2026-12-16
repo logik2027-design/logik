@@ -273,9 +273,9 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[#090D0B] text-slate-200 border-r border-[#1F2933]">
       {/* Brand Header */}
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1F2933] px-5">
+      <div className="flex h-20 shrink-0 items-center justify-between border-b border-[#1F2933] px-4">
         <Link href="/" className="flex items-center min-w-0">
-          <LogikLogo theme="dark" size="sm" />
+          <LogikLogo theme="dark" size="md" />
         </Link>
         <button
           type="button"
@@ -589,17 +589,17 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {/* Workspace Canvas con fondo de agua oficial Isotipo K */}
+        {/* Workspace Canvas con fondo de agua oficial Isotipo K centrado y amplio */}
         <main className="relative min-w-0 flex-1 p-4 sm:p-6 print:p-0">
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none fixed right-6 bottom-6 z-0 print:hidden"
+            className="pointer-events-none select-none fixed inset-0 lg:left-64 z-0 flex items-center justify-center overflow-hidden print:hidden"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/logik-isotipo-watermark.png"
               alt=""
-              className="h-[260px] w-[260px] sm:h-[360px] sm:w-[360px] object-contain opacity-[0.045]"
+              className="h-[460px] w-[460px] sm:h-[640px] sm:w-[640px] object-contain opacity-[0.075]"
             />
           </div>
           <div className="relative z-10 mx-auto w-full max-w-[1480px] print:max-w-none">
