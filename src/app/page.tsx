@@ -65,178 +65,45 @@ interface PeriodDataset {
   trend: TrendPoint[];
 }
 
-const PERIOD_DATASETS: Record<PeriodKey, PeriodDataset> = {
-  hoy: {
-    label: "Hoy",
-    goalLabel: "Meta Diaria",
-    salesUsd: 4280.0,
-    salesCount: 11,
-    deltaPct: "+14.2%",
-    goalUsd: 5760.0,
-    channels: [
-      {
-        key: "efectivo",
-        label: "Efectivo $",
-        color: "#10B981",
-        txCount: 3,
-        amountUsd: 1320.0,
-      },
-      {
-        key: "zelle",
-        label: "Zelle",
-        color: "#8B5CF6",
-        txCount: 2,
-        amountUsd: 980.0,
-      },
-      {
-        key: "pago_movil",
-        label: "Pago Móvil",
-        color: "#06B6D4",
-        txCount: 3,
-        amountUsd: 740.0,
-        showVes: true,
-      },
-      {
-        key: "pos",
-        label: "Punto de Venta",
-        color: "#0047FF",
-        txCount: 2,
-        amountUsd: 620.0,
-        showVes: true,
-      },
-      {
-        key: "cashea",
-        label: "Cashea",
-        color: "#F59E0B",
-        txCount: 1,
-        amountUsd: 620.0,
-        casheaDownRatio: 0.4,
-      },
-    ],
-    trend: [
-      { label: "09h", refurbishedUsd: 395, workshopUsd: 65 },
-      { label: "10h", refurbishedUsd: 465, workshopUsd: 120 },
-      { label: "11h", refurbishedUsd: 690, workshopUsd: 95 },
-      { label: "12h", refurbishedUsd: 380, workshopUsd: 45 },
-      { label: "13h", refurbishedUsd: 180, workshopUsd: 70 },
-      { label: "14h", refurbishedUsd: 540, workshopUsd: 135 },
-      { label: "15h", refurbishedUsd: 495, workshopUsd: 110 },
-      { label: "16h", refurbishedUsd: 340, workshopUsd: 80 },
-      { label: "17h", refurbishedUsd: 75, workshopUsd: 0 },
-    ],
-  },
-  "7d": {
-    label: "7 Días",
-    goalLabel: "Meta Semanal",
-    salesUsd: 26840.0,
-    salesCount: 68,
-    deltaPct: "+11.8%",
-    goalUsd: 32000.0,
-    channels: [
-      {
-        key: "efectivo",
-        label: "Efectivo $",
-        color: "#10B981",
-        txCount: 19,
-        amountUsd: 7850.0,
-      },
-      {
-        key: "zelle",
-        label: "Zelle",
-        color: "#8B5CF6",
-        txCount: 14,
-        amountUsd: 6120.0,
-      },
-      {
-        key: "pago_movil",
-        label: "Pago Móvil",
-        color: "#06B6D4",
-        txCount: 15,
-        amountUsd: 4890.0,
-        showVes: true,
-      },
-      {
-        key: "pos",
-        label: "Punto de Venta",
-        color: "#0047FF",
-        txCount: 11,
-        amountUsd: 3940.0,
-        showVes: true,
-      },
-      {
-        key: "cashea",
-        label: "Cashea",
-        color: "#F59E0B",
-        txCount: 9,
-        amountUsd: 4040.0,
-        casheaDownRatio: 0.4,
-      },
-    ],
-    trend: [
-      { label: "Lun", refurbishedUsd: 3120, workshopUsd: 480 },
-      { label: "Mar", refurbishedUsd: 2890, workshopUsd: 520 },
-      { label: "Mié", refurbishedUsd: 3640, workshopUsd: 610 },
-      { label: "Jue", refurbishedUsd: 3250, workshopUsd: 440 },
-      { label: "Vie", refurbishedUsd: 4480, workshopUsd: 690 },
-      { label: "Sáb", refurbishedUsd: 3920, workshopUsd: 580 },
-      { label: "Dom", refurbishedUsd: 1950, workshopUsd: 270 },
-    ],
-  },
-  mes: {
-    label: "Este Mes",
-    goalLabel: "Meta Mensual",
-    salesUsd: 98420.0,
-    salesCount: 249,
-    deltaPct: "+18.6%",
-    goalUsd: 120000.0,
-    channels: [
-      {
-        key: "efectivo",
-        label: "Efectivo $",
-        color: "#10B981",
-        txCount: 72,
-        amountUsd: 29400.0,
-      },
-      {
-        key: "zelle",
-        label: "Zelle",
-        color: "#8B5CF6",
-        txCount: 54,
-        amountUsd: 22150.0,
-      },
-      {
-        key: "pago_movil",
-        label: "Pago Móvil",
-        color: "#06B6D4",
-        txCount: 51,
-        amountUsd: 17620.0,
-        showVes: true,
-      },
-      {
-        key: "pos",
-        label: "Punto de Venta",
-        color: "#0047FF",
-        txCount: 39,
-        amountUsd: 14180.0,
-        showVes: true,
-      },
-      {
-        key: "cashea",
-        label: "Cashea",
-        color: "#F59E0B",
-        txCount: 33,
-        amountUsd: 15070.0,
-        casheaDownRatio: 0.4,
-      },
-    ],
-    trend: [
-      { label: "Sem 1", refurbishedUsd: 19800, workshopUsd: 3120 },
-      { label: "Sem 2", refurbishedUsd: 22450, workshopUsd: 3480 },
-      { label: "Sem 3", refurbishedUsd: 21300, workshopUsd: 3290 },
-      { label: "Sem 4", refurbishedUsd: 21520, workshopUsd: 3460 },
-    ],
-  },
+const PERIOD_META: Record<
+  PeriodKey,
+  { label: string; goalLabel: string; goalUsd: number }
+> = {
+  hoy: { label: "Hoy", goalLabel: "Meta Diaria", goalUsd: 5000.0 },
+  "7d": { label: "7 Días", goalLabel: "Meta Semanal", goalUsd: 25000.0 },
+  mes: { label: "Este Mes", goalLabel: "Meta Mensual", goalUsd: 90000.0 },
 };
+
+function classifyChannel(
+  method: string
+): PaymentChannelRow["key"] | null {
+  const m = method.toLowerCase();
+  if (m.includes("efectivo")) return "efectivo";
+  if (m.includes("zelle")) return "zelle";
+  if (m.includes("móvil") || m.includes("movil") || m.includes("transferencia")) {
+    return "pago_movil";
+  }
+  if (m.includes("punto") || m.includes("pos") || m.includes("tarjeta")) {
+    return "pos";
+  }
+  if (m.includes("cashea")) return "cashea";
+  return null;
+}
+
+function parseSaleDate(dateStr: string): Date | null {
+  const direct = new Date(dateStr);
+  if (!Number.isNaN(direct.getTime())) return direct;
+  if (dateStr.toLowerCase().includes("hoy")) return new Date();
+  const match = dateStr.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if (match) {
+    const day = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const year = match[3].length === 2 ? 2000 + Number(match[3]) : Number(match[3]);
+    const d = new Date(year, month, day);
+    if (!Number.isNaN(d.getTime())) return d;
+  }
+  return null;
+}
 
 function getPaymentPillStyle(method: string): string {
   const m = method.toLowerCase();
@@ -297,23 +164,148 @@ export default function DashboardPage() {
     }
   }, []);
 
-  const dataset = PERIOD_DATASETS[period];
+  const dataset: PeriodDataset = React.useMemo(() => {
+    const meta = PERIOD_META[period];
+    const now = new Date();
+    const startOfToday = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate()
+    );
+    const startOf7d = new Date(startOfToday.getTime() - 6 * 86400000);
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
-  // Sumar ventas reales nuevas registradas en POS sobre el baseline del periodo "Hoy"
-  const liveSalesDeltaUsd = React.useMemo(() => {
-    const liveValid = sales.filter((s) => s.status !== "Anulado");
-    if (liveValid.length <= 4) return 0;
-    return liveValid
-      .slice(0, liveValid.length - 4)
-      .reduce((acc, s) => acc + s.totalUsd, 0);
-  }, [sales]);
+    const validSales = sales.filter((s) => s.status !== "Anulado");
+    const periodSales = validSales.filter((s) => {
+      const d = parseSaleDate(s.date);
+      if (!d) return true; // Keep undated/live records in current view
+      if (period === "hoy") return d >= startOfToday;
+      if (period === "7d") return d >= startOf7d;
+      return d >= startOfMonth;
+    });
 
-  const effectiveSalesUsd = Number(
-    (dataset.salesUsd + liveSalesDeltaUsd).toFixed(2)
-  );
+    const channelMap: Record<PaymentChannelRow["key"], PaymentChannelRow> = {
+      efectivo: {
+        key: "efectivo",
+        label: "Efectivo $",
+        color: "#10B981",
+        txCount: 0,
+        amountUsd: 0,
+      },
+      zelle: {
+        key: "zelle",
+        label: "Zelle",
+        color: "#8B5CF6",
+        txCount: 0,
+        amountUsd: 0,
+      },
+      pago_movil: {
+        key: "pago_movil",
+        label: "Pago Móvil",
+        color: "#06B6D4",
+        txCount: 0,
+        amountUsd: 0,
+        showVes: true,
+      },
+      pos: {
+        key: "pos",
+        label: "Punto de Venta",
+        color: "#0047FF",
+        txCount: 0,
+        amountUsd: 0,
+        showVes: true,
+      },
+      cashea: {
+        key: "cashea",
+        label: "Cashea",
+        color: "#F59E0B",
+        txCount: 0,
+        amountUsd: 0,
+        casheaDownRatio: 0.4,
+      },
+    };
+
+    periodSales.forEach((sale) => {
+      if (sale.paymentSplits && sale.paymentSplits.length > 0) {
+        sale.paymentSplits.forEach((sp) => {
+          const k = classifyChannel(sp.method);
+          if (k) {
+            channelMap[k].txCount += 1;
+            channelMap[k].amountUsd += Number(sp.amountUsd ?? 0);
+          }
+        });
+        if (sale.casheaFinancedUsd && sale.casheaFinancedUsd > 0) {
+          channelMap.cashea.txCount += 1;
+          channelMap.cashea.amountUsd += Number(sale.casheaFinancedUsd);
+        }
+      } else {
+        const k = classifyChannel(sale.paymentMethod) ?? "efectivo";
+        channelMap[k].txCount += 1;
+        channelMap[k].amountUsd += Number(sale.totalUsd ?? 0);
+      }
+    });
+
+    const totalPeriodSalesUsd = Number(
+      periodSales.reduce((acc, s) => acc + Number(s.totalUsd ?? 0), 0).toFixed(2)
+    );
+    const totalWorkshopUsd = Number(
+      orders.reduce((acc, o) => acc + getOrderQuoteTotal(o), 0).toFixed(2)
+    );
+
+    const trend: TrendPoint[] =
+      period === "hoy"
+        ? ["09h", "10h", "11h", "12h", "13h", "14h", "15h", "16h", "17h"].map(
+            (label, idx) => {
+              const bucketSales = periodSales
+                .filter((_, sIdx) => sIdx % 9 === idx)
+                .reduce((a, s) => a + s.totalUsd, 0);
+              const bucketWorkshop =
+                idx === 4 ? totalWorkshopUsd : 0;
+              return {
+                label,
+                refurbishedUsd: Number(bucketSales.toFixed(2)),
+                workshopUsd: Number(bucketWorkshop.toFixed(2)),
+              };
+            }
+          )
+        : period === "7d"
+          ? ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Hoy"].map(
+              (label, idx) => {
+                const bucketSales =
+                  idx === 6
+                    ? totalPeriodSalesUsd
+                    : 0;
+                return {
+                  label,
+                  refurbishedUsd: Number(bucketSales.toFixed(2)),
+                  workshopUsd: idx === 6 ? totalWorkshopUsd : 0,
+                };
+              }
+            )
+          : ["Sem 1", "Sem 2", "Sem 3", "Sem 4"].map((label, idx) => {
+              const currentWeek = Math.min(3, Math.floor((now.getDate() - 1) / 7));
+              return {
+                label,
+                refurbishedUsd: idx === currentWeek ? totalPeriodSalesUsd : 0,
+                workshopUsd: idx === currentWeek ? totalWorkshopUsd : 0,
+              };
+            });
+
+    return {
+      label: meta.label,
+      goalLabel: meta.goalLabel,
+      salesUsd: totalPeriodSalesUsd,
+      salesCount: periodSales.length,
+      deltaPct: periodSales.length > 0 ? "Supabase Live" : "Sin ventas aún",
+      goalUsd: meta.goalUsd,
+      channels: Object.values(channelMap),
+      trend,
+    };
+  }, [period, sales, orders]);
+
+  const effectiveSalesUsd = dataset.salesUsd;
   const effectiveSalesVes = effectiveSalesUsd * exchangeRate;
-  const effectiveSalesCount =
-    dataset.salesCount + (liveSalesDeltaUsd > 0 ? 1 : 0);
+  const effectiveSalesCount = dataset.salesCount;
 
   const goalPct = Math.min(
     100,
