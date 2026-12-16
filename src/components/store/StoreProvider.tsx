@@ -167,11 +167,15 @@ function formatHHMM() {
 }
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [products, setProducts] = React.useState<Product[]>(MOCK_PRODUCTS);
-  const [sales, setSales] = React.useState<SaleRecord[]>(MOCK_SALES);
+  const [products, setProducts] = React.useState<Product[]>(
+    supabase ? [] : MOCK_PRODUCTS
+  );
+  const [sales, setSales] = React.useState<SaleRecord[]>(
+    supabase ? [] : MOCK_SALES
+  );
   const [quotes, setQuotes] = React.useState<QuoteRecord[]>([]);
   const [cashMovements, setCashMovements] = React.useState<CashMovement[]>(
-    INITIAL_CASH_MOVEMENTS
+    supabase ? [] : INITIAL_CASH_MOVEMENTS
   );
   const [cashClosings, setCashClosings] = React.useState<CashClosingRecord[]>(
     []
@@ -518,7 +522,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
               .order("created_at", { ascending: false }),
           ]);
 
-          if (active && prodRes.data && prodRes.data.length > 0) {
+          if (active && !prodRes.error && prodRes.data) {
             setProducts(
               prodRes.data.map((row) => ({
                 id: row.id,
@@ -535,7 +539,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             );
           }
 
-          if (active && salesRes.data && salesRes.data.length > 0) {
+          if (active && !salesRes.error && salesRes.data) {
             setSales(
               salesRes.data.map((row) => ({
                 id: row.id,
@@ -567,7 +571,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             );
           }
 
-          if (active && cashRes.data && cashRes.data.length > 0) {
+          if (active && !cashRes.error && cashRes.data) {
             setCashMovements(
               cashRes.data.map((row) => ({
                 id: row.id,

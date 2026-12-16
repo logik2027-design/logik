@@ -58,7 +58,7 @@ function formatNow() {
 
 export function WorkshopProvider({ children }: { children: React.ReactNode }) {
   const [orders, setOrders] = React.useState<WorkshopOrder[]>(
-    INITIAL_WORKSHOP_ORDERS
+    supabase ? [] : INITIAL_WORKSHOP_ORDERS
   );
   const [hydrated, setHydrated] = React.useState(false);
 
@@ -69,12 +69,12 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
     async function loadOrders() {
       if (supabase) {
         try {
-          const { data } = await supabase
+          const { data, error } = await supabase
             .from("workshop_orders")
             .select("*")
             .order("created_at", { ascending: false });
 
-          if (active && data && data.length > 0) {
+          if (active && !error && data) {
             setOrders(
               data.map((row) => ({
                 id: row.id,
