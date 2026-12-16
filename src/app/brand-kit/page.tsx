@@ -345,12 +345,37 @@ export default function BrandKitPage() {
                 href="/print-center"
                 className="group rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden hover:border-[#0047FF] transition-all"
               >
-                <div className="bg-[#090D0B] px-4 py-2.5 flex items-center justify-between">
-                  <LogikLogo theme="dark" size="sm" />
-                  <Icon className="h-4 w-4 text-[#38BDF8]" />
+                <div className="relative h-14 w-full overflow-hidden">
+                  <svg
+                    viewBox="0 0 400 70"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 h-full w-full"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M0 0 H400 V40 H218 L196 60 H0 Z"
+                      fill="#050A12"
+                    />
+                    <path
+                      d="M235 12 H325 L336 22 H390 M265 28 H350 L362 18 H400"
+                      fill="none"
+                      stroke="#38BDF8"
+                      strokeOpacity="0.35"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M0 62 H197 L219 42 H400"
+                      fill="none"
+                      stroke="#38BDF8"
+                      strokeWidth="3"
+                    />
+                  </svg>
+                  <div className="relative z-10 flex items-center justify-between h-full px-3.5 pb-1">
+                    <LogikLogo theme="dark" size="sm" />
+                    <Icon className="h-4 w-4 text-[#38BDF8] -mt-3" />
+                  </div>
                 </div>
-                <div className="h-[2px] w-full bg-gradient-to-r from-[#0047FF] to-[#38BDF8]" />
-                <div className="p-4 space-y-1">
+                <div className="p-4 pt-2 space-y-1">
                   <p className="text-sm font-bold text-[#090D0B] group-hover:text-[#0047FF]">
                     {tpl.title}
                   </p>

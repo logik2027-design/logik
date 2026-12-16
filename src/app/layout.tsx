@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     title: "LogiK",
   },
   icons: {
-    icon: "/icons/logik-icon-192.svg",
-    apple: "/icons/logik-icon-192.svg",
+    icon: "/icons/logik-icon-192.png",
+    apple: "/icons/logik-icon-192.png",
   },
 };
 

@@ -1,43 +1,24 @@
 {
   "name": "LogiK",
   "short_name": "LogiK",
-  "description": "Laboratorio Algorítmico LogiK — ERP, POS, Servicio Técnico y Finanzas.",
+  "description": "Sistema ERP y Punto de Venta de LogiK — Laptops empresariales refurbished certificadas y servicio técnico.",
   "start_url": "/",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#090D0B",
   "theme_color": "#090D0B",
-  "lang": "es-VE",
-  "categories": ["business", "finance", "productivity"],
+  "orientation": "any",
   "icons": [
     {
-      "src": "/icons/logik-icon-192.svg",
+      "src": "/icons/logik-icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icons/logik-icon-512.svg",
+      "src": "/icons/logik-icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Punto de Venta (POS)",
-      "short_name": "POS",
-      "url": "/pos"
-    },
-    {
-      "name": "Servicio Técnico",
-      "short_name": "Taller",
-      "url": "/taller"
-    },
-    {
-      "name": "TV Estadio Broadcast",
-      "short_name": "TV Estadio",
-      "url": "/tv-estadio"
     }
   ]
 }
