@@ -589,9 +589,20 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {/* Workspace Canvas */}
-        <main className="min-w-0 flex-1 p-4 sm:p-6 print:p-0">
-          <div className="mx-auto w-full max-w-[1480px] print:max-w-none">
+        {/* Workspace Canvas con fondo de agua oficial Isotipo K */}
+        <main className="relative min-w-0 flex-1 p-4 sm:p-6 print:p-0">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none fixed right-6 bottom-6 z-0 print:hidden"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logik-isotipo-watermark.png"
+              alt=""
+              className="h-[260px] w-[260px] sm:h-[360px] sm:w-[360px] object-contain opacity-[0.045]"
+            />
+          </div>
+          <div className="relative z-10 mx-auto w-full max-w-[1480px] print:max-w-none">
             {children}
           </div>
         </main>

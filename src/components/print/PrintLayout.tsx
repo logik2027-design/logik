@@ -232,21 +232,39 @@ export function PrintLayout({
           className
         )}
       >
+        {/* Fondo de agua oficial: Isotipo K de LogiK */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logik-isotipo-watermark.png"
+            alt=""
+            className={cn(
+              "object-contain opacity-[0.065]",
+              isHalfLetter ? "w-[68mm] h-[68mm]" : "w-[105mm] h-[105mm]"
+            )}
+          />
+        </div>
+
         {/* Membrete full-bleed de borde a borde como la papelería corporativa oficial */}
         {!hideStandardHeader && (
-          <PrintDocumentHeader
-            title={title}
-            folio={folio}
-            issuedAt={issuedAt}
-            subtitle={subtitle}
-            compact={isHalfLetter}
-            fullBleed
-          />
+          <div className="relative z-10">
+            <PrintDocumentHeader
+              title={title}
+              folio={folio}
+              issuedAt={issuedAt}
+              subtitle={subtitle}
+              compact={isHalfLetter}
+              fullBleed
+            />
+          </div>
         )}
 
         <div
           className={cn(
-            "flex-1 flex flex-col justify-between",
+            "relative z-10 flex-1 flex flex-col justify-between",
             isHalfLetter
               ? "px-[8mm] pb-[8mm] pt-1"
               : "px-[12mm] pb-[12mm] pt-2"
