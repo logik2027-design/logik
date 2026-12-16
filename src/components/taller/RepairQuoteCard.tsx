@@ -62,7 +62,7 @@ export function RepairQuoteCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2>Presupuesto y Repuestos</h2>
-          <p className="text-xs text-[#4B5550] mt-0.5">
+          <p className="text-xs text-[#475569] mt-0.5">
             Desglose transparente de mano de obra y componentes.
           </p>
         </div>
@@ -102,10 +102,10 @@ export function RepairQuoteCard({
       {adding && onAddLine && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-12 items-end"
+          className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-12 items-end"
         >
           <div className="sm:col-span-6 space-y-1">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#4B5550]">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
               Concepto / Repuesto
             </label>
             <input
@@ -114,11 +114,11 @@ export function RepairQuoteCard({
               value={concept}
               onChange={(e) => setConcept(e.target.value)}
               placeholder="Ej. SSD NVMe 512GB o Mano de obra"
-              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#090D0B] focus:border-[#0047FF] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2 space-y-1">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#4B5550]">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
               Cant.
             </label>
             <input
@@ -126,11 +126,11 @@ export function RepairQuoteCard({
               min="1"
               value={qty}
               onChange={(e) => setQty(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#090D0B] focus:border-[#0047FF] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2 space-y-1">
-            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#4B5550]">
+            <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
               Precio USD
             </label>
             <input
@@ -141,7 +141,7 @@ export function RepairQuoteCard({
               value={unitPrice}
               onChange={(e) => setUnitPrice(e.target.value)}
               placeholder="45.00"
-              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs text-[#090D0B] focus:border-[#0047FF] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2">
@@ -157,13 +157,13 @@ export function RepairQuoteCard({
           <p className="text-sm font-semibold text-[#090D0B]">
             Sin presupuesto cargado aún
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             Haz clic en <strong>Agregar ítem</strong> para cotizar mano de obra
             y repuestos.
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DCE1DD]">
+        <div className="overflow-hidden rounded-xl border border-[#E2E8F0]">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -193,7 +193,7 @@ export function RepairQuoteCard({
                         <button
                           type="button"
                           onClick={() => onRemoveLine(line.id)}
-                          className="rounded-lg p-1 text-[#828D87] hover:bg-[#FFF1F2] hover:text-[#BE123C]"
+                          className="rounded-lg p-1 text-[#94A3B8] hover:bg-[#FFF1F2] hover:text-[#BE123C]"
                           title="Eliminar línea"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -206,7 +206,7 @@ export function RepairQuoteCard({
             </Table>
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#DCE1DD] bg-[#F7F8F7] px-4 py-3.5">
+          <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#F6F8FB] px-4 py-3.5">
             <span className="field-label">Total Presupuesto</span>
             <span className="font-mono text-xl font-semibold tabular-nums text-[#090D0B]">
               {formatCurrency(total)}

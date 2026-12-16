@@ -26,3 +26,10 @@ export type {
   DeliveryNotePrintData,
   PrintableLineItem,
 } from "./DeliveryNotePrint";
+
+export { DispatchOrderPrint } from "./DispatchOrderPrint";
+export type {
+  DispatchOrderPrintProps,
+  DispatchOrderData,
+  DispatchPackageItem,
+} from "./DispatchOrderPrint";

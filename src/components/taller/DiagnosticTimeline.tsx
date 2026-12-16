@@ -63,7 +63,7 @@ export function DiagnosticTimeline({
   const handleAddSamplePhoto = () => {
     // Evidencia técnica SVG embebida limpia (prueba térmica) para demo rápida
     const svg = encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" fill="#090D0B"/><rect x="16" y="16" width="288" height="168" rx="8" fill="#121815" stroke="#222B26"/><text x="32" y="54" fill="#828D87" font-family="monospace" font-size="11">LOGIK LAB · PRUEBA TÉRMICA</text><text x="32" y="106" fill="#FFFFFF" font-family="monospace" font-size="32" font-weight="bold">72°C MÁX</text><rect x="32" y="128" width="180" height="6" rx="3" fill="#222B26"/><rect x="32" y="128" width="128" height="6" rx="3" fill="#B6FF00"/><text x="32" y="160" fill="#B6FF00" font-family="monospace" font-size="11">✓ PASTA ARCTIC MX-4 · 0% THROTTLING</text></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200"><rect width="320" height="200" fill="#090D0B"/><rect x="16" y="16" width="288" height="168" rx="8" fill="#12171A" stroke="#1F2933"/><text x="32" y="54" fill="#94A3B8" font-family="monospace" font-size="11">LOGIK LAB · PRUEBA TÉRMICA</text><text x="32" y="106" fill="#FFFFFF" font-family="monospace" font-size="32" font-weight="bold">72°C MÁX</text><rect x="32" y="128" width="180" height="6" rx="3" fill="#1F2933"/><rect x="32" y="128" width="128" height="6" rx="3" fill="#0047FF"/><text x="32" y="160" fill="#0047FF" font-family="monospace" font-size="11">✓ PASTA ARCTIC MX-4 · 0% THROTTLING</text></svg>`
     );
     setAttachedPhotos((prev) => [
       ...prev,
@@ -93,12 +93,12 @@ export function DiagnosticTimeline({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2>Historial de Diagnóstico y Bitácora</h2>
-          <p className="text-xs text-[#4B5550] mt-0.5">
+          <p className="text-xs text-[#475569] mt-0.5">
             Las notas públicas aparecen automáticamente en el enlace de
             seguimiento del cliente.
           </p>
         </div>
-        <span className="font-mono text-xs text-[#828D87] tabular-nums">
+        <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
           {entries.length} registros
         </span>
       </div>
@@ -106,7 +106,7 @@ export function DiagnosticTimeline({
       {/* Nueva entrada de bitácora */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-4 space-y-3"
+        className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-4 space-y-3"
       >
         <textarea
           rows={3}
@@ -117,7 +117,7 @@ export function DiagnosticTimeline({
               ? "Escribe un avance claro para el cliente (ej. Se completó limpieza térmica, temp. estable en 72°C)..."
               : "Escribe una nota técnica interna solo visible para el taller (ej. Medición rail 19V OK)..."
           }
-          className="w-full resize-none rounded-xl border border-[#CBD5E1] bg-white p-3 text-sm text-[#090D0B] placeholder:text-[#828D87] focus:border-[#B6FF00] focus:outline-none focus:ring-2 focus:ring-[#B6FF00]/15"
+          className="w-full resize-none rounded-xl border border-[#CBD5E1] bg-white p-3 text-sm text-[#090D0B] placeholder:text-[#94A3B8] focus:border-[#0047FF] focus:outline-none focus:ring-2 focus:ring-[#0047FF]/15"
         />
 
         {attachedPhotos.length > 0 && (
@@ -158,7 +158,7 @@ export function DiagnosticTimeline({
                 type="checkbox"
                 checked={isPublic}
                 onChange={(e) => setIsPublic(e.target.checked)}
-                className="h-4 w-4 rounded border-[#CBD5E1] accent-[#B6FF00]"
+                className="h-4 w-4 rounded border-[#CBD5E1] accent-[#0047FF]"
               />
               <span className="text-xs font-semibold text-[#090D0B]">
                 Visible para el cliente
@@ -178,7 +178,7 @@ export function DiagnosticTimeline({
               type="button"
               disabled={uploadingPhoto}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE1DD] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#4B5550] hover:border-[#B6FF00]/40 hover:text-[#090D0B] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#475569] hover:border-[#0047FF]/40 hover:text-[#090D0B] disabled:opacity-50"
             >
               <Camera className="h-3.5 w-3.5" />
               {uploadingPhoto ? "Subiendo..." : "Adjuntar foto"}
@@ -186,7 +186,7 @@ export function DiagnosticTimeline({
             <button
               type="button"
               onClick={handleAddSamplePhoto}
-              className="text-[11px] font-medium text-[#2D5A00] hover:underline"
+              className="text-[11px] font-medium text-[#0047FF] hover:underline"
             >
               + Evidencia demo
             </button>
@@ -215,7 +215,7 @@ export function DiagnosticTimeline({
               className={cn(
                 "rounded-xl p-4 transition-colors",
                 isPublicEntry
-                  ? "border border-[#DCE1DD] border-l-[3px] border-l-[#B6FF00] bg-white"
+                  ? "border border-[#E2E8F0] border-l-[3px] border-l-[#0047FF] bg-white"
                   : "border border-dashed border-[#CBD5E1] bg-[#F8FAFC]"
               )}
             >
@@ -225,8 +225,8 @@ export function DiagnosticTimeline({
                     className={cn(
                       "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold",
                       isPublicEntry
-                        ? "bg-[#F2FFD6] text-[#2D5A00]"
-                        : "bg-[#DCE1DD]/70 text-[#4B5550]"
+                        ? "bg-[#EBF1FF] text-[#0047FF]"
+                        : "bg-[#E2E8F0]/70 text-[#475569]"
                     )}
                   >
                     {isPublicEntry ? (
@@ -245,7 +245,7 @@ export function DiagnosticTimeline({
                     {entry.author}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] tabular-nums text-[#828D87]">
+                <span className="font-mono text-[11px] tabular-nums text-[#94A3B8]">
                   {entry.timestamp}
                 </span>
               </div>
@@ -259,7 +259,7 @@ export function DiagnosticTimeline({
                   {entry.photos.map((photo, idx) => (
                     <div
                       key={`${photo.label}-${idx}`}
-                      className="overflow-hidden rounded-lg border border-[#DCE1DD] bg-[#F7F8F7]"
+                      className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F6F8FB]"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img

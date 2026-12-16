@@ -2,22 +2,23 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface LogikLogoProps {
-  theme?: "light" | "dark";
+  theme?: "dark" | "light" | "mono";
   size?: "sm" | "md" | "lg";
   showAccentRule?: boolean;
   className?: string;
 }
 
 const logoDimensions = {
-  sm: { width: 92, height: 26 },
-  md: { width: 120, height: 34 },
-  lg: { width: 168, height: 48 },
+  sm: { width: 96, height: 26 },
+  md: { width: 126, height: 34 },
+  lg: { width: 176, height: 48 },
 };
 
 /**
- * Wordmark oficial LogiK — Laboratorio de Precisión:
- * Negro Profundo (#090D0B) / Blanco (#FFFFFF) con trazos diagonales `<` de la "K"
- * en Lima Ácido (#B6FF00).
+ * Logotipo Algorítmico Oficial de LogiK:
+ * - theme="dark": "LOGI" en #FFFFFF con microtrazos de circuito + "K" en Azul Eléctrico #0047FF con acento cian #38BDF8.
+ * - theme="light": versión plana de alto contraste con "LOGI" en #090D0B y "K" en #0047FF.
+ * - theme="mono": versión monocromática #090D0B para impresoras térmicas.
  */
 export function LogikLogo({
   theme = "light",
@@ -27,7 +28,9 @@ export function LogikLogo({
 }: LogikLogoProps) {
   const { width, height } = logoDimensions[size];
   const ink = theme === "dark" ? "#FFFFFF" : "#090D0B";
-  const kAccentStroke = theme === "light" ? "#090D0B" : "none";
+  const kColor = theme === "mono" ? "#090D0B" : "#0047FF";
+  const cyanColor =
+    theme === "dark" ? "#38BDF8" : theme === "light" ? "#38BDF8" : "#090D0B";
 
   return (
     <span
@@ -37,51 +40,68 @@ export function LogikLogo({
       <svg
         width={width}
         height={height}
-        viewBox="0 0 112 34"
+        viewBox="0 0 126 34"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-label="LogiK"
         className="block"
       >
-        {/* L — geométrica sólida */}
-        <path d="M2 5H7.7V22.5H19V27.6H2V5Z" fill={ink} />
+        {/* L */}
+        <path d="M2 5H7.6V22.8H18.5V28H2V5Z" fill={ink} />
 
-        {/* o — anillo geométrico robusto */}
+        {/* O — geométrica con microtrazo de circuito interno en dark */}
         <path
           fillRule="evenodd"
           clipRule="evenodd"
-          d="M30 10.6C24.7 10.6 20.8 14.3 20.8 19.3C20.8 24.3 24.7 28.0 30 28.0C35.3 28.0 39.2 24.3 39.2 19.3C39.2 14.3 35.3 10.6 30 10.6ZM30 15.2C27.7 15.2 26.1 16.9 26.1 19.3C26.1 21.7 27.7 23.4 30 23.4C32.3 23.4 33.9 21.7 33.9 19.3C33.9 16.9 32.3 15.2 30 15.2Z"
+          d="M32 5C25.2 5 20.5 9.8 20.5 16.5C20.5 23.2 25.2 28 32 28C38.8 28 43.5 23.2 43.5 16.5C43.5 9.8 38.8 5 32 5ZM32 10C28.4 10 26 12.6 26 16.5C26 20.4 28.4 23 32 23C35.6 23 38 20.4 38 16.5C38 12.6 35.6 10 32 10Z"
+          fill={ink}
+        />
+        {theme === "dark" && (
+          <circle cx="32" cy="16.5" r="2" fill={cyanColor} opacity="0.9" />
+        )}
+
+        {/* G — industrial algorítmica */}
+        <path
+          d="M58.8 15.2H70.2V27.6H65.6L65.1 25C63.6 27 60.9 28.2 57.8 28.2C51.2 28.2 46.6 23.3 46.6 16.5C46.6 9.7 51.3 4.8 58.2 4.8C63.6 4.8 67.6 7.4 69.4 11.7L64.1 13.5C63.1 11.2 61.1 9.8 58.3 9.8C54.6 9.8 52.2 12.5 52.2 16.5C52.2 20.6 54.6 23.2 58.5 23.2C61.8 23.2 64.1 21.5 64.7 19.2H58.8V15.2Z"
           fill={ink}
         />
 
-        {/* g — industrial */}
-        <path
-          fillRule="evenodd"
-          clipRule="evenodd"
-          d="M55.3 11H60.5V25.8C60.5 30.8 56.8 33.8 50.8 33.8C46.3 33.8 43.1 31.9 42.1 28.9L47 27.6C47.6 28.9 49 29.6 50.9 29.6C53.7 29.6 55.2 28.2 55.2 25.6V24.7C54 26.3 52 27.2 49.6 27.2C44.9 27.2 41.4 23.7 41.4 18.9C41.4 14.1 44.9 10.6 49.6 10.6C52.1 10.6 54.1 11.5 55.3 13.1V11ZM50.9 15.1C48.4 15.1 46.7 16.7 46.7 18.9C46.7 21.1 48.4 22.8 50.9 22.8C53.4 22.8 55.2 21.1 55.2 18.9C55.2 16.7 53.4 15.1 50.9 15.1Z"
-          fill={ink}
-        />
+        {/* I — asta vertical con nodo de circuito */}
+        <rect x="75.2" y="5" width="5.4" height="23" fill={ink} />
+        {theme !== "mono" && (
+          <rect x="75.2" y="5" width="5.4" height="3.2" fill={cyanColor} />
+        )}
 
-        {/* i — sólida en tinta principal */}
-        <rect x="66.3" y="4.5" width="5.2" height="4.8" fill={ink} />
-        <rect x="66.3" y="11" width="5.2" height="16.6" fill={ink} />
-
-        {/* K — asta vertical en tinta + trazos diagonales `<` en Lima Ácido #B6FF00 */}
-        <rect x="78" y="5" width="5.6" height="22.6" fill={ink} />
+        {/* K — Azul Eléctrico #0047FF con trazo algorítmico cian #38BDF8 */}
+        <rect x="87.5" y="5" width="5.8" height="23" fill={kColor} />
         <path
-          d="M87 16.3L98.3 5H105.5L93.8 16.3L106.1 27.6H98.7L87 16.3Z"
-          fill="#B6FF00"
-          stroke={kAccentStroke}
-          strokeWidth={theme === "light" ? "0.75" : "0"}
-          strokeLinejoin="miter"
+          d="M96.8 16.5L108.6 5H116.2L104.2 16.5L116.8 28H109L96.8 16.5Z"
+          fill={kColor}
         />
+        {/* Microtrazo de circuito cian conectando nodo K */}
+        {theme !== "mono" && (
+          <>
+            <path
+              d="M90.4 16.5H96.8"
+              stroke={cyanColor}
+              strokeWidth="2.2"
+              strokeLinecap="square"
+            />
+            <circle cx="119.5" cy="7.5" r="2.2" fill={cyanColor} />
+          </>
+        )}
       </svg>
 
       {showAccentRule && (
         <span
           aria-hidden="true"
-          className="mt-1.5 block h-[2px] w-full bg-[#B6FF00]"
+          className={cn(
+            "mt-1.5 block h-[2px] w-full",
+            theme === "mono"
+              ? "bg-[#090D0B]"
+              : "bg-gradient-to-r from-[#0047FF] to-[#38BDF8]"
+          )}
         />
       )}
     </span>
@@ -89,7 +109,7 @@ export function LogikLogo({
 }
 
 export interface LogikIsotipoProps {
-  theme?: "light" | "dark";
+  theme?: "dark" | "light";
   size?: "sm" | "md" | "lg";
   className?: string;
 }
@@ -101,8 +121,9 @@ const isoDimensions = {
 };
 
 /**
- * Isotipo cuadrado 1:1 oficial LogiK — Laboratorio de Precisión:
- * Monograma geométrico "K" con asta sólida y diagonales `<` en Lima Ácido #B6FF00.
+ * Isotipo cuadrado 1:1 oficial LogiK:
+ * Letra "K" geométrica en Azul Eléctrico #0047FF con trazos internos de circuito
+ * en Cian Algoritmo #38BDF8 sobre fondo Negro Laboratorio #090D0B.
  */
 export function LogikIsotipo({
   theme = "dark",
@@ -110,9 +131,8 @@ export function LogikIsotipo({
   className,
 }: LogikIsotipoProps) {
   const px = isoDimensions[size];
-  const bg = theme === "dark" ? "#090D0B" : "#F7F8F7";
-  const ink = theme === "dark" ? "#FFFFFF" : "#090D0B";
-  const stroke = theme === "dark" ? "#222B26" : "#DCE1DD";
+  const bg = theme === "dark" ? "#090D0B" : "#FFFFFF";
+  const border = theme === "dark" ? "#1F2933" : "#E2E8F0";
 
   return (
     <svg
@@ -122,7 +142,7 @@ export function LogikIsotipo({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="LogiK Isotipo"
+      aria-label="LogiK Isotipo K"
       className={cn("inline-block shrink-0 select-none", className)}
     >
       <rect
@@ -132,17 +152,26 @@ export function LogikIsotipo({
         height="63"
         rx="14"
         fill={bg}
-        stroke={stroke}
+        stroke={border}
       />
       {/* Asta vertical K */}
-      <rect x="15" y="13" width="9.5" height="38" fill={ink} />
-      {/* Trazos diagonales `<` de la K en Lima Ácido #B6FF00 */}
+      <rect x="14" y="13" width="9.5" height="38" fill="#0047FF" />
+      {/* Diagonales K */}
       <path
         d="M27.5 32L44.5 13H54L36.5 32L54.5 51H44.5L27.5 32Z"
-        fill="#B6FF00"
-        stroke={theme === "light" ? "#090D0B" : "none"}
-        strokeWidth={theme === "light" ? "1" : "0"}
+        fill="#0047FF"
       />
+      {/* Trazos internos de circuito en Cian Algoritmo #38BDF8 */}
+      <path
+        d="M18.75 18V32H28.5L38 21.5"
+        stroke="#38BDF8"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="18.75" cy="18" r="2.4" fill="#38BDF8" />
+      <circle cx="38" cy="21.5" r="2.4" fill="#38BDF8" />
+      <circle cx="46" cy="45" r="2.2" fill="#38BDF8" />
     </svg>
   );
 }

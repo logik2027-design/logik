@@ -50,7 +50,7 @@ export const LOGIK_ESTADIO_CONFIG = {
       id: "refurbished",
       name: "Refurbished & Mostrador",
       shortTag: "Refurbished",
-      accentColor: "#B6FF00",
+      accentColor: "#0047FF",
     },
     taller: {
       id: "taller",
@@ -81,9 +81,9 @@ export const PAYMENT_METHOD_META: Record<
     border: "rgba(6, 182, 212, 0.55)",
   },
   "Punto de Venta": {
-    color: "#B6FF00",
-    bgSoft: "rgba(182, 255, 0, 0.18)",
-    border: "rgba(182, 255, 0, 0.65)",
+    color: "#0047FF",
+    bgSoft: "rgba(0, 71, 255, 0.18)",
+    border: "rgba(0, 71, 255, 0.65)",
   },
   Cashea: {
     color: "#F59E0B",

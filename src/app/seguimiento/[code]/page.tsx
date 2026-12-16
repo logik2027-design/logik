@@ -41,14 +41,14 @@ export default function ClientTrackingPage() {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-[#F7F8F7] flex flex-col items-center justify-center p-6">
+      <div className="min-h-screen bg-[#F6F8FB] flex flex-col items-center justify-center p-6">
         <Card padding="lg" className="w-full max-w-md text-center space-y-5">
           <div className="flex justify-center">
             <LogikLogo theme="light" size="md" showAccentRule />
           </div>
           <div className="space-y-2">
             <h1>Orden no encontrada</h1>
-            <p className="text-sm text-[#4B5550]">
+            <p className="text-sm text-[#475569]">
               No encontramos el código{" "}
               <span className="font-mono font-semibold text-[#090D0B]">
                 {params.code}
@@ -81,13 +81,13 @@ export default function ClientTrackingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8F7] flex flex-col">
+    <div className="min-h-screen bg-[#F6F8FB] flex flex-col">
       {/* Bloque Superior Negro Mate (#090D0B) compacto y elegante */}
-      <header className="bg-[#090D0B] text-white border-b border-[#222B26]">
+      <header className="bg-[#090D0B] text-white border-b border-[#1F2933]">
         <div className="mx-auto max-w-2xl px-5 py-7 sm:px-6 sm:py-8 space-y-5">
           <div className="flex items-center justify-between gap-3">
             <LogikLogo theme="dark" size="sm" />
-            <span className="inline-flex items-center rounded-full border border-[#B6FF00]/40 bg-[#B6FF00]/15 px-3 py-1 font-mono text-xs font-semibold tabular-nums text-[#F2FFD6]">
+            <span className="inline-flex items-center rounded-full border border-[#0047FF]/40 bg-[#0047FF]/15 px-3 py-1 font-mono text-xs font-semibold tabular-nums text-[#EBF1FF]">
               {order.folio}
             </span>
           </div>
@@ -101,7 +101,7 @@ export default function ClientTrackingPage() {
             </h1>
           </div>
 
-          <div className="rounded-xl border border-[#222B26] bg-[#121815] p-4 space-y-2">
+          <div className="rounded-xl border border-[#1F2933] bg-[#12171A] p-4 space-y-2">
             <ServiceOrderStatusBadge status={order.status} />
             <p className="text-sm sm:text-base font-medium leading-snug text-white">
               {getHumanStatusMessage(order.status)}
@@ -133,7 +133,7 @@ export default function ClientTrackingPage() {
         <Card padding="lg" className="space-y-4">
           <div className="flex items-center justify-between">
             <h2>Avance de tu Equipo</h2>
-            <span className="font-mono text-xs text-[#4B5550] tabular-nums">
+            <span className="font-mono text-xs text-[#475569] tabular-nums">
               Paso 0{getStepIndexForStatus(order.status) + 1} / 05
             </span>
           </div>
@@ -148,20 +148,20 @@ export default function ClientTrackingPage() {
         {order.status === "Esperando Aprobación" && order.quoteLines.length > 0 && (
           <Card
             padding="lg"
-            className="border-[#B6FF00]/40 space-y-5"
+            className="border-[#0047FF]/40 space-y-5"
           >
             <div className="space-y-1">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2D5A00]">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0047FF]">
                 Acción Requerida
               </span>
               <h2 className="text-lg">Presupuesto Transparente</h2>
-              <p className="text-xs text-[#4B5550]">
+              <p className="text-xs text-[#475569]">
                 Revisa el detalle del diagnóstico y los repuestos antes de
                 autorizar la reparación.
               </p>
             </div>
 
-            <div className="divide-y divide-[#ECEFED] rounded-xl border border-[#DCE1DD] overflow-hidden">
+            <div className="divide-y divide-[#F1F5F9] rounded-xl border border-[#E2E8F0] overflow-hidden">
               {order.quoteLines.map((line) => (
                 <div
                   key={line.id}
@@ -169,7 +169,7 @@ export default function ClientTrackingPage() {
                 >
                   <div className="min-w-0">
                     <p className="font-medium text-[#090D0B]">{line.concept}</p>
-                    <p className="font-mono text-[11px] text-[#828D87]">
+                    <p className="font-mono text-[11px] text-[#94A3B8]">
                       Cant. {line.qty} × {formatCurrency(line.unitPrice)}
                     </p>
                   </div>
@@ -178,7 +178,7 @@ export default function ClientTrackingPage() {
                   </span>
                 </div>
               ))}
-              <div className="flex items-center justify-between bg-[#F7F8F7] px-4 py-3.5">
+              <div className="flex items-center justify-between bg-[#F6F8FB] px-4 py-3.5">
                 <span className="field-label">Total a Aprobar</span>
                 <span className="font-mono text-xl font-semibold tabular-nums text-[#090D0B]">
                   {formatCurrency(quoteTotal)}
@@ -217,29 +217,29 @@ export default function ClientTrackingPage() {
           <div className="flex items-center justify-between">
             <div>
               <h2>Actualizaciones del Taller</h2>
-              <p className="text-xs text-[#4B5550] mt-0.5">
+              <p className="text-xs text-[#475569] mt-0.5">
                 Bitácora verificada por tu técnico asignado (
                 {order.technician.name}).
               </p>
             </div>
-            <ShieldCheck className="h-5 w-5 text-[#2D5A00] shrink-0" />
+            <ShieldCheck className="h-5 w-5 text-[#0047FF] shrink-0" />
           </div>
 
           <div className="space-y-3">
             {publicUpdates.map((entry) => (
               <div
                 key={entry.id}
-                className="rounded-xl border border-[#DCE1DD] border-l-[3px] border-l-[#B6FF00] bg-white p-4 space-y-2"
+                className="rounded-xl border border-[#E2E8F0] border-l-[3px] border-l-[#0047FF] bg-white p-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[#090D0B]">
                     {entry.author}
                   </span>
-                  <span className="font-mono text-[11px] tabular-nums text-[#828D87]">
+                  <span className="font-mono text-[11px] tabular-nums text-[#94A3B8]">
                     {entry.timestamp}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-[#4B5550]">
+                <p className="text-sm leading-relaxed text-[#475569]">
                   {entry.message}
                 </p>
 
@@ -248,7 +248,7 @@ export default function ClientTrackingPage() {
                     {entry.photos.map((photo, idx) => (
                       <div
                         key={`${photo.label}-${idx}`}
-                        className="overflow-hidden rounded-lg border border-[#DCE1DD]"
+                        className="overflow-hidden rounded-lg border border-[#E2E8F0]"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -267,15 +267,15 @@ export default function ClientTrackingPage() {
       </main>
 
       {/* Pie fijo limpio */}
-      <footer className="mt-8 border-t border-[#DCE1DD] bg-white">
+      <footer className="mt-8 border-t border-[#E2E8F0] bg-white">
         <div className="mx-auto flex max-w-2xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="space-y-1 text-xs text-[#4B5550]">
+          <div className="space-y-1 text-xs text-[#475569]">
             <p className="inline-flex items-center gap-1.5 font-medium text-[#090D0B]">
-              <Clock className="h-3.5 w-3.5 text-[#2D5A00]" />
+              <Clock className="h-3.5 w-3.5 text-[#0047FF]" />
               Lun–Vie 9:00 AM – 6:00 PM · Sáb 9:30 AM – 2:00 PM
             </p>
             <p className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#4B5550]" />
+              <MapPin className="h-3.5 w-3.5 text-[#475569]" />
               Laboratorio LogiK · Centro Empresarial, Nivel PB
             </p>
           </div>

@@ -32,55 +32,59 @@ export function PrintDocumentHeader({
   copyLabel?: string;
 }) {
   return (
-    <header
-      className={cn(
-        "flex items-start justify-between gap-4 border-b border-[#CBD5E1]",
-        compact ? "pb-2.5 mb-2.5" : "pb-4 mb-5"
-      )}
-    >
-      <div className="space-y-1">
-        <LogikLogo theme="light" size="sm" showAccentRule />
-        <p
-          className={cn(
-            "text-[#4B5550] font-medium",
-            compact ? "text-[8.5px]" : "text-[10px]"
-          )}
-        >
-          {subtitle ?? "Tecnología con criterio · Taller & Equipos Certificados"}
-        </p>
-      </div>
-
-      <div className="text-right space-y-0.5">
-        {copyLabel && (
-          <span className="inline-block rounded border border-[#090D0B] px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-wider text-[#090D0B] mb-0.5">
-            {copyLabel}
-          </span>
+    <header className={cn("overflow-hidden rounded-lg border border-[#1F2933]", compact ? "mb-2.5" : "mb-5")}>
+      <div
+        className={cn(
+          "flex items-center justify-between gap-4 bg-[#090D0B] text-white",
+          compact ? "px-3 py-2" : "px-4 py-3"
         )}
-        <h1
-          className={cn(
-            "font-display font-bold uppercase tracking-wider text-[#090D0B]",
-            compact ? "text-[11px]" : "text-sm"
+      >
+        <div className="space-y-0.5">
+          <LogikLogo theme="dark" size="sm" />
+          <p
+            className={cn(
+              "text-[#94A3B8] font-medium",
+              compact ? "text-[8px]" : "text-[9.5px]"
+            )}
+          >
+            {subtitle ?? "Laboratorio Algorítmico · Equipos Certificados & Servicio Técnico"}
+          </p>
+        </div>
+
+        <div className="text-right space-y-0.5">
+          {copyLabel && (
+            <span className="inline-block rounded border border-[#38BDF8]/50 bg-[#12171A] px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-wider text-[#38BDF8] mb-0.5">
+              {copyLabel}
+            </span>
           )}
-        >
-          {title}
-        </h1>
-        <p
-          className={cn(
-            "font-mono font-semibold tabular-nums text-[#2D5A00]",
-            compact ? "text-[10.5px]" : "text-xs"
-          )}
-        >
-          {folio}
-        </p>
-        <p
-          className={cn(
-            "font-mono tabular-nums text-[#4B5550]",
-            compact ? "text-[8.5px]" : "text-[10px]"
-          )}
-        >
-          Emisión: {issuedAt}
-        </p>
+          <h1
+            className={cn(
+              "font-display font-bold uppercase tracking-wider text-white",
+              compact ? "text-[10.5px]" : "text-sm"
+            )}
+          >
+            {title}
+          </h1>
+          <p
+            className={cn(
+              "font-mono font-semibold tabular-nums text-[#38BDF8]",
+              compact ? "text-[10px]" : "text-xs"
+            )}
+          >
+            {folio}
+          </p>
+          <p
+            className={cn(
+              "font-mono tabular-nums text-[#94A3B8]",
+              compact ? "text-[8px]" : "text-[9.5px]"
+            )}
+          >
+            Emisión: {issuedAt}
+          </p>
+        </div>
       </div>
+      {/* Línea técnica oficial #0047FF -> #38BDF8 */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#0047FF] to-[#38BDF8]" />
     </header>
   );
 }
@@ -117,7 +121,7 @@ export function PrintLayout({
         {topAccentBand && (
           <div
             aria-hidden="true"
-            className="h-[3px] w-full bg-[#B6FF00]"
+            className="h-[3px] w-full bg-[#0047FF]"
           />
         )}
 
@@ -146,7 +150,7 @@ export function PrintLayout({
 
           <footer
             className={cn(
-              "mt-auto flex items-center justify-between border-t border-[#DCE1DD] text-[#4B5550]",
+              "mt-auto flex items-center justify-between border-t border-[#E2E8F0] text-[#475569]",
               isHalfLetter ? "pt-2 text-[8px]" : "pt-3 text-[9.5px]"
             )}
           >

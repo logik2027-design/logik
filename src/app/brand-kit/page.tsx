@@ -2,109 +2,131 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, Layers, ShieldCheck, Type } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Copy,
+  FileText,
+  Layers,
+  Printer,
+  Receipt,
+  ShieldCheck,
+  Truck,
+  Type,
+  Wrench,
+} from "lucide-react";
 import { LogikIsotipo, LogikLogo } from "@/components/brand/LogikLogo";
 import { Badge, Button, Card } from "@/components/ui";
 
 const PALETTE_GROUPS = [
   {
-    title: "Modo Claro Operativo (Base Aireada — POS, Taller, Tablas)",
+    title: "Modo Oscuro — Negro Laboratorio (Sidebar, Login, Membretes, TV)",
     description:
-      "Superficies limpias de alta legibilidad para lectura diaria y control operativo.",
+      "Base de alto contraste técnico con detalles en Azul Eléctrico y Cian Algoritmo.",
     tokens: [
       {
-        name: "Blanco Técnico",
+        name: "Negro Laboratorio",
+        varName: "--logik-bg-dark",
+        hex: "#090D0B",
+        usage: "Sidebar fija, login, encabezados de impresión y /tv-estadio",
+      },
+      {
+        name: "Superficie Oscura",
+        varName: "--logik-surface-dark",
+        hex: "#12171A",
+        usage: "Tarjetas sobre fondo oscuro y TV Broadcast",
+      },
+      {
+        name: "Borde Oscuro",
+        varName: "--logik-border-dark",
+        hex: "#1F2933",
+        usage: "Líneas divisorias sutiles en modo oscuro",
+      },
+    ],
+  },
+  {
+    title: "Acentos Algorítmicos Oficiales",
+    description:
+      "Conversión, letra K del logotipo, líneas de circuito y efecto shimmer en TV Estadio.",
+    tokens: [
+      {
+        name: "Azul Eléctrico",
+        varName: "--logik-accent",
+        hex: "#0047FF",
+        usage: "Botones primarios, letra K, estados activos y barra de meta",
+      },
+      {
+        name: "Azul Eléctrico Hover",
+        varName: "--logik-accent-hover",
+        hex: "#0038CC",
+        usage: "Estado hover/pressed en CTAs primarios",
+      },
+      {
+        name: "Cian Algoritmo",
+        varName: "--logik-cyan",
+        hex: "#38BDF8",
+        usage: "Trazos internos de circuito, acentos secundarios y shimmer TV",
+      },
+    ],
+  },
+  {
+    title: "Modo Claro Operativo (POS, Inventario, Contabilidad, Taller)",
+    description:
+      "Máxima claridad y legibilidad para operación continua y hojas de impresión.",
+    tokens: [
+      {
+        name: "Fondo Operativo",
         varName: "--logik-bg",
-        hex: "#F7F8F7",
+        hex: "#F6F8FB",
         usage: "Fondo general de vistas operativas",
       },
       {
         name: "Blanco Puro",
         varName: "--logik-surface",
         hex: "#FFFFFF",
-        usage: "Tarjetas, modales y fichas técnicas",
-      },
-      {
-        name: "Gris Laboratorio",
-        varName: "--logik-subtle",
-        hex: "#ECEFED",
-        usage: "Inputs, pills de specs y encabezados de tabla",
+        usage: "Tarjetas, modales y hojas de impresión",
       },
       {
         name: "Borde Fino",
         varName: "--logik-border",
-        hex: "#DCE1DD",
-        usage: "Borde fino 1px en modo claro",
-      },
-    ],
-  },
-  {
-    title: "Negro Profundo (Sidebar, Login, Modo TV y Alto Contraste)",
-    description:
-      "Grafito-verde profundo de precisión técnica para navegación, login y pantallas broadcast.",
-    tokens: [
-      {
-        name: "Negro Profundo",
-        varName: "--logik-ink",
-        hex: "#090D0B",
-        usage: "Textos principales, sidebar, login y /tv-estadio",
-      },
-      {
-        name: "Superficie Oscura",
-        varName: "--logik-surface-dark",
-        hex: "#121815",
-        usage: "Tarjetas sobre secciones oscuras y modo TV",
-      },
-      {
-        name: "Borde Oscuro",
-        varName: "--logik-border-dark",
-        hex: "#222B26",
-        usage: "Líneas divisorias en modo oscuro",
+        hex: "#E2E8F0",
+        usage: "Bordes 1px en modo claro",
       },
       {
         name: "Texto Secundario",
         varName: "--text-secondary",
-        hex: "#4B5550",
-        usage: "Subtítulos y etiquetas",
-      },
-      {
-        name: "Texto Muted",
-        varName: "--text-muted",
-        hex: "#828D87",
-        usage: "Placeholders y metadata",
+        hex: "#475569",
+        usage: "Subtítulos, etiquetas y contexto",
       },
     ],
   },
+];
+
+const CORPORATE_TEMPLATES = [
   {
-    title: "10% — Acento Oficial: Lima Ácido (#B6FF00)",
-    description:
-      "Botones primarios, trazos diagonales de la K en el logo, barra de meta TV y estados activos.",
-    tokens: [
-      {
-        name: "Lima Ácido",
-        varName: "--logik-accent",
-        hex: "#B6FF00",
-        usage: "CTAs primarios (siempre texto #090D0B font-bold)",
-      },
-      {
-        name: "Lima Hover",
-        varName: "--logik-accent-hover",
-        hex: "#A1E600",
-        usage: "Hover / active en botones primarios",
-      },
-      {
-        name: "Lima Suave",
-        varName: "--logik-accent-soft",
-        hex: "#F2FFD6",
-        usage: "Fondo pastel para filas y badges seleccionados",
-      },
-      {
-        name: "Verde Técnico (Texto)",
-        varName: "--logik-accent-text-on-light",
-        hex: "#2D5A00",
-        usage: "Texto de acento legible sobre fondo blanco",
-      },
-    ],
+    title: "1. Factura / Presupuesto",
+    desc: "RIF, tasa BCV, tabla por S/N, desglose Trade-in, IVA 16%, Total USD/Bs y pagos mixtos.",
+    icon: Receipt,
+  },
+  {
+    title: "2. Nota de Entrega",
+    desc: "Equipo con S/N, grado estético A+/A/B, accesorios, checklist de conformidad, garantía 180d y doble firma.",
+    icon: FileText,
+  },
+  {
+    title: "3. Orden de Despacho",
+    desc: "N° despacho, courier/motorizado, guía, precinto de seguridad, bultos S/N y firmas almacén/transporte.",
+    icon: Truck,
+  },
+  {
+    title: "4. Orden de Servicio Técnico",
+    desc: "Folio #LGK-XXXX, QR/enlace /seguimiento/[code], inspección de ingreso, falla y presupuesto.",
+    icon: Wrench,
+  },
+  {
+    title: "5. Certificado de Garantía Refurbished",
+    desc: "Serial S/N, grado estético, salud de batería, vigencia 180d, cobertura/exclusiones y sello isotipo K.",
+    icon: ShieldCheck,
   },
 ];
 
@@ -128,23 +150,22 @@ export default function BrandKitPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Badge variant="brand" dot={false}>
-              Laboratorio de Precisión · Negro Profundo + Lima Ácido
+              Identidad Oficial Definitiva · Laboratorio Algorítmico
             </Badge>
           </div>
           <h1>Brand Kit Oficial · LogiK</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
-            Identidad de alta precisión: Blanco Técnico{" "}
-            <code className="font-mono">#F7F8F7</code>, Negro Profundo{" "}
-            <code className="font-mono">#090D0B</code> y Lima Ácido{" "}
-            <code className="font-mono">#B6FF00</code> con{" "}
-            <strong>Space Grotesk</strong>.
+          <p className="mt-1 text-sm text-[#475569]">
+            Negro Laboratorio <code className="font-mono">#090D0B</code>, Azul
+            Eléctrico <code className="font-mono">#0047FF</code> y Cian
+            Algoritmo <code className="font-mono">#38BDF8</code> con{" "}
+            <strong>Plus Jakarta Sans</strong>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/print-center">
             <Button variant="secondary" size="sm" shape="pill">
-              Centro de Impresión
-              <ArrowRight className="h-3.5 w-3.5" />
+              <Printer className="h-3.5 w-3.5" />
+              5 Plantillas de Impresión
             </Button>
           </Link>
           <Link href="/tv-estadio">
@@ -156,88 +177,67 @@ export default function BrandKitPage() {
         </div>
       </div>
 
-      {/* Regla Crítica de Contraste */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#222B26] bg-[#090D0B] p-5 text-white sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <ShieldCheck className="h-5 w-5 shrink-0 text-[#B6FF00] mt-0.5" />
-          <div>
-            <p className="font-display text-sm font-bold text-white">
-              Regla Crítica de Contraste (Obligatoria)
-            </p>
-            <p className="text-xs text-[#828D87] mt-0.5">
-              Sobre cualquier fondo <code className="font-mono text-[#B6FF00]">#B6FF00</code>,
-              el texto e íconos son siempre{" "}
-              <strong className="text-white">Negro Profundo #090D0B (font-bold)</strong>.
-              Sobre fondo blanco, el texto de acento usa{" "}
-              <code className="font-mono text-[#B6FF00]">#2D5A00</code>.
-            </p>
-          </div>
-        </div>
-        <span className="inline-flex shrink-0 items-center rounded-full bg-[#B6FF00] px-4 py-2 font-mono text-xs font-bold text-[#090D0B]">
-          #090D0B sobre #B6FF00 ✓
-        </span>
-      </div>
-
-      {/* 1. Logotipo e Isotipo */}
+      {/* 1. Logotipo Algorítmico e Isotipo */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="h-4 w-4 text-[#2D5A00]" />
-          <h2>Logotipo (&lt;LogikLogo /&gt;) e Isotipo 1:1 (&lt;LogikIsotipo /&gt;)</h2>
+          <Layers className="h-4 w-4 text-[#0047FF]" />
+          <h2>Logotipo Algorítmico (&lt;LogikLogo /&gt;) e Isotipo K (&lt;LogikIsotipo /&gt;)</h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <Card padding="lg" className="bg-[#F7F8F7] border-[#DCE1DD] space-y-6">
-            <div className="flex items-center justify-between">
-              <span className="field-label">Modo Claro (Sobre #F7F8F7 / #FFFFFF)</span>
-              <span className="font-mono text-[11px] text-[#4B5550]">theme=&quot;light&quot;</span>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {/* Oscuro */}
+          <div className="rounded-2xl border border-[#1F2933] bg-[#090D0B] p-6 space-y-5 text-white">
+            <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#38BDF8]">
+              theme=&quot;dark&quot; · Sidebar / TV / Membrete
+            </span>
+            <div className="flex items-center justify-around gap-4 rounded-xl border border-[#1F2933] bg-[#12171A] p-6">
+              <LogikLogo theme="dark" size="md" showAccentRule />
+              <LogikIsotipo theme="dark" size="lg" />
             </div>
-            <div className="flex flex-wrap items-center justify-around gap-6 rounded-2xl border border-[#DCE1DD] bg-white p-8">
-              <LogikLogo theme="light" size="lg" showAccentRule />
-              <div className="flex items-center gap-3">
-                <LogikIsotipo theme="light" size="lg" />
-                <LogikIsotipo theme="light" size="md" />
-                <LogikIsotipo theme="light" size="sm" />
-              </div>
+            <p className="text-xs text-[#94A3B8]">
+              &ldquo;LOGI&rdquo; en blanco puro con microtrazo cian + &ldquo;K&rdquo; en
+              Azul Eléctrico <code className="font-mono text-[#38BDF8]">#0047FF</code>.
+            </p>
+          </div>
+
+          {/* Claro */}
+          <Card padding="lg" className="space-y-5">
+            <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#0047FF]">
+              theme=&quot;light&quot; · Facturas &amp; UI Clara
+            </span>
+            <div className="flex items-center justify-around gap-4 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-6">
+              <LogikLogo theme="light" size="md" showAccentRule />
+              <LogikIsotipo theme="light" size="lg" />
             </div>
-            <p className="text-xs text-[#4B5550]">
-              Trazos diagonales de la <strong>K</strong> en Lima Ácido{" "}
-              <code className="font-mono">#B6FF00</code> con definición precisa
-              en pantallas e impresión.
+            <p className="text-xs text-[#475569]">
+              Versión plana de alto contraste para documentos A4 / Media Carta.
             </p>
           </Card>
 
-          <div className="rounded-2xl border border-[#222B26] bg-[#090D0B] p-6 space-y-6 text-white">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#828D87]">
-                Modo Oscuro (Sidebar, Login &amp; TV Estadio #090D0B)
-              </span>
-              <span className="font-mono text-[11px] text-[#828D87]">theme=&quot;dark&quot;</span>
+          {/* Monocromático Térmica */}
+          <Card padding="lg" className="space-y-5">
+            <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#475569]">
+              theme=&quot;mono&quot; · Impresora Térmica 58mm
+            </span>
+            <div className="flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-6">
+              <LogikLogo theme="mono" size="md" showAccentRule />
             </div>
-            <div className="flex flex-wrap items-center justify-around gap-6 rounded-2xl border border-[#222B26] bg-[#121815] p-8">
-              <LogikLogo theme="dark" size="lg" showAccentRule />
-              <div className="flex items-center gap-3">
-                <LogikIsotipo theme="dark" size="lg" />
-                <LogikIsotipo theme="dark" size="md" />
-                <LogikIsotipo theme="dark" size="sm" />
-              </div>
-            </div>
-            <p className="text-xs text-[#828D87]">
-              El isotipo cuadrado 1:1 en modo oscuro se usa en el ícono PWA (
-              <code className="font-mono text-[#B6FF00]">manifest.json</code>),
-              favicon y sellos de garantía.
+            <p className="text-xs text-[#475569]">
+              Tinta negra sólida <code className="font-mono">#090D0B</code> para
+              etiquetas térmicas y tickets B/N.
             </p>
-          </div>
+          </Card>
         </div>
       </section>
 
-      {/* 2. Paleta */}
+      {/* 2. Paleta Oficial */}
       <section className="space-y-5">
-        <h2>Paleta Oficial (60-30-10)</h2>
+        <h2>Tokens de Color Oficiales</h2>
         {PALETTE_GROUPS.map((group) => (
           <div key={group.title} className="space-y-3">
             <div>
               <h3 className="text-sm font-bold text-[#090D0B]">{group.title}</h3>
-              <p className="text-xs text-[#4B5550]">{group.description}</p>
+              <p className="text-xs text-[#475569]">{group.description}</p>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {group.tokens.map((t) => (
@@ -245,10 +245,10 @@ export default function BrandKitPage() {
                   key={t.varName}
                   type="button"
                   onClick={() => void handleCopy(t.hex)}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#DCE1DD] bg-white text-left transition-all hover:border-[#2D5A00]"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white text-left transition-all hover:border-[#0047FF]"
                 >
                   <div
-                    className="h-16 w-full border-b border-[#DCE1DD]"
+                    className="h-16 w-full border-b border-[#E2E8F0]"
                     style={{ backgroundColor: t.hex }}
                   />
                   <div className="p-3.5 space-y-1">
@@ -256,7 +256,7 @@ export default function BrandKitPage() {
                       <span className="text-xs font-bold text-[#090D0B]">
                         {t.name}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#2D5A00]">
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0047FF]">
                         {copiedHex === t.hex ? (
                           <>
                             <Check className="h-3 w-3" />
@@ -270,10 +270,10 @@ export default function BrandKitPage() {
                         )}
                       </span>
                     </div>
-                    <p className="font-mono text-[10px] text-[#828D87]">
+                    <p className="font-mono text-[10px] text-[#94A3B8]">
                       var({t.varName})
                     </p>
-                    <p className="text-[11px] text-[#4B5550]">{t.usage}</p>
+                    <p className="text-[11px] text-[#475569]">{t.usage}</p>
                   </div>
                 </button>
               ))}
@@ -282,42 +282,83 @@ export default function BrandKitPage() {
         ))}
       </section>
 
-      {/* 3. Dupla Tipográfica */}
+      {/* 3. Tipografía */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Type className="h-4 w-4 text-[#2D5A00]" />
+          <Type className="h-4 w-4 text-[#0047FF]" />
           <h2>Sistema Tipográfico</h2>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Card padding="lg" className="space-y-2">
             <span className="field-label">Display · --font-display</span>
-            <p className="font-display text-2xl font-bold tracking-tight text-[#090D0B]">
-              Space Grotesk
+            <p className="font-display text-2xl font-extrabold tracking-tight text-[#090D0B]">
+              Plus Jakarta Sans
             </p>
-            <p className="text-xs text-[#4B5550]">
-              Weights 600 / 700 con <code className="font-mono">tracking-tight</code>.
+            <p className="text-xs text-[#475569]">
+              Weights 700 / 800 con <code className="font-mono">tracking-tight</code>.
             </p>
           </Card>
 
           <Card padding="lg" className="space-y-2">
-            <span className="field-label">UI &amp; Cuerpo · --font-sans</span>
+            <span className="field-label">UI &amp; Tablas · --font-sans</span>
             <p className="font-sans text-2xl font-semibold text-[#090D0B]">
               Inter Variable
             </p>
-            <p className="text-xs text-[#4B5550]">
-              Weights 400 / 500 / 600 para tablas y formularios densos.
+            <p className="text-xs text-[#475569]">
+              Weights 400 / 500 / 600 para máxima legibilidad operativa.
             </p>
           </Card>
 
           <Card padding="lg" className="space-y-2">
             <span className="field-label">Datos &amp; Cifras · --font-mono</span>
-            <p className="font-mono text-2xl font-semibold tabular-nums text-[#2D5A00]">
+            <p className="font-mono text-2xl font-semibold tabular-nums text-[#0047FF]">
               $4,280.00
             </p>
-            <p className="text-xs text-[#4B5550]">
+            <p className="text-xs text-[#475569]">
               JetBrains Mono con <code className="font-mono">tabular-nums</code>.
             </p>
           </Card>
+        </div>
+      </section>
+
+      {/* 4. Vista previa de las 5 Plantillas Corporativas */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Printer className="h-4 w-4 text-[#0047FF]" />
+            <h2>5 Plantillas Corporativas de Impresión (Membrete #090D0B + #0047FF/#38BDF8)</h2>
+          </div>
+          <Link href="/print-center">
+            <Button variant="primary" size="sm" shape="pill">
+              Abrir Centro de Impresión
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {CORPORATE_TEMPLATES.map((tpl) => {
+            const Icon = tpl.icon;
+            return (
+              <Link
+                key={tpl.title}
+                href="/print-center"
+                className="group rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden hover:border-[#0047FF] transition-all"
+              >
+                <div className="bg-[#090D0B] px-4 py-2.5 flex items-center justify-between">
+                  <LogikLogo theme="dark" size="sm" />
+                  <Icon className="h-4 w-4 text-[#38BDF8]" />
+                </div>
+                <div className="h-[2px] w-full bg-gradient-to-r from-[#0047FF] to-[#38BDF8]" />
+                <div className="p-4 space-y-1">
+                  <p className="text-sm font-bold text-[#090D0B] group-hover:text-[#0047FF]">
+                    {tpl.title}
+                  </p>
+                  <p className="text-xs text-[#475569]">{tpl.desc}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>

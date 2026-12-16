@@ -20,12 +20,12 @@ export interface ButtonProps
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#B6FF00] text-[#090D0B] font-bold hover:bg-[#A1E600] border border-transparent",
-  dark: "bg-[#090D0B] text-white hover:bg-[#222B26] border border-transparent",
+    "bg-[#0047FF] text-white font-semibold hover:bg-[#0038CC] border border-transparent",
+  dark: "bg-[#090D0B] text-white hover:bg-[#1F2933] border border-transparent",
   secondary:
-    "bg-white text-[#090D0B] border border-[#DCE1DD] hover:bg-[#F7F8F7] hover:border-[#B6FF00]/40",
+    "bg-white text-[#090D0B] border border-[#E2E8F0] hover:bg-[#F6F8FB] hover:border-[#0047FF]/40",
   ghost:
-    "bg-transparent text-[#4B5550] border border-transparent hover:bg-[#ECEFED] hover:text-[#090D0B]",
+    "bg-transparent text-[#475569] border border-transparent hover:bg-[#F1F5F9] hover:text-[#090D0B]",
   danger:
     "bg-[#FFF1F2] text-[#BE123C] border border-[#FECDD3] hover:bg-[#FFE4E6]",
 };
@@ -58,7 +58,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled}
         className={cn(
           "inline-flex items-center justify-center whitespace-nowrap font-semibold transition-all duration-150 select-none",
-          "active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B6FF00]/20 focus-visible:border-[#B6FF00]",
+          "active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0047FF]/20 focus-visible:border-[#0047FF]",
           "disabled:pointer-events-none disabled:opacity-50",
           shape === "pill" ? "rounded-full" : "rounded-xl",
           variantClasses[variant],

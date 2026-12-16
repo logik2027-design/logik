@@ -92,7 +92,7 @@ export default function TallerOrderDetailPage() {
     return (
       <Card padding="lg" className="max-w-lg mx-auto text-center space-y-4">
         <h1>Orden no encontrada</h1>
-        <p className="text-sm text-[#4B5550]">
+        <p className="text-sm text-[#475569]">
           No encontramos la orden{" "}
           <span className="font-mono font-semibold text-[#090D0B]">
             {params.orderId}
@@ -154,7 +154,7 @@ export default function TallerOrderDetailPage() {
   if (printModal) {
     return (
       <div className="space-y-4 print:space-y-0">
-        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE1DD] bg-white px-5 py-3.5 shadow-[0_1px_3px_rgba(10,10,10,0.04)]">
+        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3.5 shadow-[0_1px_3px_rgba(10,10,10,0.04)]">
           <div className="flex items-center gap-3">
             <Button
               variant="secondary"
@@ -181,7 +181,7 @@ export default function TallerOrderDetailPage() {
           </Button>
         </div>
 
-        <div className="rounded-2xl border border-[#DCE1DD] bg-[#ECEFED] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
           <div className="mx-auto w-fit print:w-auto">
             {printModal === "intake" ? (
               <ServiceIntakePrint
@@ -246,7 +246,7 @@ export default function TallerOrderDetailPage() {
       {/* Toast flotante */}
       {copiedToast && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#090D0B] px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
-          <Check className="h-3.5 w-3.5 text-[#2D5A00]" />
+          <Check className="h-3.5 w-3.5 text-[#0047FF]" />
           {copiedToast}
         </div>
       )}
@@ -258,15 +258,15 @@ export default function TallerOrderDetailPage() {
             {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-xs font-medium text-[#4B5550]"
+              className="flex items-center gap-1.5 text-xs font-medium text-[#475569]"
             >
               <Link
                 href="/taller"
-                className="hover:text-[#2D5A00] transition-colors"
+                className="hover:text-[#0047FF] transition-colors"
               >
                 Taller
               </Link>
-              <ChevronRight className="h-3.5 w-3.5 text-[#828D87]" />
+              <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" />
               <span className="font-mono font-semibold text-[#090D0B]">
                 {order.folio}
               </span>
@@ -282,15 +282,15 @@ export default function TallerOrderDetailPage() {
                 <button
                   type="button"
                   onClick={() => setStatusMenuOpen((o) => !o)}
-                  className="inline-flex items-center gap-1 rounded-full focus:outline-none focus:ring-2 focus:ring-[#B6FF00]/20"
+                  className="inline-flex items-center gap-1 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0047FF]/20"
                   title="Cambiar estado de la orden"
                 >
                   <ServiceOrderStatusBadge status={order.status} />
                 </button>
 
                 {statusMenuOpen && (
-                  <div className="absolute left-0 top-full z-30 mt-2 w-56 rounded-xl border border-[#DCE1DD] bg-white p-1.5 shadow-xl">
-                    <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#828D87]">
+                  <div className="absolute left-0 top-full z-30 mt-2 w-56 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-xl">
+                    <p className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
                       Cambiar estado
                     </p>
                     {ALL_STATUSES.map((st) => (
@@ -305,8 +305,8 @@ export default function TallerOrderDetailPage() {
                         className={cn(
                           "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors",
                           order.status === st
-                            ? "bg-[#F2FFD6] text-[#2D5A00] font-semibold"
-                            : "text-[#090D0B] hover:bg-[#F7F8F7]"
+                            ? "bg-[#EBF1FF] text-[#0047FF] font-semibold"
+                            : "text-[#090D0B] hover:bg-[#F6F8FB]"
                         )}
                       >
                         <span>{st}</span>
@@ -353,7 +353,7 @@ export default function TallerOrderDetailPage() {
         </div>
 
         {/* Stepper horizontal a todo lo ancho */}
-        <div className="border-t border-[#ECEFED] pt-5">
+        <div className="border-t border-[#F1F5F9] pt-5">
           <ServiceProgressStepper
             steps={WORKSHOP_STEPS}
             currentStepIndex={getStepIndexForStatus(order.status)}
@@ -370,12 +370,12 @@ export default function TallerOrderDetailPage() {
           <Card padding="lg" className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2>Falla Reportada y Recepción</h2>
-              <span className="font-mono text-xs text-[#828D87] tabular-nums">
+              <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
                 {order.createdAt}
               </span>
             </div>
 
-            <div className="rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-4">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-4">
               <p className="text-sm leading-relaxed text-[#090D0B]">
                 &ldquo;{order.reportedIssue}&rdquo;
               </p>
@@ -390,14 +390,14 @@ export default function TallerOrderDetailPage() {
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium",
                       chip.present
-                        ? "border-[#DCE1DD] bg-white text-[#090D0B]"
-                        : "border-dashed border-[#CBD5E1] bg-[#F8FAFC] text-[#828D87]"
+                        ? "border-[#E2E8F0] bg-white text-[#090D0B]"
+                        : "border-dashed border-[#CBD5E1] bg-[#F8FAFC] text-[#94A3B8]"
                     )}
                   >
                     <span
                       className={cn(
                         "font-mono font-bold",
-                        chip.present ? "text-[#2D5A00]" : "text-[#828D87]"
+                        chip.present ? "text-[#0047FF]" : "text-[#94A3B8]"
                       )}
                     >
                       {chip.present ? "✓" : "✗"}
@@ -408,11 +408,11 @@ export default function TallerOrderDetailPage() {
               </div>
             </div>
 
-            <div className="border-t border-[#ECEFED] pt-3">
+            <div className="border-t border-[#F1F5F9] pt-3">
               <span className="field-label block mb-1">
                 Notas Estéticas de Ingreso
               </span>
-              <p className="text-xs leading-relaxed text-[#4B5550]">
+              <p className="text-xs leading-relaxed text-[#475569]">
                 {order.aestheticNotes}
               </p>
             </div>
@@ -462,9 +462,9 @@ export default function TallerOrderDetailPage() {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-2">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4B5550] block">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#475569] block">
                     Serial (S/N)
                   </span>
                   <span className="font-mono text-xs font-semibold tabular-nums text-[#090D0B]">
@@ -474,16 +474,16 @@ export default function TallerOrderDetailPage() {
                 <button
                   type="button"
                   onClick={handleCopySerial}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#B6FF00]/40 hover:text-[#2D5A00]"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0047FF]/40 hover:text-[#0047FF]"
                   title="Copiar serial"
                 >
                   <Copy className="h-3.5 w-3.5" />
                 </button>
               </div>
 
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-2">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4B5550] block">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#475569] block">
                     Clave de Acceso
                   </span>
                   <span className="font-mono text-xs font-semibold text-[#090D0B]">
@@ -493,7 +493,7 @@ export default function TallerOrderDetailPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#B6FF00]/40 hover:text-[#090D0B]"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0047FF]/40 hover:text-[#090D0B]"
                   title={showPassword ? "Ocultar clave" : "Mostrar clave"}
                 >
                   {showPassword ? (
@@ -520,7 +520,7 @@ export default function TallerOrderDetailPage() {
           <Card padding="lg" className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2>Cliente</h2>
-              <span className="rounded-full bg-[#ECEFED] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#4B5550]">
+              <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#475569]">
                 {order.customer.previousOrdersCount} órdenes en LogiK
               </span>
             </div>
@@ -529,13 +529,13 @@ export default function TallerOrderDetailPage() {
               <p className="font-semibold text-[#090D0B]">
                 {order.customer.fullName}
               </p>
-              <p className="text-xs text-[#4B5550]">
+              <p className="text-xs text-[#475569]">
                 C.I. / RIF:{" "}
                 <span className="font-mono text-[#090D0B]">
                   {order.customer.idNumber}
                 </span>
               </p>
-              <p className="text-xs text-[#4B5550] truncate">
+              <p className="text-xs text-[#475569] truncate">
                 {order.customer.email}
               </p>
             </div>
@@ -544,10 +544,10 @@ export default function TallerOrderDetailPage() {
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3.5 py-2.5 text-xs font-semibold text-[#090D0B] hover:border-[#B6FF00]/40 hover:text-[#2D5A00] transition-colors"
+              className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3.5 py-2.5 text-xs font-semibold text-[#090D0B] hover:border-[#0047FF]/40 hover:text-[#0047FF] transition-colors"
             >
               <span className="inline-flex items-center gap-2 font-mono">
-                <MessageCircle className="h-4 w-4 text-[#2D5A00]" />
+                <MessageCircle className="h-4 w-4 text-[#0047FF]" />
                 {order.customer.phone}
               </span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -560,7 +560,7 @@ export default function TallerOrderDetailPage() {
             className={cn(
               "space-y-3",
               canEmitWarranty
-                ? "border-[#B6FF00]/40 bg-white"
+                ? "border-[#0047FF]/40 bg-white"
                 : "bg-[#F8FAFC] border-dashed"
             )}
           >
@@ -568,7 +568,7 @@ export default function TallerOrderDetailPage() {
               <ShieldCheck
                 className={cn(
                   "h-5 w-5",
-                  canEmitWarranty ? "text-[#2D5A00]" : "text-[#828D87]"
+                  canEmitWarranty ? "text-[#0047FF]" : "text-[#94A3B8]"
                 )}
               />
               <h2>Garantía y Cierre</h2>
@@ -576,7 +576,7 @@ export default function TallerOrderDetailPage() {
 
             {canEmitWarranty ? (
               <>
-                <p className="text-xs leading-relaxed text-[#4B5550]">
+                <p className="text-xs leading-relaxed text-[#475569]">
                   La orden está lista para cierre. Emite el Certificado de
                   Garantía oficial de LogiK con los datos verificados del
                   equipo.
@@ -592,9 +592,9 @@ export default function TallerOrderDetailPage() {
                 </Button>
               </>
             ) : (
-              <p className="text-xs leading-relaxed text-[#828D87]">
+              <p className="text-xs leading-relaxed text-[#94A3B8]">
                 El botón de{" "}
-                <strong className="text-[#4B5550]">
+                <strong className="text-[#475569]">
                   Emitir Certificado de Garantía
                 </strong>{" "}
                 se habilitará automáticamente cuando la orden pase a{" "}

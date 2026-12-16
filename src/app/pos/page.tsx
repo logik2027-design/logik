@@ -644,7 +644,7 @@ export default function PosPage() {
   if (printMode && lastNoteData) {
     return (
       <div className="space-y-4 print:space-y-0">
-        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE1DD] bg-white px-5 py-3.5 shadow-sm">
+        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3.5 shadow-sm">
           <div className="flex items-center gap-2">
             <Button
               variant="secondary"
@@ -654,13 +654,13 @@ export default function PosPage() {
               <X className="h-4 w-4" />
               Volver al POS
             </Button>
-            <div className="inline-flex rounded-lg border border-[#DCE1DD] bg-[#F7F8F7] p-0.5 text-xs font-mono">
+            <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F6F8FB] p-0.5 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setPaperSize("A4")}
                 className={cn(
                   "rounded px-2.5 py-1 font-semibold",
-                  paperSize === "A4" ? "bg-[#090D0B] text-white" : "text-[#4B5550]"
+                  paperSize === "A4" ? "bg-[#090D0B] text-white" : "text-[#475569]"
                 )}
               >
                 A4
@@ -672,7 +672,7 @@ export default function PosPage() {
                   "rounded px-2.5 py-1 font-semibold",
                   paperSize === "HALF_LETTER"
                     ? "bg-[#090D0B] text-white"
-                    : "text-[#4B5550]"
+                    : "text-[#475569]"
                 )}
               >
                 Media Carta
@@ -690,7 +690,7 @@ export default function PosPage() {
           </Button>
         </div>
 
-        <div className="rounded-2xl border border-[#DCE1DD] bg-[#ECEFED] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
           <div className="mx-auto w-fit print:w-auto">
             {printMode === "note" ? (
               <DeliveryNotePrint paperSize={paperSize} data={lastNoteData} />
@@ -726,7 +726,7 @@ export default function PosPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Punto de Venta &amp; Notas · LogiK</h1>
-          <p className="text-sm text-[#4B5550]">
+          <p className="text-sm text-[#475569]">
             Modalidades Divisas / Regular / Cashea, Entrega (Tienda, Delivery,
             Envío), Parte de Pago, Obsequios y Cotizaciones.
           </p>
@@ -750,7 +750,7 @@ export default function PosPage() {
       </div>
 
       {sourceQuoteNumber && (
-        <div className="flex items-center justify-between rounded-xl border border-[#C6EB73] bg-[#F2FFD6] px-4 py-2.5 text-xs font-semibold text-[#2D5A00]">
+        <div className="flex items-center justify-between rounded-xl border border-[#BFDBFE] bg-[#EBF1FF] px-4 py-2.5 text-xs font-semibold text-[#0047FF]">
           <span>
             Convirtiendo cotización{" "}
             <strong className="font-mono">{sourceQuoteNumber}</strong> a Nota
@@ -783,7 +783,7 @@ export default function PosPage() {
           <Card padding="md" className="space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <span className="field-label">Modalidad de Precio</span>
-              <div className="inline-flex rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-1">
+              <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1">
                 {(
                   [
                     ["DIVISAS", "Divisas (Promo)"],
@@ -798,8 +798,8 @@ export default function PosPage() {
                     className={cn(
                       "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                       priceModality === mod
-                        ? "bg-[#B6FF00] text-[#090D0B] font-bold"
-                        : "text-[#4B5550] hover:text-[#090D0B]"
+                        ? "bg-[#0047FF] text-white font-semibold"
+                        : "text-[#475569] hover:text-[#090D0B]"
                     )}
                   >
                     {label}
@@ -808,17 +808,17 @@ export default function PosPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-2 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-[11px]">
               <div className="flex flex-wrap items-center gap-3 font-mono tabular-nums">
                 <span className="text-[#090D0B] font-semibold">
                   BCV: Bs. {exchangeRate.toFixed(2)}
                 </span>
                 {usdtRate > 0 && (
-                  <span className="text-[#2D5A00] font-semibold">
+                  <span className="text-[#0047FF] font-semibold">
                     USDT: Bs. {usdtRate.toFixed(2)}
                   </span>
                 )}
-                <span className="text-[#4B5550]">
+                <span className="text-[#475569]">
                   Recargo Regular: +{regularSurchargePct}%
                 </span>
               </div>
@@ -835,7 +835,7 @@ export default function PosPage() {
               placeholder="Buscar equipo, repuesto, SKU o Serial (ej. T14, SKU-LNV)..."
               leftIcon={<Search className="h-4 w-4" />}
               rightElement={
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[#ECEFED] px-2 py-1 font-mono text-[11px] font-medium text-[#4B5550]">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-[#F1F5F9] px-2 py-1 font-mono text-[11px] font-medium text-[#475569]">
                   <Barcode className="h-3.5 w-3.5" />
                   SKU / S/N
                 </span>
@@ -853,8 +853,8 @@ export default function PosPage() {
                     className={cn(
                       "rounded-full px-3 py-1 text-xs font-semibold transition-all",
                       active
-                        ? "bg-[#F2FFD6] text-[#2D5A00] border border-[#C6EB73]"
-                        : "bg-[#ECEFED] text-[#4B5550] border border-transparent hover:bg-slate-200/70"
+                        ? "bg-[#EBF1FF] text-[#0047FF] border border-[#BFDBFE]"
+                        : "bg-[#F1F5F9] text-[#475569] border border-transparent hover:bg-slate-200/70"
                     )}
                   >
                     {category}
@@ -897,7 +897,7 @@ export default function PosPage() {
                     <h3 className="text-sm font-semibold text-[#090D0B] leading-snug">
                       {product.name}
                     </h3>
-                    <p className="text-xs text-[#4B5550]">
+                    <p className="text-xs text-[#475569]">
                       {product.grade ? product.grade : product.category} · Disp:{" "}
                       <span className="font-mono font-semibold text-[#090D0B]">
                         {product.stock}
@@ -905,16 +905,16 @@ export default function PosPage() {
                     </p>
                   </div>
 
-                  <div className="flex items-end justify-between gap-2 pt-2.5 border-t border-[#ECEFED]">
+                  <div className="flex items-end justify-between gap-2 pt-2.5 border-t border-[#F1F5F9]">
                     <div>
                       <p className="font-mono text-lg font-semibold tabular-nums text-[#090D0B]">
                         {formatCurrency(displayedPrice)}
                       </p>
-                      <p className="font-mono text-[10.5px] tabular-nums text-[#828D87]">
+                      <p className="font-mono text-[10.5px] tabular-nums text-[#94A3B8]">
                         {formatCurrency(displayedPrice * exchangeRate, "VES")}
                       </p>
                     </div>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F2FFD6] text-[#2D5A00]">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EBF1FF] text-[#0047FF]">
                       <Plus className="h-4 w-4" />
                     </span>
                   </div>
@@ -929,14 +929,14 @@ export default function PosPage() {
           padding="none"
           className="lg:col-span-5 xl:col-span-5 lg:sticky lg:top-20 overflow-hidden"
         >
-          <div className="flex items-center justify-between border-b border-[#ECEFED] px-5 py-3.5">
+          <div className="flex items-center justify-between border-b border-[#F1F5F9] px-5 py-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2FFD6] text-[#2D5A00]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF1FF] text-[#0047FF]">
                 <ShoppingBag className="h-4 w-4" />
               </div>
               <div>
                 <h2>Nota de Venta / Entrega</h2>
-                <p className="text-xs text-[#4B5550] font-mono">
+                <p className="text-xs text-[#475569] font-mono">
                   {priceModality} ·{" "}
                   {cart.reduce((acc, i) => acc + i.quantity, 0)} ítems
                 </p>
@@ -949,7 +949,7 @@ export default function PosPage() {
             )}
           </div>
 
-          <div className="max-h-[calc(100vh-14rem)] overflow-y-auto divide-y divide-[#ECEFED]">
+          <div className="max-h-[calc(100vh-14rem)] overflow-y-auto divide-y divide-[#F1F5F9]">
             {/* 1. Cliente & Canal */}
             <div className="px-5 py-3.5 space-y-2.5">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -969,7 +969,7 @@ export default function PosPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="field-label">Canal (Comisión)</span>
-                <div className="inline-flex rounded-lg border border-[#DCE1DD] bg-[#F7F8F7] p-0.5 text-[11px] font-semibold">
+                <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F6F8FB] p-0.5 text-[11px] font-semibold">
                   {(["Pasillo", "Lead"] as const).map((ch) => (
                     <button
                       key={ch}
@@ -978,8 +978,8 @@ export default function PosPage() {
                       className={cn(
                         "rounded-md px-2.5 py-1 transition-colors",
                         saleChannel === ch
-                          ? "bg-[#B6FF00] text-[#090D0B] font-bold"
-                          : "text-[#4B5550]"
+                          ? "bg-[#0047FF] text-white font-semibold"
+                          : "text-[#475569]"
                       )}
                     >
                       {ch === "Pasillo" ? "Pasillo" : "Lead (WA/IG)"}
@@ -1027,13 +1027,13 @@ export default function PosPage() {
                       </div>
                     </div>
                   ) : (
-                    <p className="text-xs text-[#828D87]">
+                    <p className="text-xs text-[#94A3B8]">
                       Selecciona equipos, repuestos o agrega un servicio técnico.
                     </p>
                   )}
                 </div>
               ) : (
-                <div className="divide-y divide-[#ECEFED]">
+                <div className="divide-y divide-[#F1F5F9]">
                   {cart.map((item) => (
                     <div
                       key={item.uid}
@@ -1044,7 +1044,7 @@ export default function PosPage() {
                           {item.name}
                         </p>
                         <div className="flex items-center gap-2 mt-0.5">
-                          <span className="font-mono text-[11px] text-[#4B5550] tabular-nums">
+                          <span className="font-mono text-[11px] text-[#475569] tabular-nums">
                             {item.isGift
                               ? "$0.00 (Obsequio)"
                               : formatCurrency(getItemEffectivePrice(item))}
@@ -1055,8 +1055,8 @@ export default function PosPage() {
                             className={cn(
                               "inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors",
                               item.isGift
-                                ? "bg-[#F2FFD6] text-[#2D5A00]"
-                                : "bg-[#ECEFED] text-[#4B5550] hover:text-[#2D5A00]"
+                                ? "bg-[#EBF1FF] text-[#0047FF]"
+                                : "bg-[#F1F5F9] text-[#475569] hover:text-[#0047FF]"
                             )}
                             title="Marcar como Obsequio ($0.00)"
                           >
@@ -1070,7 +1070,7 @@ export default function PosPage() {
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.uid, -1)}
-                          className="flex h-6 w-6 items-center justify-center rounded border border-[#DCE1DD] bg-white text-[#4B5550]"
+                          className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569]"
                         >
                           <Minus className="h-3 w-3" />
                         </button>
@@ -1080,14 +1080,14 @@ export default function PosPage() {
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.uid, 1)}
-                          className="flex h-6 w-6 items-center justify-center rounded border border-[#DCE1DD] bg-white text-[#4B5550]"
+                          className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569]"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
                         <button
                           type="button"
                           onClick={() => removeFromCart(item.uid)}
-                          className="ml-1 p-1 text-[#828D87] hover:text-[#BE123C]"
+                          className="ml-1 p-1 text-[#94A3B8] hover:text-[#BE123C]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -1116,8 +1116,8 @@ export default function PosPage() {
                     className={cn(
                       "inline-flex items-center justify-center gap-1.5 rounded-lg border py-1.5 text-xs font-semibold transition-colors",
                       deliveryMode === mode
-                        ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
-                        : "border-[#DCE1DD] bg-white text-[#4B5550]"
+                        ? "border-[#0047FF] bg-[#EBF1FF] text-[#0047FF]"
+                        : "border-[#E2E8F0] bg-white text-[#475569]"
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -1127,7 +1127,7 @@ export default function PosPage() {
               </div>
 
               {deliveryMode === "DELIVERY" && (
-                <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-3">
+                <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3">
                   <input
                     placeholder="Nombre receptor"
                     value={deliveryDetails.recipientName ?? ""}
@@ -1176,7 +1176,7 @@ export default function PosPage() {
               )}
 
               {deliveryMode === "ENVIO" && (
-                <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-3">
+                <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3">
                   <select
                     value={deliveryDetails.carrier ?? "MRW"}
                     onChange={(e) =>
@@ -1237,7 +1237,7 @@ export default function PosPage() {
             <div className="px-5 py-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="field-label">Forma de Pago</span>
-                <div className="inline-flex rounded-lg border border-[#DCE1DD] bg-[#F7F8F7] p-0.5 text-[11px] font-semibold">
+                <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F6F8FB] p-0.5 text-[11px] font-semibold">
                   <button
                     type="button"
                     onClick={() => setPaymentMode("single")}
@@ -1245,7 +1245,7 @@ export default function PosPage() {
                       "rounded-md px-2.5 py-1",
                       paymentMode === "single"
                         ? "bg-[#090D0B] text-white"
-                        : "text-[#4B5550]"
+                        : "text-[#475569]"
                     )}
                   >
                     Único
@@ -1256,8 +1256,8 @@ export default function PosPage() {
                     className={cn(
                       "inline-flex items-center gap-1 rounded-md px-2.5 py-1",
                       paymentMode === "mixed"
-                        ? "bg-[#B6FF00] text-[#090D0B] font-bold"
-                        : "text-[#4B5550]"
+                        ? "bg-[#0047FF] text-white font-semibold"
+                        : "text-[#475569]"
                     )}
                   >
                     <Split className="h-3 w-3" />
@@ -1277,8 +1277,8 @@ export default function PosPage() {
                         className={cn(
                           "rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
                           paymentMethod === m
-                            ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
-                            : "border-[#DCE1DD] bg-white text-[#4B5550]"
+                            ? "border-[#0047FF] bg-[#EBF1FF] text-[#0047FF]"
+                            : "border-[#E2E8F0] bg-white text-[#475569]"
                         )}
                       >
                         {m}
@@ -1290,9 +1290,9 @@ export default function PosPage() {
                   </div>
 
                   {paymentMethod === "Cashea" && (
-                    <div className="rounded-xl border border-[#B6FF00]/25 bg-[#F2FFD6]/45 p-3 space-y-2.5 text-xs">
+                    <div className="rounded-xl border border-[#0047FF]/25 bg-[#EBF1FF]/45 p-3 space-y-2.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#2D5A00]">
+                        <span className="font-bold text-[#0047FF]">
                           Financiamiento Cashea (Base Precio Regular)
                         </span>
                         <span className="font-mono text-[11px] font-semibold text-[#090D0B]">
@@ -1301,7 +1301,7 @@ export default function PosPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="block text-[10px] font-semibold uppercase text-[#4B5550] mb-1">
+                          <label className="block text-[10px] font-semibold uppercase text-[#475569] mb-1">
                             Método Inicial
                           </label>
                           <select
@@ -1321,7 +1321,7 @@ export default function PosPage() {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-[10px] font-semibold uppercase text-[#4B5550] mb-1">
+                          <label className="block text-[10px] font-semibold uppercase text-[#475569] mb-1">
                             Inicial ($)
                           </label>
                           <input
@@ -1340,7 +1340,7 @@ export default function PosPage() {
                           />
                         </div>
                       </div>
-                      <div className="grid grid-cols-3 gap-2 pt-1 border-t border-[#B6FF00]/15 font-mono text-[10.5px] tabular-nums">
+                      <div className="grid grid-cols-3 gap-2 pt-1 border-t border-[#0047FF]/15 font-mono text-[10.5px] tabular-nums">
                         <div>
                           <span className="block text-[#64748B]">Financiado</span>
                           <strong className="text-[#090D0B]">
@@ -1367,7 +1367,7 @@ export default function PosPage() {
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <p className="text-[11px] text-[#4B5550]">
+                  <p className="text-[11px] text-[#475569]">
                     Divisa aplica <strong>Promo</strong> · Bs aplica{" "}
                     <strong>Regular (+{regularSurchargePct}%)</strong>. El 2do
                     método se calcula automáticamente.
@@ -1411,14 +1411,14 @@ export default function PosPage() {
                           <button
                             type="button"
                             onClick={() => removeSplitRow(idx)}
-                            className="p-1 text-[#828D87] hover:text-[#BE123C]"
+                            className="p-1 text-[#94A3B8] hover:text-[#BE123C]"
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
                         )}
                       </div>
                       {isBsMethod(split.method) && split.amountUsd > 0 && (
-                        <p className="text-right font-mono text-[10px] text-[#2D5A00] tabular-nums">
+                        <p className="text-right font-mono text-[10px] text-[#0047FF] tabular-nums">
                           Equiv. Bs.{" "}
                           {(split.amountUsd * exchangeRate).toLocaleString(
                             "es-VE",
@@ -1429,7 +1429,7 @@ export default function PosPage() {
                       )}
 
                       {split.method === "Parte de Pago" && (
-                        <div className="grid grid-cols-2 gap-1.5 pl-2 border-l-2 border-[#B6FF00]">
+                        <div className="grid grid-cols-2 gap-1.5 pl-2 border-l-2 border-[#0047FF]">
                           <input
                             placeholder="Modelo equipo recibido"
                             value={split.tradeInModel ?? ""}
@@ -1457,7 +1457,7 @@ export default function PosPage() {
                     <button
                       type="button"
                       onClick={addSplitRow}
-                      className="font-semibold text-[#2D5A00] hover:underline"
+                      className="font-semibold text-[#0047FF] hover:underline"
                     >
                       + Añadir pago / Parte de Pago
                     </button>
@@ -1475,12 +1475,12 @@ export default function PosPage() {
                     </span>
                   </div>
 
-                  <label className="flex items-center gap-2 text-xs text-[#4B5550] cursor-pointer pt-1">
+                  <label className="flex items-center gap-2 text-xs text-[#475569] cursor-pointer pt-1">
                     <input
                       type="checkbox"
                       checked={allowPendingBalance}
                       onChange={(e) => setAllowPendingBalance(e.target.checked)}
-                      className="h-3.5 w-3.5 accent-[#B6FF00]"
+                      className="h-3.5 w-3.5 accent-[#0047FF]"
                     />
                     Dejar como Cuenta por Cobrar (abono parcial)
                   </label>
@@ -1498,12 +1498,12 @@ export default function PosPage() {
 
               {/* Control Sin Cargador + Nota */}
               <div className="space-y-2 pt-1">
-                <label className="flex items-center gap-2 text-xs text-[#4B5550] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-[#475569] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={noChargerAuthorized}
                     onChange={(e) => setNoChargerAuthorized(e.target.checked)}
-                    className="h-3.5 w-3.5 accent-[#B6FF00]"
+                    className="h-3.5 w-3.5 accent-[#0047FF]"
                   />
                   Entrega sin cargador autorizada
                 </label>
@@ -1526,11 +1526,11 @@ export default function PosPage() {
           </div>
 
           {/* Totals & Actions */}
-          <div className="border-t border-[#DCE1DD] bg-[#ECEFED] px-5 py-4 space-y-3">
+          <div className="border-t border-[#E2E8F0] bg-[#F1F5F9] px-5 py-4 space-y-3">
             <div className="flex items-baseline justify-between">
               <div>
                 <span className="field-label block">Total Operación</span>
-                <span className="font-mono text-xs tabular-nums text-[#4B5550]">
+                <span className="font-mono text-xs tabular-nums text-[#475569]">
                   {formatCurrency(totalVes, "VES")}
                 </span>
               </div>
@@ -1569,13 +1569,13 @@ export default function PosPage() {
       {/* Modal Servicio Técnico / Mano de Obra */}
       {serviceModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-md rounded-2xl border border-[#DCE1DD] bg-white shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#DCE1DD] px-5 py-4">
+          <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
               <h2>Agregar Servicio / Mano de Obra</h2>
               <button
                 type="button"
                 onClick={() => setServiceModalOpen(false)}
-                className="p-1 text-[#4B5550]"
+                className="p-1 text-[#475569]"
               >
                 <X className="h-4 w-4" />
               </button>

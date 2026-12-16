@@ -138,7 +138,7 @@ export default function NominaPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Nómina y Liquidaciones · LogiK</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
+          <p className="mt-1 text-sm text-[#475569]">
             Cálculo quincenal para personal con acceso y sin acceso al sistema,
             comisiones, deducciones y pago multi-moneda (USD / Bs. a BCV).
           </p>
@@ -166,22 +166,22 @@ export default function NominaPage() {
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Total Nómina ({periodLabel})</span>
-            <BadgeDollarSign className="h-4 w-4 text-[#2D5A00]" />
+            <BadgeDollarSign className="h-4 w-4 text-[#0047FF]" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {formatCurrency(totalPayrollUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
             {formatCurrency(totalPayrollUsd * exchangeRate, "VES")} a BCV
           </p>
         </Card>
 
         <Card padding="md">
           <span className="field-label">Personal Activo en Nómina</span>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#2D5A00]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0047FF]">
             {staff.length} personas
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             {staff.length - noAccessCount} con acceso ERP · {noAccessCount} sin
             acceso al sistema
           </p>
@@ -192,7 +192,7 @@ export default function NominaPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#047857]">
             {formatCurrency(totalSalesUsd)}
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             Ventas efectivas POS sincronizadas
           </p>
         </Card>
@@ -284,7 +284,7 @@ export default function NominaPage() {
                         size="sm"
                         onClick={() => void handlePayMember(row)}
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#2D5A00]" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#0047FF]" />
                         Registrar Pago
                       </Button>
                     )}

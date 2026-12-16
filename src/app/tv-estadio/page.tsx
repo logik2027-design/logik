@@ -319,17 +319,17 @@ export default function TvEstadioPage() {
           type="button"
           onClick={() => setCleanTvMode(false)}
           title="Presiona H para mostrar controles"
-          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#222B26] bg-[#121815]/60 px-2.5 py-1 font-mono text-[10px] text-[#64748B] opacity-40 hover:opacity-100 hover:text-white transition-all backdrop-blur"
+          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#1F2933] bg-[#12171A]/60 px-2.5 py-1 font-mono text-[10px] text-[#64748B] opacity-40 hover:opacity-100 hover:text-white transition-all backdrop-blur"
         >
           <Eye className="h-3 w-3" />
           H
         </button>
       ) : (
-        <div className="fixed bottom-4 right-4 z-40 flex flex-wrap items-center gap-2 rounded-full border border-[#222B26] bg-[#121815]/90 px-3 py-1.5 shadow-2xl backdrop-blur-md">
+        <div className="fixed bottom-4 right-4 z-40 flex flex-wrap items-center gap-2 rounded-full border border-[#1F2933] bg-[#12171A]/90 px-3 py-1.5 shadow-2xl backdrop-blur-md">
           <button
             type="button"
             onClick={simulateSale}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#B6FF00] px-3.5 py-1.5 text-xs font-semibold text-[#090D0B] font-bold transition-all hover:bg-[#A1E600] active:scale-[0.97]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0047FF] px-3.5 py-1.5 text-xs font-semibold text-white font-semibold transition-all hover:bg-[#0038CC] active:scale-[0.97]"
           >
             <Zap className="h-3.5 w-3.5" />
             Simular Nueva Venta
@@ -342,7 +342,7 @@ export default function TvEstadioPage() {
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all",
               autoSimulate
                 ? "border-[#10B981]/50 bg-[#10B981]/15 text-[#10B981]"
-                : "border-[#222B26] bg-[#090D0B] text-[#828D87] hover:text-white"
+                : "border-[#1F2933] bg-[#090D0B] text-[#94A3B8] hover:text-white"
             )}
           >
             {autoSimulate ? (
@@ -357,7 +357,7 @@ export default function TvEstadioPage() {
             type="button"
             onClick={() => setCleanTvMode(true)}
             title="Ocultar barra (Atajo: tecla H)"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#222B26] bg-[#090D0B] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#828D87] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1F2933] bg-[#090D0B] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#94A3B8] hover:text-white transition-colors"
           >
             <EyeOff className="h-3.5 w-3.5" />
             [H] TV Limpio

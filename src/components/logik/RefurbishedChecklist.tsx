@@ -41,13 +41,13 @@ export function RefurbishedChecklist({
               className={cn(
                 "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
                 verified
-                  ? "border-[#C6EB73] bg-[#F2FFD6] text-[#2D5A00]"
-                  : "border-[#DCE1DD] bg-[#ECEFED] text-[#828D87]"
+                  ? "border-[#BFDBFE] bg-[#EBF1FF] text-[#0047FF]"
+                  : "border-[#E2E8F0] bg-[#F1F5F9] text-[#94A3B8]"
               )}
             >
               <Check className="h-2.5 w-2.5 stroke-[2.75]" />
             </span>
-            <span className={cn(!verified && "text-[#828D87]")}>
+            <span className={cn(!verified && "text-[#94A3B8]")}>
               {item.label}
             </span>
           </li>

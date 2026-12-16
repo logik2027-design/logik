@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
@@ -28,9 +28,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "LogiK — Tecnología con Criterio",
+  title: "LogiK — Laboratorio Algorítmico · Tecnología con Criterio",
   description:
-    "Laboratorio de Precisión LogiK: laptops empresariales refurbished certificadas, POS multi-moneda, servicio técnico y finanzas.",
+    "Plataforma ERP oficial LogiK: laptops empresariales refurbished certificadas, POS multi-moneda, servicio técnico y finanzas.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -51,9 +51,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="font-sans bg-[#F7F8F7] text-[#090D0B] antialiased">
+      <body className="font-sans bg-[#F6F8FB] text-[#090D0B] antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

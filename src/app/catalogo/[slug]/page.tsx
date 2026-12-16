@@ -29,10 +29,10 @@ export default function LaptopDetailPage() {
 
   if (!laptop) {
     return (
-      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#F6F8FB] flex items-center justify-center p-6">
         <Card padding="lg" className="max-w-md w-full text-center space-y-4">
           <h1>Equipo no encontrado</h1>
-          <p className="text-sm text-[#4B5550]">
+          <p className="text-sm text-[#475569]">
             Esta laptop ya no está disponible o el enlace es incorrecto.
           </p>
           <Link href="/catalogo" className="inline-block">
@@ -54,9 +54,9 @@ export default function LaptopDetailPage() {
 
   if (showCertPrint) {
     return (
-      <div className="min-h-screen bg-[#ECEFED] p-4 sm:p-8 print:bg-white print:p-0">
+      <div className="min-h-screen bg-[#F1F5F9] p-4 sm:p-8 print:bg-white print:p-0">
         <div className="mx-auto max-w-[210mm] space-y-4 print:max-w-none print:space-y-0">
-          <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE1DD] bg-white px-5 py-3.5 shadow-sm">
+          <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3.5 shadow-sm">
             <Button
               variant="secondary"
               size="sm"
@@ -107,9 +107,9 @@ export default function LaptopDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F8F7] flex flex-col">
+    <div className="min-h-screen bg-[#F6F8FB] flex flex-col">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#DCE1DD] bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/catalogo" className="flex items-center">
             <LogikLogo theme="light" size="sm" />
@@ -117,7 +117,7 @@ export default function LaptopDetailPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/catalogo"
-              className="text-xs font-semibold text-[#4B5550] hover:text-[#090D0B]"
+              className="text-xs font-semibold text-[#475569] hover:text-[#090D0B]"
             >
               Catálogo
             </Link>
@@ -133,11 +133,11 @@ export default function LaptopDetailPage() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 space-y-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-xs font-medium text-[#4B5550]">
-          <Link href="/catalogo" className="hover:text-[#2D5A00]">
+        <nav className="flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+          <Link href="/catalogo" className="hover:text-[#0047FF]">
             Catálogo Certificado
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-[#828D87]" />
+          <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8]" />
           <span className="font-semibold text-[#090D0B]">
             {laptop.brand} {laptop.model}
           </span>
@@ -150,13 +150,13 @@ export default function LaptopDetailPage() {
               <CertificationBadge grade={laptop.grade} />
 
               <div className="space-y-2">
-                <p className="font-mono text-xs text-[#828D87] tabular-nums">
+                <p className="font-mono text-xs text-[#94A3B8] tabular-nums">
                   {laptop.sku} · S/N {laptop.serial}
                 </p>
                 <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#090D0B]">
                   {laptop.brand} {laptop.model}
                 </h1>
-                <p className="text-sm leading-relaxed text-[#4B5550]">
+                <p className="text-sm leading-relaxed text-[#475569]">
                   {laptop.tagline}
                 </p>
               </div>
@@ -169,12 +169,12 @@ export default function LaptopDetailPage() {
               />
 
               {/* Checklist de 4 puntos */}
-              <div className="rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-4 space-y-3">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="field-label">
                     Verificación en Taller LogiK
                   </span>
-                  <span className="font-mono text-xs font-semibold text-[#2D5A00]">
+                  <span className="font-mono text-xs font-semibold text-[#0047FF]">
                     10/10 pruebas aprobadas
                   </span>
                 </div>
@@ -185,7 +185,7 @@ export default function LaptopDetailPage() {
             {/* Full Technical Table */}
             <Card padding="lg" className="space-y-4">
               <h2>Especificaciones Técnicas Verificadas</h2>
-              <dl className="divide-y divide-[#ECEFED] text-sm">
+              <dl className="divide-y divide-[#F1F5F9] text-sm">
                 {[
                   ["Procesador", laptop.specs.processorFull],
                   ["Memoria RAM", laptop.specs.ramFull],
@@ -205,7 +205,7 @@ export default function LaptopDetailPage() {
                     key={label}
                     className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4"
                   >
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#4B5550]">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
                       {label}
                     </dt>
                     <dd className="font-mono text-xs font-medium text-[#090D0B] sm:col-span-2">
@@ -234,18 +234,18 @@ export default function LaptopDetailPage() {
               </div>
 
               {/* Cashea breakdown */}
-              <div className="rounded-xl border border-[#C6EB73] bg-[#F2FFD6]/60 p-4 space-y-2">
+              <div className="rounded-xl border border-[#BFDBFE] bg-[#EBF1FF]/60 p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#2D5A00]">
+                  <span className="text-xs font-bold text-[#0047FF]">
                     Financiamiento Cashea disponible
                   </span>
-                  <span className="font-mono text-[11px] font-semibold text-[#2D5A00]">
+                  <span className="font-mono text-[11px] font-semibold text-[#0047FF]">
                     Sin interés
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-3 pt-1 font-mono text-xs tabular-nums">
                   <div>
-                    <span className="text-[10px] font-sans uppercase text-[#4B5550] block">
+                    <span className="text-[10px] font-sans uppercase text-[#475569] block">
                       Inicial (40%)
                     </span>
                     <strong className="text-[#090D0B] text-sm">
@@ -253,7 +253,7 @@ export default function LaptopDetailPage() {
                     </strong>
                   </div>
                   <div>
-                    <span className="text-[10px] font-sans uppercase text-[#4B5550] block">
+                    <span className="text-[10px] font-sans uppercase text-[#475569] block">
                       3 Cuotas de
                     </span>
                     <strong className="text-[#090D0B] text-sm">
@@ -282,8 +282,8 @@ export default function LaptopDetailPage() {
                 </Button>
               </div>
 
-              <div className="border-t border-[#ECEFED] pt-4 flex items-start gap-2.5 text-xs text-[#4B5550]">
-                <ShieldCheck className="h-4 w-4 text-[#2D5A00] shrink-0 mt-0.5" />
+              <div className="border-t border-[#F1F5F9] pt-4 flex items-start gap-2.5 text-xs text-[#475569]">
+                <ShieldCheck className="h-4 w-4 text-[#0047FF] shrink-0 mt-0.5" />
                 <p>
                   Incluye cargador original verificado, sistema operativo limpio
                   y <strong>{laptop.warrantyMonths} meses de garantía escrita</strong>{" "}

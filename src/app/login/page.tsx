@@ -104,17 +104,17 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#090D0B] flex flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-md space-y-6">
         {/* Tarjeta principal centrada — Laboratorio de Precisión LogiK */}
-        <div className="rounded-2xl border border-[#222B26] bg-white p-7 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.45)] space-y-6">
+        <div className="rounded-2xl border border-[#1F2933] bg-white p-7 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.45)] space-y-6">
           {/* Logo + subtítulo */}
           <div className="flex flex-col items-center text-center space-y-2">
             <LogikLogo theme="light" size="lg" showAccentRule />
-            <p className="text-xs font-medium text-[#4B5550]">
+            <p className="text-xs font-medium text-[#475569]">
               Tecnología con criterio · Plataforma ERP Unificada
             </p>
           </div>
 
           {/* Selector de método de acceso */}
-          <div className="grid grid-cols-3 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-1 text-[11px] font-semibold">
+          <div className="grid grid-cols-3 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1 text-[11px] font-semibold">
             <button
               type="button"
               onClick={() => {
@@ -125,8 +125,8 @@ export default function LoginPage() {
               className={cn(
                 "inline-flex items-center justify-center gap-1 rounded-lg py-1.5 transition-all",
                 mode === "passwordless"
-                  ? "bg-[#B6FF00] text-[#090D0B] font-bold"
-                  : "text-[#4B5550] hover:text-[#090D0B]"
+                  ? "bg-[#0047FF] text-white font-semibold"
+                  : "text-[#475569] hover:text-[#090D0B]"
               )}
             >
               <Sparkles className="h-3 w-3" />
@@ -143,7 +143,7 @@ export default function LoginPage() {
                 "inline-flex items-center justify-center gap-1 rounded-lg py-1.5 transition-all",
                 mode === "password"
                   ? "bg-[#090D0B] text-white"
-                  : "text-[#4B5550] hover:text-[#090D0B]"
+                  : "text-[#475569] hover:text-[#090D0B]"
               )}
             >
               <KeyRound className="h-3 w-3" />
@@ -160,7 +160,7 @@ export default function LoginPage() {
                 "rounded-lg py-1.5 transition-all",
                 mode === "register"
                   ? "bg-[#090D0B] text-white"
-                  : "text-[#4B5550] hover:text-[#090D0B]"
+                  : "text-[#475569] hover:text-[#090D0B]"
               )}
             >
               Crear Cuenta
@@ -182,7 +182,7 @@ export default function LoginPage() {
           {/* MODO 1: PASSWORDLESS (MAGIC LINK + OTP 6 DÍGITOS) */}
           {mode === "passwordless" ? (
             <form onSubmit={handlePasswordlessSubmit} className="space-y-4">
-              <div className="rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3.5 py-2.5 text-xs text-[#4B5550]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3.5 py-2.5 text-xs text-[#475569]">
                 <span className="font-semibold text-[#090D0B]">
                   Acceso Passwordless:
                 </span>{" "}
@@ -219,7 +219,7 @@ export default function LoginPage() {
                       setOtpCode("");
                       setInfoMsg(null);
                     }}
-                    className="text-[11px] font-semibold text-[#2D5A00] hover:underline"
+                    className="text-[11px] font-semibold text-[#0047FF] hover:underline"
                   >
                     Cambiar correo o reenviar código
                   </button>
@@ -230,7 +230,7 @@ export default function LoginPage() {
                 type="submit"
                 variant="primary"
                 shape="pill"
-                className="w-full bg-[#B6FF00] hover:bg-[#A1E600]"
+                className="w-full bg-[#0047FF] hover:bg-[#0038CC]"
                 disabled={submitting}
               >
                 <Mail className="h-4 w-4" />
@@ -274,7 +274,7 @@ export default function LoginPage() {
                 type="submit"
                 variant="primary"
                 shape="pill"
-                className="w-full bg-[#B6FF00] hover:bg-[#A1E600]"
+                className="w-full bg-[#0047FF] hover:bg-[#0038CC]"
                 disabled={submitting}
               >
                 {submitting
@@ -288,8 +288,8 @@ export default function LoginPage() {
           )}
 
           {/* Accesos rápidos de demostración (solo lectura local si RLS exige sesión) */}
-          <div className="border-t border-[#ECEFED] pt-4 space-y-2.5">
-            <p className="text-center font-mono text-[10px] font-semibold uppercase tracking-widest text-[#828D87]">
+          <div className="border-t border-[#F1F5F9] pt-4 space-y-2.5">
+            <p className="text-center font-mono text-[10px] font-semibold uppercase tracking-widest text-[#94A3B8]">
               Vista Rápida por Perfil (Demo Local)
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -305,12 +305,12 @@ export default function LoginPage() {
                   key={uid}
                   type="button"
                   onClick={() => handleQuickDemo(uid, mail, name)}
-                  className="flex items-center justify-between rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-2 text-left text-xs hover:border-[#B6FF00] hover:bg-white transition-colors"
+                  className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-left text-xs hover:border-[#0047FF] hover:bg-white transition-colors"
                 >
                   <span className="font-semibold text-[#090D0B] truncate">
                     {name}
                   </span>
-                  <span className="font-mono text-[10px] font-semibold text-[#2D5A00]">
+                  <span className="font-mono text-[10px] font-semibold text-[#0047FF]">
                     {role}
                   </span>
                 </button>
@@ -319,8 +319,8 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#828D87]">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#B6FF00]" />
+        <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#94A3B8]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#0047FF]" />
           Autenticación segura Supabase Auth · PWA Instalable LogiK
         </p>
       </div>

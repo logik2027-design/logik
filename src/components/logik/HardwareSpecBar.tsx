@@ -34,9 +34,9 @@ export function HardwareSpecBar({
         return (
           <span
             key={spec.label}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE1DD] bg-[#ECEFED] px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[#090D0B]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[#090D0B]"
           >
-            <Icon className="h-3.5 w-3.5 shrink-0 text-[#4B5550]" />
+            <Icon className="h-3.5 w-3.5 shrink-0 text-[#475569]" />
             <span>{spec.value}</span>
           </span>
         );

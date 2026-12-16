@@ -376,10 +376,10 @@ export default function LogisticaPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Logística, Carga Masiva y Verificación</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
+          <p className="mt-1 text-sm text-[#475569]">
             Importación masiva de seriales (CSV/Excel), traslados entre sedes y
             verificación física con escáner ·{" "}
-            <strong className="font-mono text-xs text-[#2D5A00]">
+            <strong className="font-mono text-xs text-[#0047FF]">
               {activeBranch === "Consolidada" ? "Todas las Sedes" : activeBranch}
             </strong>
           </p>
@@ -404,7 +404,7 @@ export default function LogisticaPage() {
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex flex-wrap rounded-xl border border-[#DCE1DD] bg-white p-1">
+      <div className="inline-flex flex-wrap rounded-xl border border-[#E2E8F0] bg-white p-1">
         {(
           [
             ["carga", "Carga Masiva (CSV / Excel)", FileSpreadsheet],
@@ -424,7 +424,7 @@ export default function LogisticaPage() {
               "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all",
               tab === id
                 ? "bg-[#090D0B] text-white"
-                : "text-[#4B5550] hover:text-[#090D0B]"
+                : "text-[#475569] hover:text-[#090D0B]"
             )}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -443,7 +443,7 @@ export default function LogisticaPage() {
                 {parsedRows.filter((r) => r.valid).length} filas válidas
               </Badge>
             </div>
-            <p className="text-xs text-[#4B5550]">
+            <p className="text-xs text-[#475569]">
               Formato:{" "}
               <code className="font-mono text-[#090D0B]">
                 SKU, Serial, Origen, DocReferencia, Sede, CostoBase, Flete, Prep
@@ -454,7 +454,7 @@ export default function LogisticaPage() {
               value={rawBulkText}
               onChange={(e) => setRawBulkText(e.target.value)}
               placeholder="Pega aquí las filas desde Excel o CSV..."
-              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F7F8F7] p-3 font-mono text-xs text-[#090D0B] focus:border-[#B6FF00] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#CBD5E1] bg-[#F6F8FB] p-3 font-mono text-xs text-[#090D0B] focus:border-[#0047FF] focus:bg-white focus:outline-none"
             />
             {bulkFeedback && (
               <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3.5 py-2.5 text-xs font-semibold text-[#047857]">
@@ -502,7 +502,7 @@ export default function LogisticaPage() {
                     <TableRow>
                       <TableCell
                         colSpan={4}
-                        className="py-6 text-center text-xs text-[#828D87]"
+                        className="py-6 text-center text-xs text-[#94A3B8]"
                       >
                         Pega filas a la izquierda para previsualizar el lote.
                       </TableCell>
@@ -532,7 +532,7 @@ export default function LogisticaPage() {
                               : "Miami"}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-xs text-[#4B5550]">
+                        <TableCell className="text-xs text-[#475569]">
                           {r.branch}
                         </TableCell>
                         <TableCell numeric className="font-mono font-bold">
@@ -635,7 +635,7 @@ export default function LogisticaPage() {
               <TableBody>
                 {transfers.map((trf) => (
                   <TableRow key={trf.id}>
-                    <TableCell className="font-mono text-xs font-bold text-[#2D5A00]">
+                    <TableCell className="font-mono text-xs font-bold text-[#0047FF]">
                       {trf.transferCode}
                     </TableCell>
                     <TableCell className="text-xs font-semibold text-[#090D0B]">
@@ -646,7 +646,7 @@ export default function LogisticaPage() {
                       {trf.serialNumber ? ` · S/N ${trf.serialNumber}` : ""} (×
                       {trf.quantity})
                     </TableCell>
-                    <TableCell className="font-mono text-xs text-[#4B5550]">
+                    <TableCell className="font-mono text-xs text-[#475569]">
                       {trf.carrierGuide || "INTERNO"}
                     </TableCell>
                     <TableCell>
@@ -693,7 +693,7 @@ export default function LogisticaPage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2>Escáner de Verificación Física (Conteo Ciego)</h2>
-                <p className="text-xs text-[#4B5550]">
+                <p className="text-xs text-[#475569]">
                   Escanea códigos de barras SKU o S/N con pistola láser (Enter
                   automático) o ajusta el conteo manual antes de guardar el acta
                   en Supabase.
@@ -711,12 +711,12 @@ export default function LogisticaPage() {
 
             <form onSubmit={handleScanSubmit} className="flex gap-2">
               <div className="relative flex-1">
-                <Barcode className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2D5A00]" />
+                <Barcode className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0047FF]" />
                 <input
                   value={scanInput}
                   onChange={(e) => setScanInput(e.target.value)}
                   placeholder="Escanea SKU o S/N aquí y presiona Enter..."
-                  className="h-11 w-full rounded-xl border border-[#B6FF00]/40 bg-[#F7F8F7] pl-9 pr-3 font-mono text-sm font-semibold text-[#090D0B] focus:border-[#B6FF00] focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-xl border border-[#0047FF]/40 bg-[#F6F8FB] pl-9 pr-3 font-mono text-sm font-semibold text-[#090D0B] focus:border-[#0047FF] focus:bg-white focus:outline-none"
                   autoFocus
                 />
               </div>
@@ -749,7 +749,7 @@ export default function LogisticaPage() {
                   const diff = counted - p.stock;
                   return (
                     <TableRow key={p.id}>
-                      <TableCell className="font-mono text-xs font-semibold text-[#2D5A00]">
+                      <TableCell className="font-mono text-xs font-semibold text-[#0047FF]">
                         {p.sku}
                       </TableCell>
                       <TableCell className="font-semibold text-[#090D0B]">

@@ -259,10 +259,10 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
 
   if (authLoading || !user) {
     return (
-      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F6F8FB] flex items-center justify-center">
         <div className="text-center space-y-3">
           <LogikLogo theme="light" size="md" showAccentRule />
-          <p className="font-mono text-xs text-[#4B5550]">
+          <p className="font-mono text-xs text-[#475569]">
             Verificando sesión segura...
           </p>
         </div>
@@ -271,16 +271,16 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#090D0B] text-slate-200 border-r border-[#222B26]">
+    <div className="flex h-full flex-col bg-[#090D0B] text-slate-200 border-r border-[#1F2933]">
       {/* Brand Header */}
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#222B26] px-5">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1F2933] px-5">
         <Link href="/" className="flex items-center min-w-0">
           <LogikLogo theme="dark" size="sm" />
         </Link>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(false)}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-[#121815] hover:text-white lg:hidden"
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-[#12171A] hover:text-white lg:hidden"
           aria-label="Cerrar menú"
         >
           <X className="h-5 w-5" />
@@ -288,9 +288,9 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Selector compacto de Sede / Depósito */}
-      <div className="shrink-0 border-b border-[#222B26] px-3.5 py-2.5">
-        <div className="flex items-center gap-2 rounded-xl border border-[#222B26] bg-[#121815] px-2.5 py-1.5">
-          <Building2 className="h-3.5 w-3.5 shrink-0 text-[#B6FF00]" />
+      <div className="shrink-0 border-b border-[#1F2933] px-3.5 py-2.5">
+        <div className="flex items-center gap-2 rounded-xl border border-[#1F2933] bg-[#12171A] px-2.5 py-1.5">
+          <Building2 className="h-3.5 w-3.5 shrink-0 text-[#0047FF]" />
           <select
             value={activeBranch}
             onChange={(e) => setActiveBranch(e.target.value)}
@@ -338,8 +338,8 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
                     className={cn(
                       "group flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-all duration-150",
                       isActive
-                        ? "bg-[#B6FF00] text-[#090D0B] font-bold"
-                        : "text-slate-300 hover:bg-[#121815] hover:text-white"
+                        ? "bg-[#0047FF] text-white font-semibold"
+                        : "text-slate-300 hover:bg-[#12171A] hover:text-white"
                     )}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
@@ -347,7 +347,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
                         className={cn(
                           "h-4 w-4 shrink-0",
                           isActive
-                            ? "text-[#090D0B]"
+                            ? "text-white"
                             : "text-slate-400 group-hover:text-slate-200"
                         )}
                       />
@@ -358,14 +358,14 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
                         className={cn(
                           "rounded-md px-1.5 py-0.5 font-mono text-[9.5px] font-bold tracking-wider shrink-0",
                           isActive
-                            ? "bg-[#090D0B]/15 text-[#090D0B]"
-                            : "bg-[#121815] text-slate-300 border border-[#222B26]"
+                            ? "bg-white/20 text-white"
+                            : "bg-[#12171A] text-slate-300 border border-[#1F2933]"
                         )}
                       >
                         {item.badge}
                       </span>
                     ) : isActive ? (
-                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#090D0B]" />
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
                     ) : null}
                   </Link>
                 );
@@ -376,8 +376,8 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* Footer: Caja + Tasa BCV + Supabase + Catálogo Público */}
-      <div className="shrink-0 border-t border-[#222B26] p-3.5 space-y-2.5">
-        <div className="rounded-xl bg-[#121815] border border-[#222B26] p-3 space-y-1.5">
+      <div className="shrink-0 border-t border-[#1F2933] p-3.5 space-y-2.5">
+        <div className="rounded-xl bg-[#12171A] border border-[#1F2933] p-3 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               Caja #01
@@ -387,7 +387,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
               Abierta
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-[#222B26]">
+          <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-[#1F2933]">
             <span className="text-[11px] text-slate-400">
               BCV{" "}
               {bcvEffectiveDate ? (
@@ -400,10 +400,10 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
               Bs. {exchangeRate.toFixed(2)}
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-[#222B26]">
+          <div className="flex items-baseline justify-between gap-2 pt-1 border-t border-[#1F2933]">
             <span className="text-[11px] text-slate-400">
               USDT{" "}
-              <span className="font-mono text-[9.5px] text-[#B6FF00]">
+              <span className="font-mono text-[9.5px] text-[#0047FF]">
                 · Reg +{regularSurchargePct}%
               </span>
             </span>
@@ -420,7 +420,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
                   : "Auto"}
             </button>
           </div>
-          <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#222B26]">
+          <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#1F2933]">
             <span className="text-[11px] text-slate-400">Base de Datos</span>
             <span
               className={cn(
@@ -436,10 +436,10 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/catalogo"
           target="_blank"
-          className="flex items-center justify-between rounded-xl border border-[#222B26] px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-[#121815] hover:text-white transition-colors"
+          className="flex items-center justify-between rounded-xl border border-[#1F2933] px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-[#12171A] hover:text-white transition-colors"
         >
           <span>Catálogo Público Web</span>
-          <ExternalLink className="h-3.5 w-3.5 text-[#B6FF00]" />
+          <ExternalLink className="h-3.5 w-3.5 text-[#0047FF]" />
         </Link>
 
         <button
@@ -448,7 +448,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
             await signOut();
             router.replace("/login");
           }}
-          className="flex w-full items-center justify-between rounded-xl border border-[#222B26] px-3 py-2 text-xs font-semibold text-slate-400 hover:bg-[#121815] hover:text-rose-400 transition-colors"
+          className="flex w-full items-center justify-between rounded-xl border border-[#1F2933] px-3 py-2 text-xs font-semibold text-slate-400 hover:bg-[#12171A] hover:text-rose-400 transition-colors"
         >
           <span>Cerrar Sesión</span>
           <LogOut className="h-3.5 w-3.5" />
@@ -458,7 +458,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen w-full bg-[#F7F8F7] overflow-x-hidden print:block print:min-h-0 print:bg-white print:overflow-visible">
+    <div className="flex min-h-screen w-full bg-[#F6F8FB] overflow-x-hidden print:block print:min-h-0 print:bg-white print:overflow-visible">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col print:hidden">
         {sidebarContent}
@@ -480,17 +480,17 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64 print:pl-0 print:block">
         {/* Top Utility Bar — Campana de Notificaciones al extremo derecho */}
-        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#DCE1DD] bg-white/90 px-4 backdrop-blur-md sm:px-6 print:hidden">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white/90 px-4 backdrop-blur-md sm:px-6 print:hidden">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#DCE1DD] bg-white text-[#090D0B] hover:bg-[#F7F8F7] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#090D0B] hover:bg-[#F6F8FB] lg:hidden"
               aria-label="Abrir menú de navegación"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-[#4B5550]">
+            <div className="hidden sm:flex items-center gap-2 text-xs text-[#475569]">
               <span className="font-semibold text-[#090D0B]">
                 LogiK Central
               </span>
@@ -510,7 +510,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setQuickMenuOpen((prev) => !prev)}
                   aria-expanded={quickMenuOpen}
                   aria-haspopup="menu"
-                  className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#B6FF00] px-3.5 text-xs font-semibold text-[#090D0B] font-bold shadow-[0_1px_2px_rgba(182, 255, 0,0.28)] transition-all duration-150 hover:bg-[#A1E600] active:scale-[0.98]"
+                  className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0047FF] px-3.5 text-xs font-semibold text-white font-semibold shadow-[0_1px_2px_rgba(0, 71, 255,0.28)] transition-all duration-150 hover:bg-[#0038CC] active:scale-[0.98]"
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" />
                   <span>Acción Rápida</span>
@@ -525,9 +525,9 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
                 {quickMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 mt-2 w-72 origin-top-right rounded-2xl border border-[#DCE1DD] bg-white p-2 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.16),0_2px_8px_rgba(15,23,42,0.06)] z-50"
+                    className="absolute right-0 mt-2 w-72 origin-top-right rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.16),0_2px_8px_rgba(15,23,42,0.06)] z-50"
                   >
-                    <p className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#828D87]">
+                    <p className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#94A3B8]">
                       Accesos directos · 1 clic
                     </p>
                     <div className="space-y-0.5">
@@ -540,19 +540,19 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
                             target={action.external ? "_blank" : undefined}
                             rel={action.external ? "noreferrer" : undefined}
                             onClick={() => setQuickMenuOpen(false)}
-                            className="group flex items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[#F7F8F7]"
+                            className="group flex items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[#F6F8FB]"
                           >
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DCE1DD] bg-white text-[#B6FF00] transition-colors group-hover:border-[#B6FF00]/35 group-hover:bg-[#F2FFD6]">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0047FF] transition-colors group-hover:border-[#0047FF]/35 group-hover:bg-[#EBF1FF]">
                               <Icon className="h-4 w-4" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="flex items-center gap-1.5 text-xs font-semibold text-[#090D0B] group-hover:text-[#B6FF00]">
+                              <span className="flex items-center gap-1.5 text-xs font-semibold text-[#090D0B] group-hover:text-[#0047FF]">
                                 <span className="truncate">{action.label}</span>
                                 {action.external && (
-                                  <ExternalLink className="h-3 w-3 shrink-0 text-[#828D87]" />
+                                  <ExternalLink className="h-3 w-3 shrink-0 text-[#94A3B8]" />
                                 )}
                               </span>
-                              <span className="block truncate text-[11px] text-[#4B5550]">
+                              <span className="block truncate text-[11px] text-[#475569]">
                                 {action.description}
                               </span>
                             </span>
@@ -565,8 +565,8 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
               </div>
             )}
 
-            <div className="hidden md:flex items-center gap-2 rounded-xl bg-[#ECEFED] px-3 py-1.5 text-xs">
-              <span className="font-medium text-[#4B5550]">Tasa BCV:</span>
+            <div className="hidden md:flex items-center gap-2 rounded-xl bg-[#F1F5F9] px-3 py-1.5 text-xs">
+              <span className="font-medium text-[#475569]">Tasa BCV:</span>
               <span className="font-mono font-semibold tabular-nums text-[#090D0B]">
                 1 USD = {exchangeRate.toFixed(2)} VES
               </span>
@@ -575,7 +575,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
             <Link
               href="/configuracion"
               title={`Perfil activo: ${currentUser.name} (${currentUser.role})`}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2FFD6] font-mono text-xs font-bold text-[#B6FF00] border border-[#C6EB73]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF1FF] font-mono text-xs font-bold text-[#0047FF] border border-[#BFDBFE]"
             >
               {currentUser.name
                 .split(" ")

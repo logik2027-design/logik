@@ -65,18 +65,18 @@ export function AdvisorFlipRanking({
   }, [advisors]);
 
   return (
-    <section className="rounded-2xl border border-[#222B26] bg-[#121815] p-4 flex flex-col min-h-0 flex-[65]">
+    <section className="rounded-2xl border border-[#1F2933] bg-[#12171A] p-4 flex flex-col min-h-0 flex-[65]">
       <div className="flex items-center justify-between gap-2 mb-2.5 shrink-0">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#828D87]">
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
           Ranking en Vivo · Asesores &amp; Técnicos
         </span>
-        <span className="font-mono text-[10px] text-[#828D87] uppercase">
+        <span className="font-mono text-[10px] text-[#94A3B8] uppercase">
           Cierres / Total
         </span>
       </div>
 
       {/* Column Headers */}
-      <div className="grid grid-cols-12 items-center px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B] border-b border-[#222B26] shrink-0">
+      <div className="grid grid-cols-12 items-center px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B] border-b border-[#1F2933] shrink-0">
         <span className="col-span-2">#</span>
         <span className="col-span-5">Asesor</span>
         <span className="col-span-2 text-right">Cierres</span>
@@ -104,8 +104,8 @@ export function AdvisorFlipRanking({
               className={cn(
                 "relative grid grid-cols-12 items-center rounded-xl border px-3 py-2 transition-colors duration-300 will-change-transform",
                 rank === 1 && !isFlashing
-                  ? "border-[#B6FF00]/45 bg-[#B6FF00]/10"
-                  : "border-[#222B26] bg-[#090D0B]/70"
+                  ? "border-[#0047FF]/45 bg-[#0047FF]/10"
+                  : "border-[#1F2933] bg-[#090D0B]/70"
               )}
               style={
                 isFlashing && flashMeta
@@ -122,7 +122,7 @@ export function AdvisorFlipRanking({
                 <span
                   className={cn(
                     "font-mono text-xs font-extrabold tabular-nums w-5",
-                    rank === 1 ? "text-[#B6FF00]" : "text-[#828D87]"
+                    rank === 1 ? "text-[#0047FF]" : "text-[#94A3B8]"
                   )}
                 >
                   {String(rank).padStart(2, "0")}
@@ -141,7 +141,7 @@ export function AdvisorFlipRanking({
 
               {/* Advisor + Team Tag */}
               <div className="col-span-5 flex items-center gap-2 min-w-0">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#222B26] font-mono text-[10px] font-bold text-white">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1F2933] font-mono text-[10px] font-bold text-white">
                   {adv.initials}
                 </span>
                 <div className="min-w-0">
@@ -158,7 +158,7 @@ export function AdvisorFlipRanking({
               </div>
 
               {/* Deals */}
-              <div className="col-span-2 text-right font-mono text-xs tabular-nums text-[#828D87]">
+              <div className="col-span-2 text-right font-mono text-xs tabular-nums text-[#94A3B8]">
                 {adv.dealsCount}
               </div>
 

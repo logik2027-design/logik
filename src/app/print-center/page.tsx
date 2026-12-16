@@ -4,27 +4,35 @@ import * as React from "react";
 import {
   Printer,
   Wrench,
-  ClipboardCheck,
   ShieldCheck,
   Copy,
   FileText,
+  Receipt,
+  Truck,
+  Tag,
 } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui";
 import {
   DeliveryNotePrint,
+  DispatchOrderPrint,
   ServiceIntakePrint,
-  RefurbishedCertPrint,
   WarrantyCertificatePrint,
   type DeliveryNotePrintData,
+  type DispatchOrderData,
   type PaperSize,
   type ServiceIntakeData,
-  type RefurbishedCertData,
   type WarrantyCertificateData,
 } from "@/components/print";
 import { useStore } from "@/components/store/StoreProvider";
 import { cn } from "@/lib/utils";
 
-type DocumentTab = "delivery_note" | "intake" | "refurbished" | "warranty";
+type DocumentTab =
+  | "invoice_quote"
+  | "delivery_note"
+  | "dispatch"
+  | "intake"
+  | "warranty";
 
 const SAMPLE_INTAKE_DATA: ServiceIntakeData = {
   folio: "#LGK-ST-0148",
@@ -60,87 +68,6 @@ const SAMPLE_INTAKE_DATA: ServiceIntakeData = {
   technicianName: "Marco Rojas",
 };
 
-const SAMPLE_REFURBISHED_DATA: RefurbishedCertData = {
-  folio: "#LGK-CR-0319",
-  issuedAt: "29/11/2026 · 11:15 AM",
-  model: "Lenovo ThinkPad T14 Gen 2 (Empresarial)",
-  serial: "PF3X92KL-8410",
-  sku: "SKU-LNV-T14G2-I5",
-  grade: "GRADO A+",
-  specs: {
-    processor: "Intel Core i5-1145G7 (4C/8T · 4.4GHz)",
-    ram: "16GB DDR4 3200MHz (Dual Channel)",
-    storage: "512GB NVMe PCIe Gen3 (Salud 98%)",
-    display: '14.0" FHD IPS (1920×1080) Antirreflejo',
-    graphics: "Intel Iris Xe Graphics",
-    battery: "92% Capacidad Real · 118 ciclos",
-  },
-  inspections: [
-    {
-      number: 1,
-      label: "Diagnóstico electrónico de placa base",
-      result: "APROBADO",
-      note: "Voltajes VRM y puertos USB-C / Thunderbolt estables.",
-    },
-    {
-      number: 2,
-      label: "Limpieza interna profunda de chasis y ventilación",
-      result: "APROBADO",
-      note: "Disipador y turbina libres de polvo y obstrucciones.",
-    },
-    {
-      number: 3,
-      label: "Cambio de pasta térmica de alto rendimiento",
-      result: "APROBADO",
-      note: "Aplicación nueva de compuesto térmico Arctic MX-4.",
-    },
-    {
-      number: 4,
-      label: "Prueba de estrés térmico de CPU",
-      result: "74°C MÁX",
-      note: "45 min de carga sostenida sin thermal throttling.",
-    },
-    {
-      number: 5,
-      label: "Test de memoria RAM",
-      result: "0 ERRORES",
-      note: "Ciclo completo MemTest verificado en 16GB.",
-    },
-    {
-      number: 6,
-      label: "Diagnóstico de salud SSD/NVMe",
-      result: "98% SMART",
-      note: "Sin sectores reasignados; lectura secuencial óptima.",
-    },
-    {
-      number: 7,
-      label: "Verificación de batería y prueba de carga",
-      result: "92% SALUD",
-      note: "Carga rápida 65W estable y descarga lineal.",
-    },
-    {
-      number: 8,
-      label: "Revisión de pantalla y bisagras",
-      result: "APROBADO",
-      note: "0 píxeles muertos, sin manchas; bisagras firmes.",
-    },
-    {
-      number: 9,
-      label: "Teclado, touchpad, cámara, audio y Wi-Fi",
-      result: "APROBADO",
-      note: "Retroiluminación, Wi-Fi 6 y Bluetooth probados.",
-    },
-    {
-      number: 10,
-      label: "Cargador verificado y SO limpio",
-      result: "APROBADO",
-      note: "Cargador USB-C 65W original y drivers actualizados.",
-    },
-  ],
-  certifierName: "Ing. Marco Rojas",
-  certificationDate: "29/11/2026",
-};
-
 const SAMPLE_WARRANTY_DATA: WarrantyCertificateData = {
   folio: "#LGK-GR-0482",
   issuedAt: "29/11/2026 · 11:30 AM",
@@ -157,23 +84,97 @@ const SAMPLE_WARRANTY_DATA: WarrantyCertificateData = {
   supportChannel: "wa.me/584125550100 · @logik.tech",
 };
 
+const SAMPLE_DISPATCH_DATA: DispatchOrderData = {
+  dispatchNumber: "DSP-LGK-0284",
+  issuedAt: "16/12/2026 · 10:15 AM",
+  originBranch: "Sede Principal (Caracas)",
+  destination: "Valencia, Edo. Carabobo · Agencia MRW Av. Bolívar",
+  recipientName: "Inversiones TecnoSur C.A. (Atte. Carlos Méndez)",
+  recipientPhone: "+58 414-555-8291",
+  courierName: "MRW Express Nacional",
+  trackingGuide: "MRW-884920145",
+  securitySealCode: "SEAL-LGK-7741",
+  shippingCondition: "Prepagado",
+  packages: [
+    {
+      bundleNumber: "B-01",
+      sku: "SKU-LNV-T14G2-I5",
+      serial: "PF3X92KL-8410",
+      description: "Lenovo ThinkPad T14 Gen 2 (Grado A+) + Cargador 65W",
+      qty: 1,
+      weightKg: "2.3 kg",
+    },
+    {
+      bundleNumber: "B-02",
+      sku: "SKU-DEL-L5420-I5",
+      serial: "DL5420-901A",
+      description: "Dell Latitude 5420 (Grado A+) + Funda Neopreno",
+      qty: 1,
+      weightKg: "2.4 kg",
+    },
+  ],
+  warehouseClerk: "José Gregorio Méndez",
+  notes: "Equipo embalado en caja doble pared con protección antiestática y precinto de seguridad LogiK.",
+};
+
 const TABS: {
   id: DocumentTab;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: "delivery_note", label: "Nota de Entrega (Garantía)", icon: FileText },
-  { id: "intake", label: "Orden de Servicio", icon: Wrench },
-  { id: "refurbished", label: "Checklist Refurbished", icon: ClipboardCheck },
-  { id: "warranty", label: "Certificado de Garantía", icon: ShieldCheck },
+  { id: "invoice_quote", label: "1. Factura / Presupuesto", icon: Receipt },
+  { id: "delivery_note", label: "2. Nota de Entrega", icon: FileText },
+  { id: "dispatch", label: "3. Orden de Despacho", icon: Truck },
+  { id: "intake", label: "4. Orden Servicio Técnico", icon: Wrench },
+  { id: "warranty", label: "5. Certificado Garantía", icon: ShieldCheck },
 ];
 
 export default function PrintCenterPage() {
   const { exchangeRate } = useStore();
   const [activeTab, setActiveTab] =
-    React.useState<DocumentTab>("delivery_note");
+    React.useState<DocumentTab>("invoice_quote");
   const [paperSize, setPaperSize] = React.useState<PaperSize>("A4");
   const [dualCopy, setDualCopy] = React.useState<boolean>(false);
+
+  const sampleInvoiceQuoteData: DeliveryNotePrintData = {
+    docType: "COTIZACIÓN",
+    folio: "PRE-LGK-0194",
+    issuedAt: new Date().toLocaleString("es-VE"),
+    customerName: "Estudio Arquitectura AR C.A.",
+    customerDoc: "J-40192837-5",
+    customerPhone: "+58 412-555-0194",
+    advisorName: "Camila Rojas",
+    modality: "REGULAR",
+    exchangeRate,
+    validityLabel: "48 horas · Incluye IVA 16%",
+    paymentSummary: "Pago Mixto (Zelle + Pago Móvil + Parte de Pago Trade-in)",
+    paymentSplits: [
+      { method: "Zelle", amountUsd: 240, reference: "ZLL-994012" },
+      { method: "Pago Móvil", amountUsd: 115, reference: "PM-849201" },
+      {
+        method: "Parte de Pago",
+        amountUsd: 150,
+        tradeInModel: "HP ProBook 440 G7",
+        tradeInSerial: "5CG0192AB",
+      },
+    ],
+    items: [
+      {
+        sku: "SKU-LNV-T14G2-I5 · S/N PF3X92KL-8410",
+        description: "Lenovo ThinkPad T14 Gen 2 · Core i5 · 16GB · 512GB NVMe (Grado A+)",
+        qty: 1,
+        unitPrice: 465,
+      },
+      {
+        sku: "SKU-CHG-USBC-65W",
+        description: "Cargador Original USB-C 65W Certificado",
+        qty: 1,
+        unitPrice: 40,
+      },
+    ],
+    totalUsd: 505,
+    note: "Base Imponible: $435.34 · IVA 16%: $69.66 · RIF Emisor: J-50482910-3.",
+  };
 
   const sampleDeliveryNoteData: DeliveryNotePrintData = {
     docType: "NOTA DE ENTREGA",
@@ -207,7 +208,7 @@ export default function PrintCenterPage() {
       },
     ],
     totalUsd: 380,
-    note: "Equipo entregado con cargador original USB-C 65W verificado en mostrador.",
+    note: "Checklist conformidad verificado: cargador original 65W, batería 92%, bisagras y pantalla OK.",
   };
 
   const handlePrint = () => {
@@ -217,11 +218,11 @@ export default function PrintCenterPage() {
   return (
     <div className="space-y-6 print:space-y-0">
       {/* Control Toolbar (Oculta al imprimir) */}
-      <div className="print:hidden rounded-2xl border border-[#DCE1DD] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(10,10,10,0.04)] space-y-4">
+      <div className="print:hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(10,10,10,0.04)] space-y-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h1>Centro de Impresión LogiK</h1>
-            <p className="mt-0.5 text-sm text-[#4B5550]">
+            <p className="mt-0.5 text-sm text-[#475569]">
               Formatos oficiales optimizados para impresión láser B/N o color en
               A4 y Media Carta.
             </p>
@@ -230,7 +231,7 @@ export default function PrintCenterPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Selector de tamaño de papel */}
             <div
-              className="inline-flex rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-1"
+              className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1"
               role="group"
               aria-label="Tamaño de papel"
             >
@@ -241,7 +242,7 @@ export default function PrintCenterPage() {
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-all",
                   paperSize === "A4"
                     ? "bg-[#090D0B] text-white"
-                    : "text-[#4B5550] hover:text-[#090D0B]"
+                    : "text-[#475569] hover:text-[#090D0B]"
                 )}
               >
                 A4 (210×297mm)
@@ -253,13 +254,19 @@ export default function PrintCenterPage() {
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-all",
                   paperSize === "HALF_LETTER"
                     ? "bg-[#090D0B] text-white"
-                    : "text-[#4B5550] hover:text-[#090D0B]"
+                    : "text-[#475569] hover:text-[#090D0B]"
                 )}
               >
                 Media Carta (140×216mm)
               </button>
             </div>
 
+            <Link href="/print-center/etiquetas">
+              <Button variant="secondary" size="sm" shape="pill">
+                <Tag className="h-3.5 w-3.5" />
+                Etiquetas S/N
+              </Button>
+            </Link>
             <Button variant="primary" shape="pill" onClick={handlePrint}>
               <Printer className="h-4 w-4" />
               Imprimir / Guardar PDF
@@ -268,7 +275,7 @@ export default function PrintCenterPage() {
         </div>
 
         {/* Pestañas de documentos + Toggle Doble Copia */}
-        <div className="flex flex-col gap-3 border-t border-[#ECEFED] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-[#F1F5F9] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2" role="tablist">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -283,8 +290,8 @@ export default function PrintCenterPage() {
                   className={cn(
                     "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all",
                     isSelected
-                      ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
-                      : "border-[#DCE1DD] bg-white text-[#4B5550] hover:bg-[#F7F8F7] hover:text-[#090D0B]"
+                      ? "border-[#0047FF] bg-[#EBF1FF] text-[#0047FF]"
+                      : "border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F6F8FB] hover:text-[#090D0B]"
                   )}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -295,27 +302,41 @@ export default function PrintCenterPage() {
           </div>
 
           {activeTab === "intake" && paperSize === "A4" && (
-            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-2 text-xs font-semibold text-[#090D0B] select-none">
+            <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-xs font-semibold text-[#090D0B] select-none">
               <input
                 type="checkbox"
                 checked={dualCopy}
                 onChange={(e) => setDualCopy(e.target.checked)}
-                className="h-4 w-4 rounded border-[#CBD5E1] accent-[#B6FF00]"
+                className="h-4 w-4 rounded border-[#CBD5E1] accent-[#0047FF]"
               />
-              <Copy className="h-3.5 w-3.5 text-[#2D5A00]" />
+              <Copy className="h-3.5 w-3.5 text-[#0047FF]" />
               <span>Modo Doble Copia (Original Taller / Copia Cliente)</span>
             </label>
           )}
         </div>
       </div>
 
-      {/* Área de Simulación Visual de Hoja (Fondo #ECEFED en pantalla, puro #FFFFFF al imprimir) */}
-      <div className="rounded-2xl border border-[#DCE1DD] bg-[#ECEFED] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0 print:overflow-visible">
+      {/* Área de Simulación Visual de Hoja (Fondo #F1F5F9 en pantalla, puro #FFFFFF al imprimir) */}
+      <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-8 overflow-x-auto print:rounded-none print:border-0 print:bg-white print:p-0 print:overflow-visible">
         <div className="mx-auto w-fit print:w-auto">
+          {activeTab === "invoice_quote" && (
+            <DeliveryNotePrint
+              paperSize={paperSize}
+              data={sampleInvoiceQuoteData}
+            />
+          )}
+
           {activeTab === "delivery_note" && (
             <DeliveryNotePrint
               paperSize={paperSize}
               data={sampleDeliveryNoteData}
+            />
+          )}
+
+          {activeTab === "dispatch" && (
+            <DispatchOrderPrint
+              paperSize={paperSize}
+              data={SAMPLE_DISPATCH_DATA}
             />
           )}
 
@@ -324,13 +345,6 @@ export default function PrintCenterPage() {
               paperSize={paperSize}
               dualCopy={dualCopy}
               data={SAMPLE_INTAKE_DATA}
-            />
-          )}
-
-          {activeTab === "refurbished" && (
-            <RefurbishedCertPrint
-              paperSize={paperSize}
-              data={SAMPLE_REFURBISHED_DATA}
             />
           )}
 

@@ -68,7 +68,7 @@ export function RefurbishedCertPrint({
           )}
         >
           <div className="min-w-0 space-y-1">
-            <p className="font-display font-bold uppercase tracking-wider text-[#4B5550] text-[8.5px]">
+            <p className="font-display font-bold uppercase tracking-wider text-[#475569] text-[8.5px]">
               Equipo Certificado
             </p>
             <h2
@@ -79,7 +79,7 @@ export function RefurbishedCertPrint({
             >
               {data.model}
             </h2>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 font-mono text-[#4B5550] tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 font-mono text-[#475569] tabular-nums">
               <span>
                 S/N: <strong className="text-[#090D0B]">{data.serial}</strong>
               </span>
@@ -90,13 +90,13 @@ export function RefurbishedCertPrint({
           </div>
 
           <div className="shrink-0 text-right">
-            <div className="inline-flex flex-col items-end rounded-lg border border-[#B6FF00] bg-white px-3 py-1.5">
-              <span className="text-[7.5px] font-semibold uppercase tracking-widest text-[#4B5550]">
+            <div className="inline-flex flex-col items-end rounded-lg border border-[#0047FF] bg-white px-3 py-1.5">
+              <span className="text-[7.5px] font-semibold uppercase tracking-widest text-[#475569]">
                 Grado Estético
               </span>
               <span
                 className={cn(
-                  "font-mono font-bold tracking-wider text-[#2D5A00]",
+                  "font-mono font-bold tracking-wider text-[#0047FF]",
                   compact ? "text-[11px]" : "text-sm"
                 )}
               >
@@ -116,13 +116,13 @@ export function RefurbishedCertPrint({
           >
             Especificaciones de Hardware Verificadas
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#DCE1DD]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[#E2E8F0]">
             {specCells.map((cell) => (
               <div
                 key={cell.label}
                 className={cn(compact ? "p-2" : "p-2.5")}
               >
-                <p className="text-[8px] font-semibold uppercase tracking-wider text-[#4B5550]">
+                <p className="text-[8px] font-semibold uppercase tracking-wider text-[#475569]">
                   {cell.label}
                 </p>
                 <p
@@ -149,14 +149,14 @@ export function RefurbishedCertPrint({
             <span className="font-display font-bold uppercase tracking-wider text-[#090D0B] text-[8.5px]">
               Protocolo de Certificación en Taller (10 Puntos)
             </span>
-            <span className="font-mono text-[8.5px] font-semibold text-[#2D5A00]">
+            <span className="font-mono text-[8.5px] font-semibold text-[#0047FF]">
               10/10 APROBADO
             </span>
           </div>
 
           <div className="grid grid-cols-2 divide-x divide-[#CBD5E1]">
             {[leftColumn, rightColumn].map((col, colIdx) => (
-              <div key={colIdx} className="divide-y divide-[#DCE1DD]">
+              <div key={colIdx} className="divide-y divide-[#E2E8F0]">
                 {col.map((item) => (
                   <div
                     key={item.number}
@@ -167,14 +167,14 @@ export function RefurbishedCertPrint({
                   >
                     <div className="min-w-0">
                       <p className="font-semibold text-[#090D0B] leading-snug">
-                        <span className="font-mono text-[#4B5550] mr-1">
+                        <span className="font-mono text-[#475569] mr-1">
                           {String(item.number).padStart(2, "0")}.
                         </span>
                         {item.label}
                       </p>
                       <p
                         className={cn(
-                          "text-[#4B5550] mt-0.5",
+                          "text-[#475569] mt-0.5",
                           compact ? "text-[8px]" : "text-[9.5px]"
                         )}
                       >
@@ -183,7 +183,7 @@ export function RefurbishedCertPrint({
                     </div>
                     <span
                       className={cn(
-                        "shrink-0 whitespace-nowrap rounded border border-[#B6FF00]/40 bg-[#F8FAFC] px-1.5 py-0.5 font-mono font-semibold text-[#2D5A00]",
+                        "shrink-0 whitespace-nowrap rounded border border-[#0047FF]/40 bg-[#F8FAFC] px-1.5 py-0.5 font-mono font-semibold text-[#0047FF]",
                         compact ? "text-[7.5px]" : "text-[8.5px]"
                       )}
                     >
@@ -204,10 +204,10 @@ export function RefurbishedCertPrint({
           )}
         >
           {/* Sello rectangular minimalista */}
-          <div className="rounded-md border-[1.5px] border-[#B6FF00] bg-white px-3.5 py-2">
+          <div className="rounded-md border-[1.5px] border-[#0047FF] bg-white px-3.5 py-2">
             <p
               className={cn(
-                "font-mono font-bold uppercase tracking-wider text-[#2D5A00]",
+                "font-mono font-bold uppercase tracking-wider text-[#0047FF]",
                 compact ? "text-[8.5px]" : "text-[10px]"
               )}
             >
@@ -215,7 +215,7 @@ export function RefurbishedCertPrint({
             </p>
             <p
               className={cn(
-                "font-mono text-[#4B5550] mt-0.5 tabular-nums",
+                "font-mono text-[#475569] mt-0.5 tabular-nums",
                 compact ? "text-[7.5px]" : "text-[9px]"
               )}
             >
@@ -229,7 +229,7 @@ export function RefurbishedCertPrint({
               <p className="font-semibold text-[#090D0B]">
                 {data.certifierName}
               </p>
-              <p className="text-[8.5px] text-[#4B5550]">
+              <p className="text-[8.5px] text-[#475569]">
                 Técnico Certificador · Taller LogiK
               </p>
             </div>

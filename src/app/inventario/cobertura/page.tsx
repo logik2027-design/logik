@@ -315,13 +315,13 @@ export default function CoberturaInventarioPage() {
           className="border-[#E5E7EB] bg-white text-center space-y-4"
         >
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] text-[#090D0B]">
-            <Lock className="h-5 w-5 text-[#2D5A00]" />
+            <Lock className="h-5 w-5 text-[#0047FF]" />
           </div>
           <div className="space-y-1">
             <h1 className="text-lg font-bold text-[#090D0B]">
               Acceso Restringido · Control de Cobertura
             </h1>
-            <p className="text-sm text-[#4B5550]">
+            <p className="text-sm text-[#475569]">
               Este módulo financiero y fiscal está habilitado únicamente para
               los roles <strong>Administrador</strong> y{" "}
               <strong>Encargado</strong>. Tu perfil actual es{" "}
@@ -351,14 +351,14 @@ export default function CoberturaInventarioPage() {
           <div className="flex items-center gap-3">
             <LogikLogo theme="light" size="sm" />
             <span className="h-4 w-px bg-[#E5E7EB]" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#2D5A00]">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0047FF]">
               Control Fiscal &amp; Compras
             </span>
           </div>
           <h1 className="text-[#090D0B]">
             Cobertura de Inventario y Compras
           </h1>
-          <p className="text-sm text-[#4B5550]">
+          <p className="text-sm text-[#475569]">
             Trazabilidad por origen (Factura Nacional vs. Importación Miami),
             cobertura fiscal contra ventas bancarizadas/Cashea y margen neto
             real ajustado a brecha BCV/USDT.
@@ -368,7 +368,7 @@ export default function CoberturaInventarioPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Selector de sede */}
           <div className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-xs">
-            <Building2 className="h-3.5 w-3.5 text-[#2D5A00]" />
+            <Building2 className="h-3.5 w-3.5 text-[#0047FF]" />
             <select
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
@@ -441,12 +441,12 @@ export default function CoberturaInventarioPage() {
         <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-5">
           <div className="flex items-center justify-between">
             <span className="field-label">Valor Stock Nacional</span>
-            <FileCheck2 className="h-4 w-4 text-[#2D5A00]" />
+            <FileCheck2 className="h-4 w-4 text-[#0047FF]" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {data ? formatCurrency(data.kpis.nationalStockValueUsd) : "—"}
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             Respaldado con factura fiscal y crédito IVA
           </p>
         </div>
@@ -459,7 +459,7 @@ export default function CoberturaInventarioPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {data ? formatCurrency(data.kpis.importedStockValueUsd) : "—"}
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             Costo aterrizado Miami-Venezuela + preparación
           </p>
         </div>
@@ -467,14 +467,14 @@ export default function CoberturaInventarioPage() {
         <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] p-5">
           <div className="flex items-center justify-between">
             <span className="field-label">Índice Cobertura Fiscal</span>
-            <span className="font-mono text-[10px] font-semibold text-[#2D5A00]">
+            <span className="font-mono text-[10px] font-semibold text-[#0047FF]">
               BCV/USDT {data ? `+${data.spreadPct}%` : ""}
             </span>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#2D5A00]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0047FF]">
             {data ? `${data.kpis.fiscalCoverageIndexPct}%` : "—"}
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             Proporción del stock disponible con respaldo fiscal
           </p>
         </div>
@@ -504,7 +504,7 @@ export default function CoberturaInventarioPage() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-[#090D0B]">Alertas Accionables de Reposición</h2>
-            <p className="text-xs text-[#4B5550]">
+            <p className="text-xs text-[#475569]">
               Roja: cobertura fiscal &lt; 10 días frente a ritmo bancarizado /
               Cashea · Ámbar: stock total + tránsito &lt; 21 días (lead time
               Miami).
@@ -563,13 +563,13 @@ export default function CoberturaInventarioPage() {
                     <p className="text-sm font-bold text-[#090D0B] truncate">
                       {alert.modelName}
                     </p>
-                    <p className="text-xs text-[#4B5550]">{alert.message}</p>
+                    <p className="text-xs text-[#475569]">{alert.message}</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => openSimulatorFromAlert(alert)}
-                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#B6FF00] px-4 py-2 text-xs font-semibold text-[#090D0B] font-bold hover:bg-[#A1E600] transition-colors"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#0047FF] px-4 py-2 text-xs font-semibold text-white font-semibold hover:bg-[#0038CC] transition-colors"
                   >
                     Simular / Generar Orden
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -586,7 +586,7 @@ export default function CoberturaInventarioPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-[#090D0B]">Trazabilidad de Cobertura por SKU</h2>
-            <p className="text-xs text-[#4B5550]">
+            <p className="text-xs text-[#475569]">
               Haz clic en cualquier fila para inspeccionar sus seriales,{" "}
               <code className="font-mono">document_reference</code> y desglose
               de <code className="font-mono">landed_cost_usd</code>.
@@ -632,11 +632,11 @@ export default function CoberturaInventarioPage() {
                           {formatCurrency(row.avgLandedCostUsd)}
                         </p>
                       </div>
-                      <ChevronRight className="h-3.5 w-3.5 text-[#828D87] shrink-0" />
+                      <ChevronRight className="h-3.5 w-3.5 text-[#94A3B8] shrink-0" />
                     </div>
                   </TableCell>
                   <TableCell numeric>
-                    <span className="font-mono font-bold tabular-nums text-[#2D5A00]">
+                    <span className="font-mono font-bold tabular-nums text-[#0047FF]">
                       {row.nationalAvailable}
                     </span>
                     <span className="block font-mono text-[10px] text-[#64748B] tabular-nums">
@@ -652,7 +652,7 @@ export default function CoberturaInventarioPage() {
                     </span>
                   </TableCell>
                   <TableCell numeric>
-                    <span className="font-mono text-xs tabular-nums text-[#4B5550]">
+                    <span className="font-mono text-xs tabular-nums text-[#475569]">
                       {row.inWorkshop} taller · {row.inTransit} tráns.
                     </span>
                   </TableCell>
@@ -745,10 +745,10 @@ export default function CoberturaInventarioPage() {
                     {b.status}
                   </Badge>
                 </div>
-                <p className="font-mono text-[11px] text-[#2D5A00] font-semibold">
+                <p className="font-mono text-[11px] text-[#0047FF] font-semibold">
                   {b.sku} · {b.quantity} uds · {b.branch}
                 </p>
-                <p className="text-[#4B5550] truncate">
+                <p className="text-[#475569] truncate">
                   {b.originType === "NACIONAL_FACTURA"
                     ? "Nacional (Factura)"
                     : "Importación Miami"}{" "}
@@ -772,7 +772,7 @@ export default function CoberturaInventarioPage() {
           <div className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl border-l border-[#E5E7EB]">
             <div className="flex items-start justify-between gap-3 border-b border-[#E5E7EB] px-6 py-4">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-[#2D5A00]">
+                <p className="font-mono text-[11px] font-semibold text-[#0047FF]">
                   {drawerRow.sku} · Trazabilidad de Seriales
                 </p>
                 <h2 className="text-base font-bold text-[#090D0B]">
@@ -803,7 +803,7 @@ export default function CoberturaInventarioPage() {
                   <span className="text-[10px] uppercase font-semibold text-[#64748B]">
                     Landed Prom.
                   </span>
-                  <p className="font-mono text-sm font-bold tabular-nums text-[#2D5A00]">
+                  <p className="font-mono text-sm font-bold tabular-nums text-[#0047FF]">
                     {formatCurrency(drawerRow.avgLandedCostUsd)}
                   </p>
                 </div>
@@ -871,7 +871,7 @@ export default function CoberturaInventarioPage() {
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4B5550]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
                         <span>
                           Doc:{" "}
                           <strong className="font-mono text-[#090D0B]">
@@ -903,8 +903,8 @@ export default function CoberturaInventarioPage() {
                           <strong>{formatCurrency(unit.prepCostUsd)}</strong>
                         </div>
                         <div className="text-right">
-                          <span className="block text-[#2D5A00]">Landed</span>
-                          <strong className="text-[#2D5A00]">
+                          <span className="block text-[#0047FF]">Landed</span>
+                          <strong className="text-[#0047FF]">
                             {formatCurrency(unit.landedCostUsd)}
                           </strong>
                         </div>
@@ -948,7 +948,7 @@ export default function CoberturaInventarioPage() {
           <div className="w-full max-w-2xl rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between border-b border-[#E5E7EB] px-6 py-4">
               <div>
-                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-widest text-[#2D5A00]">
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-widest text-[#0047FF]">
                   Simulador Financiero y Fiscal
                 </p>
                 <h2 className="text-base font-bold text-[#090D0B]">
@@ -986,7 +986,7 @@ export default function CoberturaInventarioPage() {
                           : prev.baseCostUsd,
                       }));
                     }}
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#090D0B] focus:border-[#0047FF] focus:outline-none"
                   >
                     {data.rows.map((r) => (
                       <option key={r.sku} value={r.sku}>
@@ -1003,7 +1003,7 @@ export default function CoberturaInventarioPage() {
                     onChange={(e) =>
                       setSim((prev) => ({ ...prev, branch: e.target.value }))
                     }
-                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#090D0B] focus:border-[#0047FF] focus:outline-none"
                   >
                     {data.branches
                       .filter((b) => b !== "Consolidada")
@@ -1031,14 +1031,14 @@ export default function CoberturaInventarioPage() {
                   className={cn(
                     "rounded-xl border p-3 text-left transition-all",
                     sim.originType === "NACIONAL_FACTURA"
-                      ? "border-[#B6FF00] bg-[#F2FFD6]/60"
+                      ? "border-[#0047FF] bg-[#EBF1FF]/60"
                       : "border-[#E5E7EB] bg-[#F8F9FA]"
                   )}
                 >
                   <p className="text-xs font-bold text-[#090D0B]">
                     NACIONAL_FACTURA (Con IVA)
                   </p>
-                  <p className="text-[11px] text-[#4B5550] mt-0.5">
+                  <p className="text-[11px] text-[#475569] mt-0.5">
                     Suma días de cobertura fiscal y crédito fiscal 16%.
                   </p>
                 </button>
@@ -1056,14 +1056,14 @@ export default function CoberturaInventarioPage() {
                   className={cn(
                     "rounded-xl border p-3 text-left transition-all",
                     sim.originType === "IMPORTACION_DIRECTA"
-                      ? "border-[#B6FF00] bg-[#F2FFD6]/60"
+                      ? "border-[#0047FF] bg-[#EBF1FF]/60"
                       : "border-[#E5E7EB] bg-[#F8F9FA]"
                   )}
                 >
                   <p className="text-xs font-bold text-[#090D0B]">
                     IMPORTACION_DIRECTA (Miami)
                   </p>
-                  <p className="text-[11px] text-[#4B5550] mt-0.5">
+                  <p className="text-[11px] text-[#475569] mt-0.5">
                     Mejor margen unitario; incluye flete Miami–Venezuela.
                   </p>
                 </button>
@@ -1155,7 +1155,7 @@ export default function CoberturaInventarioPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-5 text-xs text-[#4B5550]">
+              <div className="flex flex-wrap items-center gap-5 text-xs text-[#475569]">
                 {sim.originType === "NACIONAL_FACTURA" && (
                   <label className="inline-flex cursor-pointer items-center gap-2">
                     <input
@@ -1167,7 +1167,7 @@ export default function CoberturaInventarioPage() {
                           applyIva16: e.target.checked,
                         }))
                       }
-                      className="h-4 w-4 accent-[#B6FF00]"
+                      className="h-4 w-4 accent-[#0047FF]"
                     />
                     Incluir IVA 16% (Crédito Fiscal) en desembolso
                   </label>
@@ -1182,7 +1182,7 @@ export default function CoberturaInventarioPage() {
                         createTransitUnits: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 accent-[#B6FF00]"
+                    className="h-4 w-4 accent-[#0047FF]"
                   />
                   Registrar unidades como EN_TRANSITO de inmediato
                 </label>
@@ -1190,9 +1190,9 @@ export default function CoberturaInventarioPage() {
 
               {/* Proyección en tiempo real */}
               {simProjection && simRow && (
-                <div className="rounded-2xl border border-[#B6FF00]/25 bg-[#F8F9FA] p-4 space-y-3">
+                <div className="rounded-2xl border border-[#0047FF]/25 bg-[#F8F9FA] p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#2D5A00]">
+                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#0047FF]">
                       Proyección en Tiempo Real · {simRow.sku}
                     </span>
                     <span className="font-mono text-xs font-semibold tabular-nums text-[#090D0B]">
@@ -1234,7 +1234,7 @@ export default function CoberturaInventarioPage() {
                       <span className="block text-[10px] uppercase text-[#64748B]">
                         Cobertura Fiscal Sumada
                       </span>
-                      <p className="mt-1 text-base font-bold text-[#2D5A00]">
+                      <p className="mt-1 text-base font-bold text-[#0047FF]">
                         +{simProjection.addedFiscalDays} días
                       </p>
                       <span className="text-[10px] text-[#64748B]">

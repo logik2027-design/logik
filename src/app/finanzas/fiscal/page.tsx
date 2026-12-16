@@ -177,7 +177,7 @@ export default function GestionFiscalPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Gestión Fiscal Venezuela · LogiK</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
+          <p className="mt-1 text-sm text-[#475569]">
             Débito/Crédito Fiscal IVA 16%, IGTF 3% en divisas, comprobantes de
             retención IVA/ISLR y exportación de Libro de Ventas (SENIAT).
           </p>
@@ -200,7 +200,7 @@ export default function GestionFiscalPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {formatCurrency(ivaDebitoUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
             {formatCurrency(ivaDebitoUsd * exchangeRate, "VES")}
           </p>
         </Card>
@@ -210,17 +210,17 @@ export default function GestionFiscalPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#047857]">
             {formatCurrency(fiscalCreditUsd)}
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             Calculado de lotes con factura fiscal
           </p>
         </Card>
 
         <Card padding="md">
           <span className="field-label">Cuota Tributaria IVA Neta</span>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#2D5A00]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0047FF]">
             {formatCurrency(netVatPayableUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
             {formatCurrency(netVatPayableUsd * exchangeRate, "VES")} a BCV
           </p>
         </Card>
@@ -233,7 +233,7 @@ export default function GestionFiscalPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#B45309]">
             {formatCurrency(igtfUsd)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
             {formatCurrency(igtfUsd * exchangeRate, "VES")}
           </p>
         </Card>
@@ -322,7 +322,7 @@ export default function GestionFiscalPage() {
           <TableBody>
             {retentions.map((r) => (
               <TableRow key={r.id}>
-                <TableCell className="font-mono text-xs font-bold text-[#2D5A00]">
+                <TableCell className="font-mono text-xs font-bold text-[#0047FF]">
                   {r.voucherNumber}
                 </TableCell>
                 <TableCell>
@@ -341,7 +341,7 @@ export default function GestionFiscalPage() {
                     {r.rif}
                   </p>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-[#4B5550]">
+                <TableCell className="font-mono text-xs text-[#475569]">
                   {r.periodMonth}
                 </TableCell>
                 <TableCell numeric className="font-mono tabular-nums">

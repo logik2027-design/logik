@@ -197,7 +197,7 @@ export default function ContabilidadPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Contabilidad y Tesorería · LogiK</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
+          <p className="mt-1 text-sm text-[#475569]">
             Libro Diario por partida doble, tesorería multi-moneda y registro
             contable de equipos recibidos como Parte de Pago (Trade-in).
           </p>
@@ -231,17 +231,17 @@ export default function ContabilidadPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {formatCurrency(Math.max(0, liveTreasuryUsd))}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
             {formatCurrency(Math.max(0, liveTreasuryUsd) * exchangeRate, "VES")}
           </p>
         </Card>
 
         <Card padding="md">
           <span className="field-label">Activo Trade-in (Cuenta 1.1.04)</span>
-          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#2D5A00]">
+          <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#0047FF]">
             {formatCurrency(Math.max(0, tradeInAssetUsd))}
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             Equipos recibidos como parte de pago
           </p>
         </Card>
@@ -251,7 +251,7 @@ export default function ContabilidadPage() {
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#090D0B]">
             {formatCurrency(totalDebit)}
           </p>
-          <p className="mt-1 font-mono text-xs tabular-nums text-[#4B5550]">
+          <p className="mt-1 font-mono text-xs tabular-nums text-[#475569]">
             Créditos: {formatCurrency(totalCredit)}
           </p>
         </Card>
@@ -259,12 +259,12 @@ export default function ContabilidadPage() {
         <Card padding="md">
           <div className="flex items-center justify-between">
             <span className="field-label">Cuadre Partida Doble</span>
-            <Landmark className="h-4 w-4 text-[#2D5A00]" />
+            <Landmark className="h-4 w-4 text-[#0047FF]" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#047857]">
             {Math.abs(totalDebit - totalCredit) < 0.01 ? "$0.00 OK" : "Revisar"}
           </p>
-          <p className="mt-1 text-xs text-[#4B5550]">
+          <p className="mt-1 text-xs text-[#475569]">
             {entries.length} líneas contables registradas
           </p>
         </Card>
@@ -361,7 +361,7 @@ export default function ContabilidadPage() {
 
       {/* Filtros + Tabla Libro Diario */}
       <div className="space-y-3">
-        <div className="inline-flex flex-wrap rounded-xl border border-[#DCE1DD] bg-white p-1">
+        <div className="inline-flex flex-wrap rounded-xl border border-[#E2E8F0] bg-white p-1">
           {(
             [
               "TODOS",
@@ -380,7 +380,7 @@ export default function ContabilidadPage() {
                 "rounded-lg px-3 py-1.5 text-xs font-semibold transition-all",
                 filterType === t
                   ? "bg-[#090D0B] text-white"
-                  : "text-[#4B5550] hover:text-[#090D0B]"
+                  : "text-[#475569] hover:text-[#090D0B]"
               )}
             >
               {t}
@@ -404,7 +404,7 @@ export default function ContabilidadPage() {
               {filtered.map((row) => (
                 <TableRow key={row.id}>
                   <TableCell>
-                    <p className="font-mono text-xs font-bold text-[#2D5A00]">
+                    <p className="font-mono text-xs font-bold text-[#0047FF]">
                       {row.entryNumber}
                     </p>
                     <p className="font-mono text-[10px] text-[#64748B]">
@@ -429,7 +429,7 @@ export default function ContabilidadPage() {
                     <span className="font-mono text-xs font-semibold text-[#090D0B]">
                       {row.accountCode}
                     </span>{" "}
-                    <span className="text-xs text-[#4B5550]">
+                    <span className="text-xs text-[#475569]">
                       {row.accountName}
                     </span>
                   </TableCell>

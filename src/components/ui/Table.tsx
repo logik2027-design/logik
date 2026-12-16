@@ -8,7 +8,7 @@ export const TableContainer = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-2xl border border-[#DCE1DD] bg-white overflow-hidden shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.07)]",
+      "rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-[0_1px_2px_rgba(10,10,10,0.04),0_4px_16px_-4px_rgba(15,23,42,0.07)]",
       className
     )}
     {...props}
@@ -37,7 +37,7 @@ export const TableHeader = React.forwardRef<
   <thead
     ref={ref}
     className={cn(
-      "bg-[#F8FAFC] border-b border-[#DCE1DD] text-[11px] font-semibold uppercase tracking-wider text-[#4B5550]",
+      "bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wider text-[#475569]",
       className
     )}
     {...props}

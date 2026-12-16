@@ -170,7 +170,7 @@ export default function ClientesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Clientes · LogiK</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
+          <p className="mt-1 text-sm text-[#475569]">
             Directorio consolidado de compras, equipos registrados por S/N y
             órdenes de servicio técnico.
           </p>
@@ -213,8 +213,8 @@ export default function ClientesPage() {
                 className={cn(
                   "w-full text-left rounded-2xl border p-4 transition-all",
                   isSelected
-                    ? "border-[#B6FF00] bg-white shadow-[0_2px_12px_rgba(182, 255, 0,0.08)]"
-                    : "border-[#DCE1DD] bg-white hover:border-[#B6FF00]/40"
+                    ? "border-[#0047FF] bg-white shadow-[0_2px_12px_rgba(0, 71, 255,0.08)]"
+                    : "border-[#E2E8F0] bg-white hover:border-[#0047FF]/40"
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -222,7 +222,7 @@ export default function ClientesPage() {
                     <p className="font-display text-sm font-bold text-[#090D0B] truncate">
                       {customer.name}
                     </p>
-                    <p className="font-mono text-[11px] text-[#4B5550] mt-0.5">
+                    <p className="font-mono text-[11px] text-[#475569] mt-0.5">
                       {customer.idNumber} · {customer.phone}
                     </p>
                   </div>
@@ -231,12 +231,12 @@ export default function ClientesPage() {
                   </span>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#4B5550]">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#ECEFED] px-2 py-0.5 font-mono">
-                    <ShoppingBag className="h-3 w-3 text-[#2D5A00]" />
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#475569]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#F1F5F9] px-2 py-0.5 font-mono">
+                    <ShoppingBag className="h-3 w-3 text-[#0047FF]" />
                     {customer.purchases.length} compras
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#ECEFED] px-2 py-0.5 font-mono">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#F1F5F9] px-2 py-0.5 font-mono">
                     <Wrench className="h-3 w-3 text-[#090D0B]" />
                     {customer.workshopOrders.length} taller
                   </span>
@@ -250,10 +250,10 @@ export default function ClientesPage() {
         <div className="lg:col-span-7">
           {activeCustomer ? (
             <Card padding="lg" className="space-y-6">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[#ECEFED] pb-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[#F1F5F9] pb-4">
                 <div>
                   <h2 className="text-xl">{activeCustomer.name}</h2>
-                  <p className="font-mono text-xs text-[#4B5550] mt-1">
+                  <p className="font-mono text-xs text-[#475569] mt-1">
                     {activeCustomer.idNumber} · {activeCustomer.email}
                   </p>
                 </div>
@@ -275,7 +275,7 @@ export default function ClientesPage() {
                   Equipos Registrados por Serial (S/N)
                 </span>
                 {activeCustomer.devices.length === 0 ? (
-                  <p className="text-xs text-[#828D87]">
+                  <p className="text-xs text-[#94A3B8]">
                     Sin equipos vinculados en taller todavía.
                   </p>
                 ) : (
@@ -283,17 +283,17 @@ export default function ClientesPage() {
                     {activeCustomer.devices.map((dev) => (
                       <div
                         key={dev.serial}
-                        className="flex items-center justify-between rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-3"
+                        className="flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-3"
                       >
                         <div className="min-w-0">
                           <p className="text-xs font-semibold text-[#090D0B] truncate">
                             {dev.model}
                           </p>
-                          <p className="font-mono text-[11px] text-[#2D5A00]">
+                          <p className="font-mono text-[11px] text-[#0047FF]">
                             S/N {dev.serial}
                           </p>
                         </div>
-                        <Laptop className="h-4 w-4 text-[#4B5550] shrink-0" />
+                        <Laptop className="h-4 w-4 text-[#475569] shrink-0" />
                       </div>
                     ))}
                   </div>
@@ -306,7 +306,7 @@ export default function ClientesPage() {
                   Historial de Servicio Técnico
                 </span>
                 {activeCustomer.workshopOrders.length === 0 ? (
-                  <p className="text-xs text-[#828D87]">
+                  <p className="text-xs text-[#94A3B8]">
                     No registra órdenes de taller.
                   </p>
                 ) : (
@@ -315,10 +315,10 @@ export default function ClientesPage() {
                       <Link
                         key={ord.id}
                         href={`/taller/${ord.id}`}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#DCE1DD] p-3 hover:border-[#B6FF00]/40 transition-colors"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] p-3 hover:border-[#0047FF]/40 transition-colors"
                       >
                         <div>
-                          <span className="font-mono text-xs font-semibold text-[#2D5A00]">
+                          <span className="font-mono text-xs font-semibold text-[#0047FF]">
                             {ord.folio}
                           </span>
                           <p className="text-xs font-semibold text-[#090D0B]">
@@ -327,7 +327,7 @@ export default function ClientesPage() {
                         </div>
                         <div className="flex items-center gap-2">
                           <ServiceOrderStatusBadge status={ord.status} />
-                          <ExternalLink className="h-3.5 w-3.5 text-[#828D87]" />
+                          <ExternalLink className="h-3.5 w-3.5 text-[#94A3B8]" />
                         </div>
                       </Link>
                     ))}
@@ -337,7 +337,7 @@ export default function ClientesPage() {
 
               {/* Equipos entregados como Parte de Pago (Trade-in) */}
               {activeCustomer.tradeIns.length > 0 && (
-                <div className="space-y-2.5 border-t border-[#ECEFED] pt-4">
+                <div className="space-y-2.5 border-t border-[#F1F5F9] pt-4">
                   <div className="flex items-center justify-between">
                     <span className="field-label">
                       Equipos Recibidos en Parte de Pago (Trade-in)
@@ -350,17 +350,17 @@ export default function ClientesPage() {
                     {activeCustomer.tradeIns.map((ti, idx) => (
                       <div
                         key={`${ti.invoice}-${idx}`}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[#B6FF00]/20 bg-[#F2FFD6]/40 px-3.5 py-2.5 text-xs"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#0047FF]/20 bg-[#EBF1FF]/40 px-3.5 py-2.5 text-xs"
                       >
                         <div>
                           <p className="font-semibold text-[#090D0B]">
                             {ti.model}
                           </p>
-                          <p className="font-mono text-[10.5px] text-[#4B5550]">
+                          <p className="font-mono text-[10.5px] text-[#475569]">
                             S/N {ti.serial} · Aplicado en {ti.invoice} ({ti.date})
                           </p>
                         </div>
-                        <span className="font-mono font-bold tabular-nums text-[#2D5A00]">
+                        <span className="font-mono font-bold tabular-nums text-[#0047FF]">
                           -{formatCurrency(ti.amountUsd)}
                         </span>
                       </div>
@@ -370,7 +370,7 @@ export default function ClientesPage() {
               )}
 
               {/* Compras */}
-              <div className="space-y-2.5 border-t border-[#ECEFED] pt-4">
+              <div className="space-y-2.5 border-t border-[#F1F5F9] pt-4">
                 <div className="flex items-center justify-between">
                   <span className="field-label">Historial de Compras</span>
                   <span className="font-mono text-sm font-semibold tabular-nums text-[#090D0B]">
@@ -378,11 +378,11 @@ export default function ClientesPage() {
                   </span>
                 </div>
                 {activeCustomer.purchases.length === 0 ? (
-                  <p className="text-xs text-[#828D87]">
+                  <p className="text-xs text-[#94A3B8]">
                     Sin compras facturadas aún.
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#ECEFED] rounded-xl border border-[#DCE1DD] overflow-hidden">
+                  <div className="divide-y divide-[#F1F5F9] rounded-xl border border-[#E2E8F0] overflow-hidden">
                     {activeCustomer.purchases.map((p) => (
                       <div
                         key={p.invoice}
@@ -392,7 +392,7 @@ export default function ClientesPage() {
                           <span className="font-mono font-semibold text-[#090D0B]">
                             {p.invoice}
                           </span>
-                          <span className="text-[#828D87] ml-2">
+                          <span className="text-[#94A3B8] ml-2">
                             {p.date} · {p.method}
                           </span>
                         </div>

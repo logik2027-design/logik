@@ -230,7 +230,7 @@ export default function GarantiasPage() {
   if (printingRecord) {
     return (
       <div className="space-y-4 print:space-y-0">
-        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE1DD] bg-white px-5 py-3.5 shadow-sm">
+        <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3.5 shadow-sm">
           <Button
             variant="secondary"
             size="sm"
@@ -249,7 +249,7 @@ export default function GarantiasPage() {
           </Button>
         </div>
 
-        <div className="rounded-2xl border border-[#DCE1DD] bg-[#ECEFED] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-8 overflow-x-auto print:border-0 print:bg-white print:p-0 print:overflow-visible">
           <div className="mx-auto w-fit print:w-auto">
             <WarrantyCertificatePrint
               paperSize="A4"
@@ -310,7 +310,7 @@ export default function GarantiasPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1>Garantías · LogiK</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
+          <p className="mt-1 text-sm text-[#475569]">
             Control de vigencias por serial S/N, recepción de reclamos y
             certificados foliados emitidos.
           </p>
@@ -346,7 +346,7 @@ export default function GarantiasPage() {
         </Card>
         <Card padding="md">
           <span className="field-label">En Reclamo / Taller</span>
-          <p className="kpi-amount mt-2 text-[#2D5A00]">
+          <p className="kpi-amount mt-2 text-[#0047FF]">
             {records.filter((r) => r.status === "En Reclamo").length}
           </p>
         </Card>
@@ -382,10 +382,10 @@ export default function GarantiasPage() {
             {filtered.map((rec) => (
               <TableRow key={rec.id}>
                 <TableCell>
-                  <p className="font-mono text-xs font-semibold text-[#2D5A00]">
+                  <p className="font-mono text-xs font-semibold text-[#0047FF]">
                     {rec.folio}
                   </p>
-                  <p className="font-mono text-[10px] text-[#828D87]">
+                  <p className="font-mono text-[10px] text-[#94A3B8]">
                     {rec.invoiceNumber}
                   </p>
                 </TableCell>
@@ -393,7 +393,7 @@ export default function GarantiasPage() {
                   <p className="font-semibold text-[#090D0B] text-xs">
                     {rec.customerName}
                   </p>
-                  <p className="font-mono text-[10px] text-[#4B5550]">
+                  <p className="font-mono text-[10px] text-[#475569]">
                     {rec.customerId}
                   </p>
                 </TableCell>
@@ -401,11 +401,11 @@ export default function GarantiasPage() {
                   <p className="truncate text-xs font-medium text-[#090D0B]">
                     {rec.coveredItem}
                   </p>
-                  <p className="font-mono text-[10px] text-[#4B5550]">
+                  <p className="font-mono text-[10px] text-[#475569]">
                     S/N {rec.serial}
                   </p>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-[#4B5550] whitespace-nowrap">
+                <TableCell className="font-mono text-xs text-[#475569] whitespace-nowrap">
                   <p className="text-[#090D0B] font-semibold">
                     Hasta {rec.expirationDate}
                   </p>
@@ -448,16 +448,16 @@ export default function GarantiasPage() {
       {/* Modal Emitir Certificado */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-lg rounded-2xl border border-[#DCE1DD] bg-white shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#DCE1DD] px-6 py-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#2D5A00]" />
+                <ShieldCheck className="h-5 w-5 text-[#0047FF]" />
                 <h2>Emitir Certificado de Garantía</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#4B5550] hover:bg-[#ECEFED]"
+                className="rounded-lg p-1.5 text-[#475569] hover:bg-[#F1F5F9]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -504,14 +504,14 @@ export default function GarantiasPage() {
                   <select
                     value={durationLabel}
                     onChange={(e) => setDurationLabel(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-xs text-[#090D0B] focus:border-[#0047FF] focus:outline-none"
                   >
                     <option value="6 Meses (180 Días)">6 Meses</option>
                     <option value="90 Días">90 Días (Taller)</option>
                   </select>
                 </div>
               </div>
-              <div className="flex justify-end gap-2.5 border-t border-[#ECEFED] pt-4">
+              <div className="flex justify-end gap-2.5 border-t border-[#F1F5F9] pt-4">
                 <Button
                   variant="secondary"
                   shape="pill"

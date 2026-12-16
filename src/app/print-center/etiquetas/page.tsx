@@ -72,27 +72,27 @@ export default function EtiquetasPrintPage() {
   return (
     <div className="space-y-6 print:space-y-0">
       {/* Toolbar (oculta al imprimir) */}
-      <div className="print:hidden rounded-2xl border border-[#DCE1DD] bg-white p-5 space-y-4">
+      <div className="print:hidden rounded-2xl border border-[#E2E8F0] bg-white p-5 space-y-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <Link
                 href="/print-center"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2D5A00] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0047FF] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Centro de Impresión
               </Link>
             </div>
             <h1>Etiquetas Térmicas y A4 · SKU / S/N</h1>
-            <p className="mt-0.5 text-sm text-[#4B5550]">
+            <p className="mt-0.5 text-sm text-[#475569]">
               Imprime etiquetas oficiales LogiK con código de barras, serial,
               grado estético y precios Divisas / Regular.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] p-1">
+            <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] p-1">
               <button
                 type="button"
                 onClick={() => setLabelMode("A4_GRID")}
@@ -100,7 +100,7 @@ export default function EtiquetasPrintPage() {
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold",
                   labelMode === "A4_GRID"
                     ? "bg-[#090D0B] text-white"
-                    : "text-[#4B5550]"
+                    : "text-[#475569]"
                 )}
               >
                 Hoja A4 (Grilla 2×N)
@@ -112,19 +112,19 @@ export default function EtiquetasPrintPage() {
                   "rounded-lg px-3 py-1.5 font-mono text-xs font-semibold",
                   labelMode === "THERMAL_58x40"
                     ? "bg-[#090D0B] text-white"
-                    : "text-[#4B5550]"
+                    : "text-[#475569]"
                 )}
               >
                 Térmica 58×40mm
               </button>
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#DCE1DD] bg-[#F7F8F7] px-3 py-2 text-xs font-semibold text-[#090D0B]">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F6F8FB] px-3 py-2 text-xs font-semibold text-[#090D0B]">
               <input
                 type="checkbox"
                 checked={showPrice}
                 onChange={(e) => setShowPrice(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#B6FF00]"
+                className="h-3.5 w-3.5 accent-[#0047FF]"
               />
               Mostrar precios
             </label>
@@ -142,7 +142,7 @@ export default function EtiquetasPrintPage() {
         </div>
 
         {/* Selector rápido de productos */}
-        <div className="flex flex-wrap gap-2 border-t border-[#ECEFED] pt-3">
+        <div className="flex flex-wrap gap-2 border-t border-[#F1F5F9] pt-3">
           {physicalProducts.map((p) => {
             const active = selectedIds.includes(p.id);
             return (
@@ -153,8 +153,8 @@ export default function EtiquetasPrintPage() {
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all",
                   active
-                    ? "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00]"
-                    : "border-[#DCE1DD] bg-white text-[#4B5550]"
+                    ? "border-[#0047FF] bg-[#EBF1FF] text-[#0047FF]"
+                    : "border-[#E2E8F0] bg-white text-[#475569]"
                 )}
               >
                 <Tag className="h-3 w-3" />
@@ -166,7 +166,7 @@ export default function EtiquetasPrintPage() {
       </div>
 
       {/* Lienzo imprimible */}
-      <div className="rounded-2xl border border-[#DCE1DD] bg-[#ECEFED] p-6 print:rounded-none print:border-0 print:bg-white print:p-0">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-[#F1F5F9] p-6 print:rounded-none print:border-0 print:bg-white print:p-0">
         <div
           className={cn(
             "mx-auto bg-white p-6 shadow-sm print:shadow-none print:p-0",
@@ -186,9 +186,9 @@ export default function EtiquetasPrintPage() {
                 key={p.id}
                 className="print-avoid-break rounded-xl border border-[#090D0B] bg-white p-3 space-y-1.5"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-[#DCE1DD] pb-1.5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-1.5">
                   <LogikLogo theme="light" size="sm" />
-                  <span className="rounded border border-[#B6FF00] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#2D5A00]">
+                  <span className="rounded border border-[#0047FF] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#0047FF]">
                     {p.grade || p.category}
                   </span>
                 </div>
@@ -206,7 +206,7 @@ export default function EtiquetasPrintPage() {
                 </div>
 
                 {showPrice && (
-                  <div className="flex items-baseline justify-between border-t border-[#DCE1DD] pt-1.5 font-mono tabular-nums">
+                  <div className="flex items-baseline justify-between border-t border-[#E2E8F0] pt-1.5 font-mono tabular-nums">
                     <div>
                       <span className="block text-[8px] uppercase text-[#64748B]">
                         Divisas Promo
@@ -216,10 +216,10 @@ export default function EtiquetasPrintPage() {
                       </strong>
                     </div>
                     <div className="text-right">
-                      <span className="block text-[8px] uppercase text-[#2D5A00]">
+                      <span className="block text-[8px] uppercase text-[#0047FF]">
                         Regular (+{regularSurchargePct}%)
                       </span>
-                      <strong className="text-xs font-bold text-[#2D5A00]">
+                      <strong className="text-xs font-bold text-[#0047FF]">
                         {formatCurrency(regularUsd)}
                       </strong>
                     </div>

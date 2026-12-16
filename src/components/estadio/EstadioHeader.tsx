@@ -86,17 +86,17 @@ export function EstadioHeader({
       {/* Top Broadcast Bar */}
       <div
         className={cn(
-          "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between rounded-2xl border bg-[#121815] px-5 py-3 transition-colors duration-500",
+          "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between rounded-2xl border bg-[#12171A] px-5 py-3 transition-colors duration-500",
           goalReached
             ? "border-[#10B981]/60 shadow-[0_0_24px_rgba(16,185,129,0.12)]"
-            : "border-[#222B26]"
+            : "border-[#1F2933]"
         )}
       >
         {/* Left: Logo + EN VIVO + Clock */}
         <div className="flex items-center gap-4 shrink-0">
           <LogikLogo theme="dark" size="md" />
 
-          <div className="h-7 w-px bg-[#222B26] hidden sm:block" />
+          <div className="h-7 w-px bg-[#1F2933] hidden sm:block" />
 
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#10B981]">
@@ -107,7 +107,7 @@ export function EstadioHeader({
               EN VIVO
             </span>
 
-            <span className="font-mono text-sm font-semibold tabular-nums text-[#828D87]">
+            <span className="font-mono text-sm font-semibold tabular-nums text-[#94A3B8]">
               {clock}
             </span>
           </div>
@@ -117,7 +117,7 @@ export function EstadioHeader({
         <div className="flex-1 lg:max-w-3xl space-y-1.5">
           <div className="flex items-baseline justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-[#828D87]">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
                 Meta Global del Día
               </span>
               {goalReached && (
@@ -130,7 +130,7 @@ export function EstadioHeader({
             <div className="flex items-baseline gap-3">
               <span className="font-mono text-xl xl:text-2xl font-extrabold tabular-nums text-white">
                 {formatUsdCompact(animatedTotal)}
-                <span className="text-sm font-medium text-[#828D87]">
+                <span className="text-sm font-medium text-[#94A3B8]">
                   {" "}
                   / {formatUsdCompact(goalUsd)}
                 </span>
@@ -138,7 +138,7 @@ export function EstadioHeader({
               <span
                 className={cn(
                   "font-mono text-lg xl:text-xl font-extrabold tabular-nums",
-                  goalReached ? "text-[#10B981]" : "text-[#B6FF00]"
+                  goalReached ? "text-[#10B981]" : "text-[#38BDF8]"
                 )}
               >
                 {rawPct.toFixed(1)}%
@@ -146,17 +146,19 @@ export function EstadioHeader({
             </div>
           </div>
 
-          {/* Progress bar with continuous shimmer */}
+          {/* Progress bar with continuous shimmer (#0047FF -> #38BDF8) */}
           <div
             className={cn(
-              "relative h-5 w-full overflow-hidden rounded-full bg-[#222B26] border",
-              goalReached ? "border-[#10B981]/50" : "border-[#222B26]"
+              "relative h-5 w-full overflow-hidden rounded-full bg-[#1F2933] border",
+              goalReached ? "border-[#10B981]/50" : "border-[#1F2933]"
             )}
           >
             <div
               className={cn(
                 "relative h-full rounded-full transition-all duration-700 ease-out overflow-hidden",
-                goalReached ? "bg-[#10B981]" : "bg-[#B6FF00]"
+                goalReached
+                  ? "bg-[#10B981]"
+                  : "bg-gradient-to-r from-[#0047FF] to-[#38BDF8]"
               )}
               style={{ width: `${barWidth}%` }}
             >
@@ -171,7 +173,7 @@ export function EstadioHeader({
       </div>
 
       {/* Continuous Marquee Tape */}
-      <div className="relative overflow-hidden rounded-xl border border-[#222B26] bg-[#121815] py-2">
+      <div className="relative overflow-hidden rounded-xl border border-[#1F2933] bg-[#12171A] py-2">
         <div className="animate-logik-marquee flex items-center">
           {[0, 1].map((dupIndex) => (
             <div
@@ -186,26 +188,26 @@ export function EstadioHeader({
                     key={`${dupIndex}-${ev.id}`}
                     className="inline-flex items-center gap-2 px-5 text-xs whitespace-nowrap"
                   >
-                    <span className="font-mono text-[#828D87] tabular-nums">
+                    <span className="font-mono text-[#94A3B8] tabular-nums">
                       {ev.time}
                     </span>
                     <span className="font-semibold text-white">
                       {ev.advisorName}
                     </span>
-                    <span className="text-[#4B5550]">·</span>
+                    <span className="text-[#475569]">·</span>
                     <span className="text-[#CBD5E1]">{ev.itemLabel}</span>
-                    <span className="text-[#4B5550]">·</span>
+                    <span className="text-[#475569]">·</span>
                     <span className="font-mono font-bold tabular-nums text-white">
                       ${ev.amountUsd}
                     </span>
-                    <span className="text-[#4B5550]">·</span>
+                    <span className="text-[#475569]">·</span>
                     <span
                       className="font-mono text-[11px] font-semibold"
                       style={{ color: pm.color }}
                     >
                       {ev.paymentMethod}
                     </span>
-                    <span className="ml-3 text-[#B6FF00] font-bold">•</span>
+                    <span className="ml-3 text-[#0047FF] font-bold">•</span>
                   </span>
                 );
               })}

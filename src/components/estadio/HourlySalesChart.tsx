@@ -25,12 +25,12 @@ export function HourlySalesChart({
   )?.hour;
 
   return (
-    <section className="rounded-2xl border border-[#222B26] bg-[#121815] p-4 xl:p-5 flex flex-col justify-between min-h-0">
+    <section className="rounded-2xl border border-[#1F2933] bg-[#12171A] p-4 xl:p-5 flex flex-col justify-between min-h-0">
       <div className="flex items-center justify-between gap-2 mb-3">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#828D87]">
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
           Ritmo por Hora (9AM – 7PM)
         </span>
-        <span className="font-mono text-[11px] text-[#828D87] tabular-nums">
+        <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
           Pico: <strong className="text-white">{fmtShort(maxVal)}</strong>
         </span>
       </div>
@@ -56,7 +56,7 @@ export function HourlySalesChart({
                   bucket.totalUsd > 0
                     ? isHighlighted
                       ? "text-white font-semibold"
-                      : "text-[#828D87]"
+                      : "text-[#94A3B8]"
                     : "opacity-0"
                 )}
               >
@@ -68,12 +68,12 @@ export function HourlySalesChart({
                   className={cn(
                     "w-full max-w-[26px] rounded-t-md transition-all duration-500 ease-out",
                     bucket.totalUsd === 0
-                      ? "bg-[#222B26]/60"
+                      ? "bg-[#1F2933]/60"
                       : isHighlighted
-                      ? "bg-[#B6FF00]"
-                      : "bg-[#222B26] hover:bg-[#334155]",
+                      ? "bg-[#0047FF]"
+                      : "bg-[#1F2933] hover:bg-[#334155]",
                     isPulsing &&
-                      "shadow-[0_0_20px_rgba(182, 255, 0,0.85)] ring-1 ring-white/50"
+                      "shadow-[0_0_20px_rgba(0, 71, 255,0.85)] ring-1 ring-white/50"
                   )}
                   style={{ height: `${heightPct}%` }}
                 />
@@ -82,7 +82,7 @@ export function HourlySalesChart({
               <span
                 className={cn(
                   "font-mono text-[10px] tabular-nums",
-                  isHighlighted ? "text-[#B6FF00] font-bold" : "text-[#828D87]"
+                  isHighlighted ? "text-[#0047FF] font-bold" : "text-[#94A3B8]"
                 )}
               >
                 {bucket.label}

@@ -51,7 +51,7 @@ export function ServiceProgressStepper({
                 aria-hidden="true"
                 className={cn(
                   "hidden md:block absolute top-3.5 left-9 right-2 h-[1.5px]",
-                  isCompleted ? "bg-[#B6FF00]" : "bg-[#DCE1DD]"
+                  isCompleted ? "bg-[#0047FF]" : "bg-[#E2E8F0]"
                 )}
               />
             )}
@@ -62,7 +62,7 @@ export function ServiceProgressStepper({
                 aria-hidden="true"
                 className={cn(
                   "md:hidden absolute left-3.5 top-8 -bottom-4 w-[1.5px]",
-                  isCompleted ? "bg-[#B6FF00]" : "bg-[#DCE1DD]"
+                  isCompleted ? "bg-[#0047FF]" : "bg-[#E2E8F0]"
                 )}
               />
             )}
@@ -72,11 +72,11 @@ export function ServiceProgressStepper({
               className={cn(
                 "relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold tabular-nums transition-colors",
                 isCompleted &&
-                  "border-[#B6FF00] bg-[#B6FF00] text-[#090D0B] font-bold",
+                  "border-[#0047FF] bg-[#0047FF] text-white font-semibold",
                 isActive &&
-                  "border-[#B6FF00] bg-[#F2FFD6] text-[#2D5A00] ring-4 ring-[#B6FF00]/10",
+                  "border-[#0047FF] bg-[#EBF1FF] text-[#0047FF] ring-4 ring-[#0047FF]/10",
                 !isReached &&
-                  "border-[#DCE1DD] bg-white text-[#828D87]"
+                  "border-[#E2E8F0] bg-white text-[#94A3B8]"
               )}
             >
               {isCompleted ? (
@@ -92,7 +92,7 @@ export function ServiceProgressStepper({
                 <span
                   className={cn(
                     "font-mono text-[11px] font-semibold tabular-nums",
-                    isReached ? "text-[#2D5A00]" : "text-[#828D87]"
+                    isReached ? "text-[#0047FF]" : "text-[#94A3B8]"
                   )}
                 >
                   {step.code}
@@ -100,14 +100,14 @@ export function ServiceProgressStepper({
                 <p
                   className={cn(
                     "text-xs font-semibold tracking-tight",
-                    isReached ? "text-[#090D0B]" : "text-[#828D87]"
+                    isReached ? "text-[#090D0B]" : "text-[#94A3B8]"
                   )}
                 >
                   {step.title}
                 </p>
               </div>
               {step.detail && (
-                <p className="mt-0.5 text-[11px] text-[#4B5550]">
+                <p className="mt-0.5 text-[11px] text-[#475569]">
                   {step.detail}
                 </p>
               )}

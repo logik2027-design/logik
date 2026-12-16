@@ -128,35 +128,35 @@ export function NotificationBell() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Notificaciones y alertas operativas"
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DCE1DD] bg-white text-[#090D0B] hover:border-[#B6FF00]/40 hover:text-[#2D5A00] transition-colors"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#090D0B] hover:border-[#0047FF]/40 hover:text-[#0047FF] transition-colors"
       >
         <Bell className="h-4 w-4" />
         {alerts.length > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#B6FF00] px-1 font-mono text-[10px] font-bold text-[#090D0B] font-bold">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0047FF] px-1 font-mono text-[10px] font-bold text-white font-semibold">
             {alerts.length}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-2xl border border-[#DCE1DD] bg-white shadow-2xl overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#ECEFED] px-4 py-3">
+        <div className="absolute right-0 top-full z-40 mt-2 w-80 sm:w-96 rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[#F1F5F9] px-4 py-3">
             <span className="font-display text-xs font-bold uppercase tracking-wider text-[#090D0B]">
               Alertas Operativas · LogiK
             </span>
-            <span className="font-mono text-[11px] font-semibold text-[#2D5A00]">
+            <span className="font-mono text-[11px] font-semibold text-[#0047FF]">
               {alerts.length} activas
             </span>
           </div>
 
-          <div className="max-h-80 divide-y divide-[#ECEFED] overflow-y-auto">
+          <div className="max-h-80 divide-y divide-[#F1F5F9] overflow-y-auto">
             {alerts.length === 0 ? (
               <div className="p-6 text-center space-y-1.5">
                 <CheckCircle2 className="mx-auto h-5 w-5 text-[#047857]" />
                 <p className="text-xs font-semibold text-[#090D0B]">
                   Operación al día
                 </p>
-                <p className="text-[11px] text-[#4B5550]">
+                <p className="text-[11px] text-[#475569]">
                   No hay alertas críticas pendientes.
                 </p>
               </div>
@@ -166,14 +166,14 @@ export function NotificationBell() {
                   key={al.id}
                   href={al.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-start gap-3 px-4 py-3 hover:bg-[#F7F8F7] transition-colors"
+                  className="flex items-start gap-3 px-4 py-3 hover:bg-[#F6F8FB] transition-colors"
                 >
                   <span
                     className={cn(
                       "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg",
                       al.tone === "danger" && "bg-[#FFF1F2] text-[#BE123C]",
                       al.tone === "warning" && "bg-[#FFFBEB] text-[#B45309]",
-                      al.tone === "info" && "bg-[#F2FFD6] text-[#2D5A00]"
+                      al.tone === "info" && "bg-[#EBF1FF] text-[#0047FF]"
                     )}
                   >
                     {al.id.startsWith("taller") ? (
@@ -188,7 +188,7 @@ export function NotificationBell() {
                     <p className="text-xs font-semibold text-[#090D0B]">
                       {al.title}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#4B5550] line-clamp-2">
+                    <p className="mt-0.5 text-[11px] text-[#475569] line-clamp-2">
                       {al.detail}
                     </p>
                   </div>

@@ -106,7 +106,7 @@ export default function RepuestosPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1>Accesorios y Repuestos</h1>
-          <p className="mt-1 text-sm text-[#4B5550]">
+          <p className="mt-1 text-sm text-[#475569]">
             Control de stock mínimo para SSD NVMe, RAM, cargadores, pantallas e
             insumos de taller.
           </p>
@@ -173,8 +173,8 @@ export default function RepuestosPage() {
                 className={cn(
                   "rounded-full px-3 py-1.5 text-xs font-semibold transition-colors",
                   catFilter === cat
-                    ? "bg-[#F2FFD6] text-[#2D5A00] border border-[#C6EB73]"
-                    : "bg-[#ECEFED] text-[#4B5550] border border-transparent hover:bg-slate-200/70"
+                    ? "bg-[#EBF1FF] text-[#0047FF] border border-[#BFDBFE]"
+                    : "bg-[#F1F5F9] text-[#475569] border border-transparent hover:bg-slate-200/70"
                 )}
               >
                 {cat}
@@ -210,13 +210,13 @@ export default function RepuestosPage() {
                   <TableCell className="font-semibold text-[#090D0B]">
                     {item.name}
                   </TableCell>
-                  <TableCell className="text-xs text-[#4B5550]">
+                  <TableCell className="text-xs text-[#475569]">
                     {item.category}
                   </TableCell>
                   <TableCell>
                     <Badge variant={info.variant}>{info.label}</Badge>
                   </TableCell>
-                  <TableCell numeric className="text-[#828D87]">
+                  <TableCell numeric className="text-[#94A3B8]">
                     {item.minStock}
                   </TableCell>
                   <TableCell numeric>
@@ -224,7 +224,7 @@ export default function RepuestosPage() {
                       <button
                         type="button"
                         onClick={() => adjustStock(item.id, -1)}
-                        className="flex h-6 w-6 items-center justify-center rounded border border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#B6FF00]/40"
+                        className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0047FF]/40"
                       >
                         <Minus className="h-3 w-3" />
                       </button>
@@ -234,14 +234,14 @@ export default function RepuestosPage() {
                       <button
                         type="button"
                         onClick={() => adjustStock(item.id, 1)}
-                        className="flex h-6 w-6 items-center justify-center rounded border border-[#DCE1DD] bg-white text-[#4B5550] hover:border-[#B6FF00]/40"
+                        className="flex h-6 w-6 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0047FF]/40"
                       >
                         <Plus className="h-3 w-3" />
                       </button>
                     </div>
                   </TableCell>
                   <TableCell numeric>{formatCurrency(item.priceUsd)}</TableCell>
-                  <TableCell numeric className="text-[#4B5550]">
+                  <TableCell numeric className="text-[#475569]">
                     {formatCurrency(item.priceUsd * exchangeRate, "VES")}
                   </TableCell>
                 </TableRow>
@@ -254,13 +254,13 @@ export default function RepuestosPage() {
       {/* Modal Nuevo Repuesto */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-lg rounded-2xl border border-[#DCE1DD] bg-white shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#DCE1DD] px-6 py-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4">
               <h2>Nuevo Repuesto / Accesorio</h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#4B5550] hover:bg-[#ECEFED]"
+                className="rounded-lg p-1.5 text-[#475569] hover:bg-[#F1F5F9]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -281,7 +281,7 @@ export default function RepuestosPage() {
                     onChange={(e) =>
                       setCategory(e.target.value as Product["category"])
                     }
-                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#090D0B] focus:border-[#B6FF00] focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-2.5 text-sm text-[#090D0B] focus:border-[#0047FF] focus:outline-none"
                   >
                     {SPARE_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -323,7 +323,7 @@ export default function RepuestosPage() {
                   onChange={(e) => setMinStock(e.target.value)}
                 />
               </div>
-              <div className="flex justify-end gap-2.5 border-t border-[#ECEFED] pt-4">
+              <div className="flex justify-end gap-2.5 border-t border-[#F1F5F9] pt-4">
                 <Button
                   variant="secondary"
                   shape="pill"
