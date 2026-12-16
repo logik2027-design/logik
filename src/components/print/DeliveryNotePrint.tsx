@@ -22,6 +22,7 @@ export interface DeliveryNotePrintData {
   issuedAt: string;
   customerName: string;
   customerDoc?: string;
+  customerAddress?: string;
   customerPhone?: string;
   advisorName?: string;
   modality: PriceModality;
@@ -74,6 +75,12 @@ export function DeliveryNotePrint({
               <p className="text-[#475569]">
                 C.I. / RIF:{" "}
                 <span className="font-mono text-[#090D0B]">{data.customerDoc}</span>
+              </p>
+            )}
+            {data.customerAddress && (
+              <p className="text-[#475569]">
+                Dirección:{" "}
+                <span className="text-[#090D0B]">{data.customerAddress}</span>
               </p>
             )}
             {data.customerPhone && (

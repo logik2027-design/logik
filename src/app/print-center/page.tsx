@@ -132,7 +132,7 @@ const TABS: {
 export default function PrintCenterPage() {
   const { exchangeRate } = useStore();
   const [activeTab, setActiveTab] =
-    React.useState<DocumentTab>("invoice_quote");
+    React.useState<DocumentTab>("delivery_note");
   const [paperSize, setPaperSize] = React.useState<PaperSize>("A4");
   const [dualCopy, setDualCopy] = React.useState<boolean>(false);
 
@@ -178,37 +178,26 @@ export default function PrintCenterPage() {
 
   const sampleDeliveryNoteData: DeliveryNotePrintData = {
     docType: "NOTA DE ENTREGA",
-    folio: "FAC-004895",
+    folio: "NE-LGK-0001",
     issuedAt: new Date().toLocaleString("es-VE"),
-    customerName: "Andrés Eduardo Villalobos",
-    customerDoc: "V-24.819.302",
-    customerPhone: "+58 412-555-0194",
-    advisorName: "Camila Rojas",
+    customerName: "TEKIO ELECTRONICS 2024 CA",
+    customerDoc: "J-50637518-4",
+    customerAddress: "CC FREEMARKET",
+    advisorName: "Administración LogiK",
     modality: "DIVISAS",
     exchangeRate,
     deliveryMode: "TIENDA",
-    paymentSummary: "Pago Mixto (Efectivo USD + Pago Móvil)",
-    paymentSplits: [
-      { method: "Efectivo USD", amountUsd: 250 },
-      { method: "Pago Móvil", amountUsd: 130, reference: "REF-849201" },
-    ],
+    paymentSummary: "Contado / Divisas ($920.00)",
     items: [
       {
-        sku: "SKU-LNV-T14G2-I5 · S/N PF3X92KL-8410",
-        description: "Lenovo ThinkPad T14 Gen 2 · Core i5 · 16GB RAM · 512GB NVMe (Grado A+)",
-        qty: 1,
-        unitPrice: 380,
-      },
-      {
-        sku: "ACC-BOLSO-14",
-        description: "Funda Protectora Neopreno 14\"",
-        qty: 1,
-        unitPrice: 0,
-        isGift: true,
+        sku: "SKU-RAM-8GB",
+        description: "MEMORIA RAM 8GB",
+        qty: 23,
+        unitPrice: 40,
       },
     ],
-    totalUsd: 380,
-    note: "Checklist conformidad verificado: cargador original 65W, batería 92%, bisagras y pantalla OK.",
+    totalUsd: 920,
+    note: "Entrega de 23 unidades de Memoria RAM 8GB verificadas y conformes.",
   };
 
   const handlePrint = () => {
