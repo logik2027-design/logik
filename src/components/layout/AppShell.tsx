@@ -40,6 +40,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 import { LogikLogo } from "@/components/brand/LogikLogo";
 import { NotificationBell } from "@/components/layout/NotificationBell";
+import { LogikAssistantWidget } from "@/components/assistant/LogikAssistantWidget";
 import { AuthProvider, useAuth } from "@/components/auth/AuthProvider";
 import { WorkshopProvider } from "@/components/taller/WorkshopProvider";
 import {
@@ -606,6 +607,7 @@ function InnerAppShell({ children }: { children: React.ReactNode }) {
             {children}
           </div>
         </main>
+        <LogikAssistantWidget />
       </div>
     </div>
   );
